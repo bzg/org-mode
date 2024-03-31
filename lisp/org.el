@@ -130,6 +130,7 @@
 (require 'org-todo)
 (require 'org-planning)
 (require 'org-edit-special)
+(require 'org-mark)
 
 (require 'org-cycle)
 (defalias 'org-global-cycle #'org-cycle-global)
@@ -1609,50 +1610,7 @@ odd number.  Returns values greater than 0."
   "Make N odd if required."
   (if org-odd-levels-only (1+ (/ n 2)) n))
 
-(defun org-narrow-to-subtree (&optional element)
-  "Narrow buffer to the current subtree.
-Use the command `\\[widen]' to see the whole buffer again.
-With optional argument ELEMENT narrow to subtree around ELEMENT."
-  (interactive nil org-mode)
-  (let* ((heading
-          (org-element-lineage
-           (or element (org-element-at-point))
-           'headline 'with-self))
-         (begin (org-element-begin heading))
-         (end (org-element-end heading)))
-    (if (and heading end
-             ;; Preserve historical behavior throwing an error when
-             ;; current heading starts before active narrowing.
-             (<= (point-min) begin))
-        (narrow-to-region
-         begin
-         ;; Preserve historical behavior not extending the active
-         ;; narrowing when the subtree extends beyond it.
-         (min (point-max)
-              (if (= end (point-max))
-                  end (1- end))))
-      (signal 'outline-before-first-heading nil))))
-
-(defun org-toggle-narrow-to-subtree ()
-  "Narrow to the subtree at point or widen a narrowed buffer.
-Use the command `\\[widen]' to see the whole buffer again."
-  (interactive nil org-mode)
-  (if (buffer-narrowed-p)
-      (progn (widen) (message "Buffer widen"))
-    (org-narrow-to-subtree)
-    (message "Buffer narrowed to current subtree")))
-
-(defun org-narrow-to-block ()
-  "Narrow buffer to the current block.
-Use the command `\\[widen]' to see the whole buffer again."
-  (interactive nil org-mode)
-  (let* ((case-fold-search t)
-         (element (org-element-at-point)))
-    (if (string-match-p "block" (symbol-name (org-element-type element)))
-        (org-narrow-to-element)
-      (user-error "Not in a block"))))
-
-;;; Outline path
+;; Outline path
 
 (defun org-format-outline-path (path &optional width prefix separator)
   "Format the outline path PATH for display.
@@ -3786,21 +3744,6 @@ earliest time on the cursor date that Org treats as that date
                                     (calendar-extract-year date))))))
     (or defd (current-time))))
 
-(defun org-mark-subtree (&optional up)
-  "Mark the current subtree.
-This puts point at the start of the current subtree, and mark at
-the end.  If a numeric prefix UP is given, move up into the
-hierarchy of headlines by UP levels before marking the subtree."
-  (interactive "P" org-mode)
-  (org-with-limited-levels
-   (cond ((org-at-heading-p) (forward-line 0))
-	 ((org-before-first-heading-p) (user-error "Not in a subtree"))
-	 (t (outline-previous-visible-heading 1))))
-  (when up (while (and (> up 0) (org-up-heading-safe)) (cl-decf up)))
-  (if (called-interactively-p 'any)
-      (call-interactively #'org-mark-element)
-    (org-mark-element)))
-
 ;;; Fixed Width Areas
 
 (defun org-toggle-fixed-width ()
@@ -3961,26 +3904,48 @@ package ox-bibtex by Taru Karttunen."
 
 (require 'org-move)
 
-(defun org-mark-element ()
-  "Put point at beginning of this element, mark at end.
-
-Interactively, if this command is repeated or (in Transient Mark
-mode) if the mark is active, it marks the next element after the
-ones already marked."
+(defun org-narrow-to-subtree (&optional element)
+  "Narrow buffer to the current subtree.
+Use the command `\\[widen]' to see the whole buffer again.
+With optional argument ELEMENT narrow to subtree around ELEMENT."
   (interactive)
-  (let (deactivate-mark)
-    (if (and (called-interactively-p 'any)
-	     (or (and (eq last-command this-command) (mark t))
-		 (and transient-mark-mode mark-active)))
-	(set-mark
-	 (save-excursion
-	   (goto-char (mark))
-	   (goto-char (org-element-end (org-element-at-point)))
-	   (point)))
-      (let ((element (org-element-at-point)))
-	(end-of-line)
-	(push-mark (min (point-max) (org-element-end element)) t t)
-	(goto-char (org-element-begin element))))))
+  (let* ((heading
+          (org-element-lineage
+           (or element (org-element-at-point))
+           'headline 'with-self))
+         (begin (org-element-begin heading))
+         (end (org-element-end heading)))
+    (if (and heading end
+             ;; Preserve historical behavior throwing an error when
+             ;; current heading starts before active narrowing.
+             (<= (point-min) begin))
+        (narrow-to-region
+         begin
+         ;; Preserve historical behavior not extending the active
+         ;; narrowing when the subtree extends beyond it.
+         (min (point-max)
+              (if (= end (point-max))
+                  end (1- end))))
+      (signal 'outline-before-first-heading nil))))
+
+(defun org-toggle-narrow-to-subtree ()
+  "Narrow to the subtree at point or widen a narrowed buffer.
+Use the command `\\[widen]' to see the whole buffer again."
+  (interactive)
+  (if (buffer-narrowed-p)
+      (progn (widen) (message "Buffer widen"))
+    (org-narrow-to-subtree)
+    (message "Buffer narrowed to current subtree")))
+
+(defun org-narrow-to-block ()
+  "Narrow buffer to the current block.
+Use the command `\\[widen]' to see the whole buffer again."
+  (interactive)
+  (let* ((case-fold-search t)
+         (element (org-element-at-point)))
+    (if (string-match-p "block" (symbol-name (org-element-type element)))
+        (org-narrow-to-element)
+      (user-error "Not in a block"))))
 
 (defun org-narrow-to-element ()
   "Narrow buffer to current element.
