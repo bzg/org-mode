@@ -1489,12 +1489,6 @@ definitions."
 	  (push r res))))
     (delete-dups (delq nil res))))
 
-;; Defined to provide a value for defcustom, since there is no
-;; string-collate-greaterp in Emacs.
-(defun org-string-collate-greaterp (s1 s2)
-  "Return non-nil if S1 is greater than S2 in collation order."
-  (not (string-collate-lessp s1 s2)))
-
 ;;;###autoload
 (defun org-run-like-in-org-mode (cmd)
   "Run a command, pretending that the current buffer is in Org mode.
