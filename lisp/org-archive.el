@@ -31,8 +31,20 @@
 (require 'org-macs)
 (org-assert-version)
 
-(require 'org)
 (require 'cl-lib)
+(require 'org-property)
+(defvar org-loop-over-headlines-in-active-region)
+(defvar org-todo-keywords-1)
+(defvar org-todo-kwd-alist)
+(defvar org-done-keywords)
+(defvar org-todo-regexp)
+(defvar org-todo-line-regexp)
+(require 'org-map)
+(require 'org-edit-structure)
+(require 'org-narrow)
+(require 'org-todo)
+(declare-function org-level-increment "org")
+(declare-function org-get-valid-level "org")
 
 (declare-function org-datetree-find-date-create "org-datetree" (date &optional keep-restriction))
 (declare-function org-inlinetask-remove-END-maybe "org-inlinetask" ())
@@ -228,6 +240,11 @@ original file."
   :package-version '(Org . "9.8")
   :type 'hook
   :risky t)
+
+(defconst org-archive-tag "ARCHIVE"
+  "The tag that marks a subtree as archived.
+An archived subtree does not open during visibility cycling, and does
+not contribute to the agenda listings.")
 
 (defun org-get-archive-location (&optional epom)
   "Get archive location applying to EPOM or point.

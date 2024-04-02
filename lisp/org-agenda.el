@@ -56,6 +56,7 @@
 (require 'org-refile)
 (require 'org-element)
 (require 'org-clock)
+(require 'org-archive)
 
 (declare-function diary-add-to-list "diary-lib"
                   (date string specifier &optional marker globcolor literal))

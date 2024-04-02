@@ -403,13 +403,6 @@ Group 1 contains drawer's name or \"END\".")
 	  org-clock-drawer-end-re "\\)\n?")
   "Matches an entire clock drawer.")
 
-;;;; Headline
-
-(defconst org-archive-tag "ARCHIVE"
-  "The tag that marks a subtree as archived.
-An archived subtree does not open during visibility cycling, and does
-not contribute to the agenda listings.")
-
 
 ;;; The custom variables
 
