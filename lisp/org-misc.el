@@ -307,5 +307,33 @@ days in order to avoid rounding problems."
          (org-table-align))
        (message "Time difference inserted")))))
 
+;;;; Calendar
+
+(declare-function calendar-goto-today "cal-move" ())
+(declare-function calendar-forward-day "cal-move" (arg))
+;;;###autoload
+(defun org-goto-calendar (&optional arg)
+  "Go to the Emacs calendar at the current date.
+If there is a time stamp in the current line, go to that date.
+A prefix ARG can be used to force the current date."
+  (interactive "P")
+  (require 'calendar)
+  (require 'cal-move)
+  (defvar calendar-move-hook)
+  (defvar calendar-view-holidays-initially-flag)
+  (defvar calendar-view-diary-initially-flag)
+  (let ((calendar-move-hook nil)
+        (calendar-view-holidays-initially-flag nil)
+        (calendar-view-diary-initially-flag nil)
+        diff)
+    (when (or (org-at-timestamp-p 'lax)
+	      (org-match-line (concat ".*" org-ts-regexp)))
+      (let ((d1 (time-to-days nil))
+	    (d2 (time-to-days (org-time-string-to-time (match-string 1)))))
+        (setq diff (- d2 d1))))
+    (calendar)
+    (calendar-goto-today)
+    (when (and diff (not arg)) (calendar-forward-day diff))))
+
 (provide 'org-misc)
 ;;; org-misc.el ends here
