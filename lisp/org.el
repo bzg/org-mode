@@ -1881,13 +1881,6 @@ don't try to find the delay cookie in the scheduled timestamp."
      ;; go for the default.
      (t tv))))
 
-(defvar org-agenda-current-date)
-(defun org-calendar-holiday ()
-  "List of holidays, for Diary display in Org mode."
-  (require 'holidays)
-  (let ((hl (calendar-check-holidays org-agenda-current-date)))
-    (and hl (mapconcat #'identity hl "; "))))
-
 (defun org-diary-to-ical-string (frombuf)
   "Get iCalendar entries from diary entries in buffer FROMBUF.
 This uses the icalendar.el library."
