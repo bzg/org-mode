@@ -156,40 +156,6 @@ Stars are put in group 1 and the trimmed body in group 2.")
 	(fmakunbound
 	 (intern (concat "org-babel-expand-body:" lang)))))))
 
-
-;;;###autoload
-(defun org-babel-load-file (file &optional compile)
-  "Load Emacs Lisp source code blocks in the Org FILE.
-This function exports the source code using `org-babel-tangle'
-and then loads the resulting file using `load-file'.  With
-optional prefix argument COMPILE, the tangled Emacs Lisp file is
-byte-compiled before it is loaded."
-  (interactive "fFile to load: \nP")
-  (let ((tangled-file (concat (file-name-sans-extension file) ".el")))
-    ;; Tangle only if the Elisp file is older than the Org file.
-    ;; Catch the case when the .el file exists while the .org file is missing.
-    (unless (file-exists-p file)
-      (error "File to tangle does not exist: %s" file))
-    (when (file-newer-than-file-p file tangled-file)
-      (org-babel-tangle-file file
-                             tangled-file
-                             (rx string-start
-                                 (or "emacs-lisp" "elisp")
-                                 string-end))
-      ;; Make sure that tangled file modification time is
-      ;; updated even when `org-babel-tangle-file' does not make changes.
-      ;; This avoids re-tangling changed FILE where the changes did
-      ;; not affect the tangled code.
-      (when (file-exists-p tangled-file)
-        (set-file-times tangled-file)))
-    (if compile
-	(progn
-	  (byte-compile-file tangled-file)
-	  (load-file (byte-compile-dest-file tangled-file))
-	  (message "Compiled and loaded %s" tangled-file))
-      (load-file tangled-file)
-      (message "Loaded %s" tangled-file))))
-
 (defcustom org-babel-load-languages '((emacs-lisp . t))
   "Languages which can be evaluated in Org buffers.
 \\<org-mode-map>
