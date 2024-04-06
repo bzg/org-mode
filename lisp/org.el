@@ -767,9 +767,6 @@ After a match, the following groups carry important information:
 
 ;;;; Define the Org mode
 
-(defun org-before-change-function (_beg _end)
-  "Every change indicates that a table might need an update."
-  (setq org-table-may-need-update t))
 (defvar org-mode-map)
 (defvar org-agenda-keep-modes nil)      ; Dynamically-scoped param.
 
