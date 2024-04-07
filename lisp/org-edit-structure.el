@@ -58,6 +58,11 @@
 (defvar org-drawer-regexp)
 (defvar org-clock-marker)
 
+(defgroup org-edit-structure nil
+  "Options concerning structure editing in Org mode."
+  :tag "Org Edit Structure"
+  :group 'org-structure)
+
 (defcustom org-M-RET-may-split-line '((default . t))
   "Non-nil means M-RET will split the line at the cursor position.
 When nil, it will go to the end of the line before making a
