@@ -35,6 +35,7 @@
 
 (require 'cl-lib)
 (require 'org)
+(require 'org-agenda-search)
 
 (declare-function org-agenda-redo "org-agenda" (&optional all))
 (declare-function org-agenda-do-context-action "org-agenda" ())

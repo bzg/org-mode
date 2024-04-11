@@ -25,7 +25,6 @@
 ;;; Code:
 
 (require 'calendar)
-(require 'org-edit-structure)
 (require 'org-time)
 
 (defvar org-agenda-buffer nil
@@ -73,6 +72,8 @@ of these markers and resets them when they are no longer in use."
 (defun org-agenda-save-markers-for-cut-and-paste (beg end)
   "Save relative positions of markers in region.
 This check for agenda markers in all agenda buffers currently active."
+  (require 'org-edit-structure)
+  (declare-function org-check-and-save-marker "org-edit-structure" (marker beg end))
   (dolist (buf (buffer-list))
     (with-current-buffer buf
       (when (eq major-mode 'org-agenda-mode)
