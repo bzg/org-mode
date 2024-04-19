@@ -38,6 +38,7 @@
 (require 'org-footnote)
 (require 'org-src)
 (require 'org-mode-common)
+(require 'org-flyspell)
 
 (defvar org-ellipsis)
 (defvar org-table-may-need-update)
