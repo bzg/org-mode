@@ -43,6 +43,8 @@
 (require 'org-pcomplete)
 (require 'org-dnd)
 (require 'org-bookmark)
+(require 'thingatpt)
+(require 'org-imenu)
 
 (declare-function org-num-mode "org-num")
 (declare-function org-indent-mode "org-indent")
@@ -996,6 +998,7 @@ The following commands are available:
   (org-setup-occur)
   (org-setup-bookmark)
   (org-setup-saveplace)
+  (org-setup-imenu)
   ;; Remove folds when changing major mode
   (add-hook 'change-major-mode-hook
             #'org-fold-show-all 'append 'local)
