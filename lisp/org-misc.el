@@ -186,6 +186,7 @@ With optional NODE, go directly to that node."
 (declare-function Info-goto-node "info" (nodename &optional fork strict-case))
 (provide 'org-misc)
 
+;;;###autoload
 (defun org-info-find-node (&optional nodename)
   "Find Info documentation NODENAME or Org documentation according context.
 Started from `gnus-info-find-node'."

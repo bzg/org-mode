@@ -95,6 +95,7 @@ string as an argument and return the numeric priority."
   (interactive nil org-mode)
   (org-priority 'down))
 
+;;;###autoload
 (defun org-priority (&optional action)
   "Change the priority of an item.
 
