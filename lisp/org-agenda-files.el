@@ -30,10 +30,7 @@
 (require 'org-macs)
 (require 'org-mode)
 (require 'org-element-context)
-
-(defvar org-todo-keywords-1)
-(defvar org-done-keywords)
-(defvar org-todo-key-alist)
+(require 'org-mode-common)
 
 ;;; Customizing files managed by Org mode
 
