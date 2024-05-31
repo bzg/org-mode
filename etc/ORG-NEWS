@@ -572,6 +572,18 @@ Except on macOS and MS-Windows, the face now inherits from fixed pitch.
 
 # This also includes changes in function behavior from Elisp perspective.
 
+*** New meaning of REFRESH argument in ~org-clock-update-mode-line~
+
+~org-clock~ library has been refactored.  In
+~org-clock-update-mode-line~, when REFRESH argument is set to symbol
+~restore~, the function restores the mode line and frame title,
+removing clock indicator.
+
+~org-clock-update-mode-line~ uses new helper functions:
+- ~org-clock-restore-global-mode-string~
+- ~org-clock-set-global-mode-string-maybe~
+- ~org-clock-set-frame-title-format-maybe~
+
 *** New commands: ~org-submit-feature-request~ and ~org-submit-patch~
 
 These are small helper commands that assist submitting patches and
