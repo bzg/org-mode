@@ -732,6 +732,11 @@ information]] for more information.
 
 ** Miscellaneous
 
+*** New library ~org-track-markers~
+
+The library generalizes storing and re-installing markers in region
+during cut and paste.
+
 *** Support sentences for ~thing-at-point~
 
 ~thing-at-point~ now uses Org's notion of sentences via
