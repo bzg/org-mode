@@ -572,6 +572,11 @@ Except on macOS and MS-Windows, the face now inherits from fixed pitch.
 
 # This also includes changes in function behavior from Elisp perspective.
 
+*** New function ~org-clock-idle-update~
+
+The function controls idle timers Org clocks.
+Previously, this functionally has been spread across the source code.
+
 *** New meaning of REFRESH argument in ~org-clock-update-mode-line~
 
 ~org-clock~ library has been refactored.  In
