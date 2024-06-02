@@ -572,6 +572,11 @@ Except on macOS and MS-Windows, the face now inherits from fixed pitch.
 
 # This also includes changes in function behavior from Elisp perspective.
 
+*** New function ~org-clock-resolve-clock-maybe~
+
+The function is a new helper for resolving unclosed clocks according
+to ~org-clock-auto-clock-resolution~.
+
 *** New function ~org-clock-idle-update~
 
 The function controls idle timers Org clocks.
