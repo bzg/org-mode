@@ -803,19 +803,7 @@ Otherwise, return a user error."
     (pcase (org-element-type element)
       (`src-block
        (if (not arg) (org-edit-src-code)
-         (require 'ob-core)
-         (declare-function org-babel-get-src-block-info "ob-core" (&optional no-eval datum))
-	 (let* ((info (org-babel-get-src-block-info))
-		(lang (nth 0 info))
-		(params (nth 2 info))
-		(session (cdr (assq :session params))))
-	   (if (not session) (org-edit-src-code)
-	     ;; At a source block with a session and function called
-	     ;; with an ARG: switch to the buffer related to the
-	     ;; inferior process.
-	     (switch-to-buffer
-	      (funcall (intern (concat "org-babel-prep-session:" lang))
-		       session params))))))
+         (org-babel-switch-to-session t)))
       (`keyword
        (unless (member (org-element-property :key element)
 		       '("BIBLIOGRAPHY" "INCLUDE" "SETUPFILE"))
