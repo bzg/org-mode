@@ -591,6 +591,12 @@ Except on macOS and MS-Windows, the face now inherits from fixed pitch.
 
 # This also includes changes in function behavior from Elisp perspective.
 
+*** New command ~org-edit-keyword~
+
+Previously, editing =BIBLIOGRAPHY=, =INCLUDE=, or =SETUPFILE= keywords
+were a part of ~org-edit-special~ command.
+Now, the editing can also be used as a dedicated ~org-edit-keyword~.
+
 *** New commands: ~org-drag-region-forward~ and ~org-drag-region-backward"
 
 These new commands used to be a part of ~org-metaup~ and ~org-metadown~.
