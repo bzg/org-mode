@@ -25,6 +25,19 @@ Please send Org bug reports to mailto:emacs-orgmode@gnu.org.
 # require user action for most Org mode users.
 # Sorted from most important to least important.
 
+*** Org parser now records boundaries of verbatim contents and post-blank lines
+
+All the parser objects can now contain new standard properties:
+
+- =:value-begin=, =:value-end= :: Boundaries of verbatim contents
+  (=:value=) of inside the AST node, as buffer positions.  For
+  example, in source blocks, the new properties store the boundaries
+  of the code.
+- =:pos-before-blank= :: Position after syntax node, before all its
+  blank lines (for elements) or blank spaces after (for objects).
+  For elements, =:pos-before-blank= is typically beginning of the line
+  right at the end of element, except when the last line of the element
+  ends at ~(point-max)~.
 *** ~org-edit-special~ behaves consistently with ~org-babel-switch-to-session~
 
 When point is on src block, and ~org-edit-special~ is called with
@@ -590,6 +603,16 @@ Except on macOS and MS-Windows, the face now inherits from fixed pitch.
 ** New functions and changes in function arguments
 
 # This also includes changes in function behavior from Elisp perspective.
+
+*** New accessors and setters for Org syntax AST nodes
+
+The new standard properties can be read and set using new functions
+~org-element-value-begin~, ~org-element-value-end~, and
+~org-element-pos-before-blank~.  The new functions work with ~setf~.
+*** ~org-skip-whitespace~ accepts two optional arguments =BACKWARD= and =LIMIT=
+
+The new =BACKWARD= argument makes the function skip whitespace backwards.
+The new =LIMIT= argument limits the point movement.
 
 *** New command ~org-edit-keyword~
 

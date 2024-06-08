@@ -487,13 +487,13 @@ see)."
     (if (org-element-type-p elem 'headline)
 	;; Preserve point when moving a whole tree, even if point was
 	;; on blank lines below the headline.
-	(let ((offset (skip-chars-backward " \t\n")))
+	(let ((offset (org-skip-whitespace 'back)))
 	  (unwind-protect (org-move-subtree-up)
 	    (forward-char (- offset))))
       (let ((prev-elem
 	     (save-excursion
 	       (goto-char (org-element-begin elem))
-	       (skip-chars-backward " \r\t\n")
+               (org-skip-whitespace 'back)
 	       (unless (bobp)
 		 (let* ((beg (org-element-begin elem))
 			(prev (org-element-at-point))
@@ -531,8 +531,11 @@ see)."
       ;; body's length (without final blanks) and by the length of
       ;; blanks between ELEM and NEXT-ELEM.
       (let ((size-next (- (save-excursion
+                            ;; Not :pos-before-blank because
+                            ;; `org-element-swap-A-B'
+                            ;; does not include it.
 			    (goto-char (org-element-end next-elem))
-			    (skip-chars-backward " \r\t\n")
+                            (org-skip-whitespace 'back)
 			    (forward-line)
 			    ;; Small correction if buffer doesn't end
 			    ;; with a newline character.
@@ -540,8 +543,11 @@ see)."
 			  (org-element-begin next-elem)))
 	    (size-blank (- (org-element-end elem)
 			   (save-excursion
+                             ;; Not :pos-before-blank because
+                             ;; `org-element-swap-A-B'
+                             ;; does not include it.
 			     (goto-char (org-element-end elem))
-			     (skip-chars-backward " \r\t\n")
+			     (org-skip-whitespace 'back)
 			     (forward-line)
 			     (point)))))
 	(org-element-swap-A-B elem next-elem)
@@ -707,7 +713,7 @@ interactive command with similar behavior."
 	     "Inserted text not folded because that would swallow text"))
 
 	  (goto-char end)
-	  (skip-chars-forward " \t\n\r")
+          (org-skip-whitespace)
 	  (forward-line 0)
 	  (push-mark beg 'nomsg)))
        ((and subtreep org-yank-adjusted-subtrees)

@@ -310,7 +310,7 @@ if a headline isn't a valid datetree subheading at this level."
           (org-narrow-to-subtree)
           t)
       ;; insert new headline, narrow, and return it
-      (delete-region (save-excursion (skip-chars-backward " \t\n") (point)) (point))
+      (delete-region (save-excursion (org-skip-whitespace 'back) (point)) (point))
       (when (org--blank-before-heading-p) (insert "\n"))
       (insert
        (format "\n%s %s\n"

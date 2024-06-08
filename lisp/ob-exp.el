@@ -257,7 +257,7 @@ this template."
 				       (progn (skip-chars-forward " \t")
 					      (point))
                                      (unless (eobp)
-				       (skip-chars-forward " \r\t\n")
+				       (org-skip-whitespace)
 				       (line-beginning-position))))))
                           ((not rep)
                            ;; Replacement code cannot be determined.
@@ -284,7 +284,7 @@ this template."
 				 ((equal replacement "")
 				  (goto-char end)
                                   (unless (eobp)
-				    (skip-chars-forward " \r\t\n")
+				    (org-skip-whitespace)
 				    (forward-line 0))
 				  (delete-region begin (point)))
 				 (t
@@ -297,7 +297,7 @@ this template."
 				        (when (fboundp 'indent-tabs-mode)
 					  (indent-tabs-mode -1))
 				        (insert replacement)
-				        (skip-chars-backward " \r\t\n")
+                                        (org-skip-whitespace 'back)
 				        (indent-line-to ind)
 				        (goto-char 1)
 				        (indent-line-to ind)

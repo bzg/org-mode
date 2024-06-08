@@ -36,7 +36,82 @@ Return interpreted string."
   (with-temp-buffer
     (org-mode)
     (insert text)
-    (org-element-interpret-data (org-element-parse-buffer))))
+    (let ((tree (org-element-parse-buffer)))
+      ;; Invariants for all parsed nodes.
+      (org-element-map tree t
+        (lambda (el)
+          (ert-info (":value-begin/end invariant")
+            (when (not (org-element-value-begin el))
+              (should-not (org-element-value-end el))
+              (should-not (stringp (org-element-property :value el))))
+            (when (org-element-value-begin el)
+              (should (org-element-value-end el))
+              (should (stringp (org-element-property :value el)))
+              (should (<= (org-element-begin el)
+                         (if (eq 'element (org-element-class el))
+                             (org-element-post-affiliated el)
+                           (org-element-begin el))
+                         (org-element-value-begin el)
+                         (org-element-value-end el)
+                         (org-element-pos-before-blank el)
+                         (org-element-end el)))
+              (should
+               (equal (org-element-property :value el)
+                      (funcall
+                       (cond
+                        ((org-element-type-p
+                          el '(src-block example-block export-block))
+                         #'org-unescape-code-in-string)
+                        ((org-element-type-p el 'comment)
+                         (lambda (str)
+                           (replace-regexp-in-string
+                            (rx bol (0+ (any " \t")) "#" (or " " eol)) ""
+                            str)))
+                        ((org-element-type-p el 'fixed-width)
+                         (lambda (str)
+                           (replace-regexp-in-string "^[ \t]*: ?" "" str)))
+                        ((org-element-type-p el 'keyword)
+                         #'org-trim)
+                        (t #'identity))
+                       (buffer-substring-no-properties
+                        (org-element-value-begin el)
+                        (org-element-value-end el)))))))
+          (ert-info (":pos-before-blank/post-blank invariant")
+            (pcase (org-element-class el)
+              (`object
+               (unless
+                   ;; plain-text does not have :post-blank
+                   (org-element-type-p el 'plain-text)
+                 (should
+                  (equal (org-element-end el)
+                         (+ (org-element-pos-before-blank el)
+                            (org-element-post-blank el))))))
+              (`element
+               (should
+                (equal (org-element-post-blank el)
+                       (count-lines
+                        (org-element-pos-before-blank el)
+                        (org-element-end el))))
+               (save-excursion
+                 (goto-char (org-element-pos-before-blank el))
+                 (org-skip-whitespace nil (org-element-end el))
+                 (should (equal (point) (org-element-end el))))
+               (should
+                (or (equal (org-element-pos-before-blank el) (point-max))
+                    (org-with-point-at (org-element-pos-before-blank el)
+                      (bolp))))
+               (save-excursion
+                 (goto-char (org-element-end el))
+                 (org-skip-whitespace 'back)
+                 (if (and (org-element-type-p el '(org-data section headline))
+                          (org-element-contents-begin el))
+                     ;; Trailing blank lines in org-data, headlines, and
+                     ;; sections belong to the containing elements.
+                     (should (equal (org-element-pos-before-blank el)
+                                    (org-element-end el)))
+                   (should (equal (line-beginning-position 2)
+                                  (org-element-pos-before-blank el))))))))))
+      (org-element-interpret-data tree))))
 
 
 ;;; Test getters.
@@ -3647,7 +3722,12 @@ Test.\n")
   (should
    (equal "* H\n*** H2\n"
 	  (let ((org-odd-levels-only t))
-	    (org-test-parse-and-interpret "* H\n*** H2")))))
+	    (org-test-parse-and-interpret "* H\n*** H2"))))
+  ;; Preserve blank lines at the end.
+  (should
+   (equal (org-test-parse-and-interpret
+	   "* A\n\n* B\nText.\n\n* C\n\n")
+	  "* A\n\n* B\nText.\n\n* C\n\n")))
 
 (ert-deftest test-org-element/inlinetask-interpreter ()
   "Test inlinetask interpretation."
@@ -3729,16 +3809,25 @@ Test.\n")
     (should
      (equal (org-test-parse-and-interpret "-\n\n  paragraph")
 	    "- \n\n  paragraph\n"))
+    ;; Handle `:post-blank'
+    (should
+     (equal (org-test-parse-and-interpret
+             "- 1\n  - 1.1\n\n- 2\n\nParagraph.")
+	    "- 1\n  - 1.1\n\n- 2\n\nParagraph.\n"))
+    (should
+     (equal (org-test-parse-and-interpret
+             "-\n\n- 2\n")
+	    "- \n\n- 2\n"))
     ;; Special case: correctly handle "*" bullets.
     (should (org-test-parse-and-interpret " * item"))
     ;; Special case: correctly handle empty items.
     (should (org-test-parse-and-interpret "-"))))
-
 (ert-deftest test-org-element/quote-block-interpreter ()
   "Test quote block interpreter."
   (should (equal (org-test-parse-and-interpret
 		  "#+BEGIN_QUOTE\nTest\n#+END_QUOTE")
 		 "#+begin_quote\nTest\n#+end_quote\n")))
+
 
 (ert-deftest test-org-element/special-block-interpreter ()
   "Test special block interpreter."
@@ -3778,7 +3867,11 @@ Test.\n")
   ;; With header arguments.
   (should (equal (org-test-parse-and-interpret
 		  "#+CALL: test[:results output]() :results html")
-		 "#+call: test[:results output]() :results html\n")))
+		 "#+call: test[:results output]() :results html\n"))
+  ;;  Empty - this is ambiguous, although we do parse it as of now.
+  ;; Do not assert outputs, just do generic parser sanity checks
+  ;; as it is an interesting edge case with :value-begin/:end
+  (org-test-parse-and-interpret "#+CALL: "))
 
 (ert-deftest test-org-element/clock-interpreter ()
   "Test clock interpreter."
@@ -3808,7 +3901,12 @@ CLOCK: [2012-01-01 sun. 00:01]--[2012-01-01 sun. 00:02] =>  0:01")))
 		 "# Comment\n"))
   ;; Preserve indentation.
   (should (equal (org-test-parse-and-interpret "  # No blank\n#  One blank")
-		 "# No blank\n#  One blank\n")))
+		 "# No blank\n#  One blank\n"))
+  ;; Preserve blank lines after
+  (should (equal (org-test-parse-and-interpret "# First\n#\n# Second\n\n")
+		 "# First\n# \n# Second\n\n"))
+  (should (equal (org-test-parse-and-interpret "# First\n# Second\n\nParagraph.")
+		 "# First\n# Second\n\nParagraph.\n")))
 
 (ert-deftest test-org-element/comment-block-interpreter ()
   "Test comment block interpreter."
@@ -3891,7 +3989,12 @@ CLOCK: [2012-01-01 sun. 00:01]--[2012-01-01 sun. 00:02] =>  0:01")))
 
 (ert-deftest test-org-element/horizontal-rule-interpreter ()
   "Test horizontal rule interpreter."
-  (should (equal (org-test-parse-and-interpret "-------") "-----\n")))
+  (should (equal (org-test-parse-and-interpret "-------") "-----\n"))
+  (should (equal (org-test-parse-and-interpret "-------  ") "-----\n"))
+  (should (equal (org-test-parse-and-interpret "-------\n") "-----\n"))
+  (should (equal (org-test-parse-and-interpret "-------\n\n") "-----\n\n"))
+  (should (equal (org-test-parse-and-interpret "-------\n \t") "-----\n\n"))
+  (should (equal (org-test-parse-and-interpret "-------\n \t\n") "-----\n\n")))
 
 (ert-deftest test-org-element/keyword-interpreter ()
   "Test keyword interpreter."
@@ -3926,6 +4029,15 @@ DEADLINE: <2012-03-29 thu.> SCHEDULED: <2012-03-29 thu.> CLOSED: [2012-03-29 thu
 
 (ert-deftest test-org-element/src-block-interpreter ()
   "Test src block interpreter."
+  ;; Empty src block
+  (should
+   (equal (org-test-parse-and-interpret
+           "#+BEGIN_SRC org\n#+END_SRC")
+          "#+begin_src org\n#+end_src\n"))
+  (should
+   (equal (org-test-parse-and-interpret
+           "#+BEGIN_SRC org\n \t #+END_SRC")
+          "#+begin_src org\n#+end_src\n"))
   ;; With arguments.
   (should
    (equal (let ((org-src-content-indentation 2)
@@ -3969,7 +4081,14 @@ DEADLINE: <2012-03-29 thu.> SCHEDULED: <2012-03-29 thu.> CLOSED: [2012-03-29 thu
     (let ((org-src-content-indentation 2)
 	  (org-src-preserve-indentation nil))
       (org-element-interpret-data
-       '(src-block (:language "emacs-lisp" :value "Test")))))))
+       '(src-block (:language "emacs-lisp" :value "Test"))))))
+  ;; With newlines after src block itself
+  (should
+   (equal (let ((org-src-content-indentation 2)
+		(org-src-preserve-indentation nil))
+	    (org-test-parse-and-interpret
+	     "#+BEGIN_SRC emacs-lisp\n(+ 1 1)\n#+END_SRC    \n \t\n\nParagraph."))
+	  "#+begin_src emacs-lisp\n  (+ 1 1)\n#+end_src\n\n\nParagraph.\n")))
 
 (ert-deftest test-org-element/table-interpreter ()
   "Test table, table-row and table-cell interpreters."
@@ -3992,7 +4111,16 @@ DEADLINE: <2012-03-29 thu.> SCHEDULED: <2012-03-29 thu.> CLOSED: [2012-03-29 thu
   (should
    (equal (org-test-parse-and-interpret
 	   "| 2 |\n| 4 |\n| 3 |\n#+TBLFM: test1\n#+TBLFM: test2")
-	  "| 2 |\n| 4 |\n| 3 |\n#+TBLFM: test1\n#+TBLFM: test2\n")))
+	  "| 2 |\n| 4 |\n| 3 |\n#+TBLFM: test1\n#+TBLFM: test2\n"))
+  (should
+   (equal (org-test-parse-and-interpret
+	   "| 2 |\n| 4 |\n| 3 |\n#+TBLFM: test1\n#+TBLFM: test2\n\npar\n")
+	  "| 2 |\n| 4 |\n| 3 |\n#+TBLFM: test1\n#+TBLFM: test2\n\npar\n"))
+  ;; 6. table.el
+  (should
+   (equal (org-test-parse-and-interpret
+	   "+---+\n| x |\n\npar\n")
+	  "+---+\n| x |\n\npar\n")))
 
 (ert-deftest test-org-element/timestamp-interpreter ()
   "Test timestamp interpreter."
@@ -4377,6 +4505,8 @@ DEADLINE: <2012-03-29 thu.> SCHEDULED: <2012-03-29 thu.> CLOSED: [2012-03-29 thu
   ;; 1. Without header argument.
   (should (equal (org-test-parse-and-interpret "src_emacs-lisp{(+ 1 1)}")
 		 "src_emacs-lisp{(+ 1 1)}\n"))
+  (should (equal (org-test-parse-and-interpret "src_emacs-lisp{(+ 1 1)}\ttext")
+		 "src_emacs-lisp{(+ 1 1)} text\n"))
   ;; 2. With header arguments.
   (should (equal (org-test-parse-and-interpret
 		  "src_emacs-lisp[:results silent]{(+ 1 1)}")

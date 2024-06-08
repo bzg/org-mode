@@ -822,9 +822,9 @@ If an org-latex-overlay is already present, nothing is done."
                    (elem-beg (or (org-element-property :post-affiliated element)
                                  (org-element-property :begin element)))
                    (elem-end (org-with-wide-buffer
-                               (goto-char (org-element-property :end element))
-                               (skip-chars-backward "\n\r\t ")
-                               (point)))
+                              (goto-char (org-element-property :end element))
+                              (org-skip-whitespace 'back)
+                              (point)))
                    ((not (and (eq type 'latex-environment)
                               (save-excursion
                                 (goto-char elem-beg)
@@ -1318,7 +1318,7 @@ This is meant to be called via `org-src-mode-hook'."
                               (org-element-property :begin element)))
               (elem-end (org-with-wide-buffer
                          (goto-char (org-element-property :end element))
-                         (skip-chars-backward "\n\r\t ")
+                         (org-skip-whitespace 'back)
                          (point))))
           (pcase (org-element-type element)
             ('export-block (setq skip-env-p t))
@@ -1508,7 +1508,7 @@ will be treated as \"point\"."
   (interactive "P" org-mode)
   (when (and (display-graphic-p)
              (not (and untrusted-content
-                     (not org--latex-preview-when-risky))))
+                       (not org--latex-preview-when-risky))))
     (unless (and mode (symbolp mode))
       (setq mode
             (pcase (car-safe mode)
@@ -1652,9 +1652,9 @@ the number offsets will also be calculated, using PARSE-TREE if given."
       (let ((beg (or (org-element-property :post-affiliated element)
                      (org-element-property :begin element)))
             (end (org-with-wide-buffer
-                   (goto-char (org-element-property :end element))
-                   (skip-chars-backward "\n\r\t ")
-                   (point)))
+                  (goto-char (org-element-property :end element))
+                  (org-skip-whitespace 'back)
+                  (point)))
             (content (org-element-property :value element)))
         (push (list beg end content) entries)
         (when numbering-table
@@ -1951,7 +1951,7 @@ If PARSE-TREE is provided, it will be used insead of
         '(latex-environment)
       (lambda (datum)
         (and (<= (or beg (point-min)) (org-element-property :begin datum)
-                 (org-element-property :end datum) (or end (point-max)))
+                (org-element-property :end datum) (or end (point-max)))
              (let* ((content (org-element-property :value datum))
                     (env (and (string-match "\\`\\\\begin{\\([^}]+\\)}" content)
                               (match-string 1 content))))
@@ -1961,7 +1961,7 @@ If PARSE-TREE is provided, it will be used insead of
     (org-element-cache-map
      (lambda (datum)
        (and (<= (or beg (point-min)) (org-element-property :begin datum)
-                (org-element-property :end datum) (or end (point-max)))
+               (org-element-property :end datum) (or end (point-max)))
             (let* ((content (org-element-property :value datum))
                    (env (and (string-match "\\`\\\\begin{\\([^}]+\\)}" content)
                              (match-string 1 content))))
@@ -2694,7 +2694,7 @@ The path of the created LaTeX file is returned."
                      (cdr cmds)))
              (car cmds))))
          (dpi (* 1.4 ; This factor makes it so generated PNGs are not blury
-                     ; at the displayed resulution.
+                                        ; at the displayed resulution.
                  (or (plist-get appearance-options :scale) 1.0)
                  (if (display-graphic-p)
                      (org-latex-preview--get-display-dpi)
@@ -3364,9 +3364,9 @@ the *entire* preview cache will be cleared, and `org-persist-gc' run."
         (pcase-let* ((begin (or (org-element-property :post-affiliated element)
                                 (org-element-property :begin element)))
                      (end (org-with-wide-buffer
-                            (goto-char (org-element-property :end element))
-                            (skip-chars-backward "\n\r\t ")
-                            (point)))
+                           (goto-char (org-element-property :end element))
+                           (org-skip-whitespace 'back)
+                           (point)))
                      (`(,fg ,bg) (org-latex-preview--colors-around begin end))
                      (value (org-element-property :value element))
                      (number (and numbering-table

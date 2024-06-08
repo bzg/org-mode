@@ -176,7 +176,7 @@ exist."
 		      (progn (org-babel-execute-src-block)
 			     (org-babel-where-is-src-block-result))))
        (end-of-line)
-       (skip-chars-forward " \r\t\n")
+       (org-skip-whitespace)
        ;; Open the results.
        (if (looking-at org-link-bracket-re) (org-open-at-point)
 	 (let ((r (org-babel-format-result (org-babel-read-result)
