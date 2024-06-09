@@ -756,36 +756,6 @@ interactive command with similar behavior."
     (kill-new result)
     (message "Visible strings have been copied to the kill ring.")))
 
-;;;###autoload
-(defun org-copy-special ()
-  "Copy region in table or copy current subtree.
-Calls `org-table-copy-region' or `org-copy-subtree', depending on
-context.  See the individual commands for more information."
-  (interactive nil org-mode)
-  (call-interactively
-   (if (org-at-table-p) #'org-table-copy-region #'org-copy-subtree)))
-
-;;;###autoload
-(defun org-cut-special ()
-  "Cut region in table or cut current subtree.
-Calls `org-table-cut-region' or `org-cut-subtree', depending on
-context.  See the individual commands for more information."
-  (interactive nil org-mode)
-  (call-interactively
-   (if (org-at-table-p) #'org-table-cut-region #'org-cut-subtree)))
-
-;;;###autoload
-(defun org-paste-special (arg)
-  "Paste rectangular region into table, or paste subtree relative to level.
-Calls `org-table-paste-rectangle' or `org-paste-subtree', depending on context.
-See the individual commands for more information."
-  (interactive "P" org-mode)
-  (if (org-at-table-p)
-      (org-table-paste-rectangle)
-    (org-paste-subtree arg)))
-
-
-
 (provide 'org-edit)
 
 ;;; org-edit.el ends here
