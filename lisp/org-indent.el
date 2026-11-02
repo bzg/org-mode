@@ -200,14 +200,12 @@ during idle time."
 	      'org-indent-notify-modified-headline nil 'local)
     (and font-lock-mode (org-restart-font-lock))
     (org-indent-remove-properties (point-min) (point-max))
-    ;; Submit current buffer to initialize agent.  If it's the first
-    ;; buffer submitted, also start the agent.  Current buffer is
-    ;; pushed in both cases to avoid a race condition.
-    (if org-indent-agentized-buffers
-	(push (current-buffer) org-indent-agentized-buffers)
-      (push (current-buffer) org-indent-agentized-buffers)
-      (setq org-indent-agent-timer
-	    (run-with-idle-timer 0.2 t #'org-indent-initialize-agent))))
+    ;; Submit current buffer to initialize agent.
+    (push (current-buffer) org-indent-agentized-buffers)
+    (when (timerp org-indent-agent-timer)
+      (cancel-timer org-indent-agent-timer))
+    (setq org-indent-agent-timer
+          (run-with-idle-timer 0.2 t #'org-indent-initialize-agent)))
    (t
     ;; Mode was turned off (or we refused to turn it on)
     (kill-local-variable 'org-adapt-indentation)
