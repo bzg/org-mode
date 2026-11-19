@@ -12620,7 +12620,7 @@ global variables, include:
 - =CREATOR= ::
 
   #+cindex: @samp{CREATOR}, keyword
-  #+vindex: org-expot-creator-string
+  #+vindex: org-export-creator-string
   Entity responsible for output generation
   (~org-export-creator-string~).
 
@@ -14357,7 +14357,7 @@ respecting baselines and ascent.  The LaTeX source for an image is
 available as its alt-text in the HTML document.
 
 #+vindex: org-html-latex-image-options
-The apperance and inclusion method of LaTeX preview images in HTML
+The appearance and inclusion method of LaTeX preview images in HTML
 exports is governed by the option ~org-html-latex-image-options~.  In
 particular, the =:image-dir= key controls the absolute or relative
 path where LaTeX preview images are stored.
@@ -15634,7 +15634,7 @@ set it to =toc=:
 #+cindex: LaTeX ToC export a la ~org~
 #+cindex: @samp{org-latex-toc-include-unnumbered}
 If you want the LaTeX exporter to behave like other exporters,
-customise the variable ~org-latex-toc-include-unnumbered~ and
+customize the variable ~org-latex-toc-include-unnumbered~ and
 set it to ~t~:
 
 #+begin_example
@@ -24286,7 +24286,7 @@ community and the code.
 
 - Gregory Chernov patched support for Lisp forms into table
   calculations and improved XEmacs compatibility, in particular by
-  porting =nouline.el= to XEmacs.
+  porting =noutline.el= to XEmacs.
 
 - Sacha Chua suggested copying some linking code from Planner.
 
