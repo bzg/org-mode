@@ -31,6 +31,9 @@
 
 (require 'org-macs)
 
+(declare-function outline-next-heading "outline" ())
+(declare-function outline-previous-heading "outline" ())
+
 ;;;; Groups
 
 ;; It was used only for two non-obsolete variables.

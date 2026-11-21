@@ -509,7 +509,7 @@ must be positive"))
   "Return a description for a BBDB link."
   (or (org-string-nw-p desc)
       (if (string-prefix-p "bbdb:" link)
-          (string-remove-prefix "bbdb:" link))))
+          (substring link (length "bbdb:")))))
 
 (defun org-bbdb-anniv-export-ical ()
   "Extract anniversaries from BBDB and convert them to icalendar format."
