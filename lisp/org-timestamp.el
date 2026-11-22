@@ -432,6 +432,11 @@ When SUPPRESS-TMP-DELAY is non-nil, suppress delays like
 	   (`hour (min (match-end 7) origin))
 	   (`minute (min (1- (match-end 8)) origin))
 	   ((pred integerp) (min (1- (match-end 0)) origin))
+           ;; Point was on a bracket.  However, the timestamp length
+           ;; might have changed, so refer to (match-end 0) for the
+           ;; closing one.
+           (`bracket (if (> origin (match-beginning 0)) (1- (match-end 0))
+                       origin))
 	   ;; Point was right after the timestamp.  However, the
 	   ;; timestamp length might have changed, so refer to
 	   ;; (match-end 0) instead.

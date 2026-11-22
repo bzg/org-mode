@@ -9877,7 +9877,24 @@ SCHEDULED: <2026-10-01 +1d>
                                 (concat "12:0" (number-to-string (1+ i)))))
     (dotimes (i 9)
       (test-time-stamp-rounding "<2026-03-14 12:00>" (1+ i) -1
-                                (concat "11:5" (number-to-string (- 9 i)))))))
+                                (concat "11:5" (number-to-string (- 9 i))))))
+  ;; Point on the closing bracket stays on it when rewriting the
+  ;; weekday name makes the timestamp shorter or longer.
+  (let ((system-time-locale "C"))
+    (should
+     (eq 'bracket
+         (org-test-with-temp-text "<2026-03-18 Wednesday<point>>"
+           (org-timestamp-change 1 'day)
+           ;; 'buffer-string' is now "<2026-03-19 Thu>"
+           ;; Timestamp became shorter
+           (org-at-timestamp-p 'lax))))
+    (should
+     (eq 'bracket
+         (org-test-with-temp-text "<2026-03-18 三<point>>"
+           (org-timestamp-change 1 'day)
+           ;; 'buffer-string' is now "<2026-03-19 Thu>"
+           ;; Timestamp grew longer
+           (org-at-timestamp-p 'lax))))))
 
 (ert-deftest test-org/org-timestamp-change/bad ()
   "Promises that are currently broken in `org-timestamp-change'."
