@@ -1713,7 +1713,7 @@ specified in the properties of the current outline entry."
 ALTS is a character, or cons of two character options where each
 option may be either the numeric code of a single character or
 a list of character alternatives.  For example, to split on
-balanced instances of \"[ \t]:\", set ALTS to ((32 9) . 58)."
+balanced instances of \"[ \\t]:\", set ALTS to ((?\\s ?\\t) . ?:)."
   (with-temp-buffer
     (insert string)
     (goto-char (point-min))
@@ -1811,7 +1811,7 @@ in parameters.  Return an alist."
 			(org-babel-read (org-babel-chomp (match-string 2 arg))
 					no-eval))
 		(cons (intern (org-babel-chomp arg)) nil)))
-	    (let ((raw (org-babel-balanced-split string '((32 9) . 58))))
+	    (let ((raw (org-babel-balanced-split string '((?\s ?\t) . ?:))))
               (cons (car raw)
 		    (mapcar (lambda (r) (concat ":" r)) (cdr raw)))))))))
 
@@ -1830,7 +1830,7 @@ HEADER-ARGUMENTS is an alist of all the arguments."
                 (or
 	         (mapcar (lambda (v) (push (cons :var (org-trim v)) results))
 		         (org-babel-join-splits-near-ch
-		          61 (org-babel-balanced-split (or (cdr pair) "") 32)))
+		          ?= (org-babel-balanced-split (or (cdr pair) "") ?\s)))
                  (push `(:var) results))
 	      (push pair results)))
 	  header-arguments)
