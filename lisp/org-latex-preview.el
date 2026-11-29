@@ -458,6 +458,26 @@ the image.")
 (defconst org-latex-preview--overlay-priority -80
   "The priority used with preview overlays.")
 
+(unless (boundp 'untrusted-content)
+  (defvar untrusted-content nil))
+(defvar untrusted-content) ; defined in files.el since Emacs 29.3
+(defvar org--latex-preview-when-risky nil
+  "If non-nil, enable LaTeX preview in Org buffers from unsafe source.
+
+Some specially designed LaTeX code may generate huge pdf or log files
+that may exhaust disk space.
+
+This variable controls how to handle LaTeX preview when rendering LaTeX
+fragments that originate from incoming email messages.  It has no effect
+when Org mode is unable to determine the origin of the Org buffer.
+
+An Org buffer is considered to be from unsafe source when the
+variable `untrusted-content' has a non-nil value in the buffer.
+
+If this variable is non-nil, LaTeX previews are rendered unconditionally.
+
+This variable may be renamed or changed in the future.")
+
 
 ;;;; Code for `org-latex-preview-mode':
 ;;
@@ -526,7 +546,7 @@ the image.")
       (when (eq (overlay-get o 'org-overlay-type)
                 'org-latex-overlay)
         (if (or ov (not (and (= beg (overlay-start o))
-                             (= end (overlay-end o)))))
+                           (= end (overlay-end o)))))
             (delete-overlay o)
           (setq ov o)
           ;; Reset all potentially modified properties.
@@ -1486,7 +1506,9 @@ Prefix arguments are handled as follows:
 MODE can also be a org-element LaTeX environment or fragment, which
 will be treated as \"point\"."
   (interactive "P" org-mode)
-  (when (display-graphic-p)
+  (when (and (display-graphic-p)
+             (not (and untrusted-content
+                     (not org--latex-preview-when-risky))))
     (unless (and mode (symbolp mode))
       (setq mode
             (pcase (car-safe mode)
