@@ -131,14 +131,12 @@
 (require 'org-macs)
 (org-assert-version)
 
-(require 'org)
 (require 'ol)
 
 (declare-function org-publish-get-project-from-filename "ox-publish"
 		  (filename &optional up))
 
 (defvar org-capture-link-is-already-stored)
-(defvar org-capture-templates)
 
 (defgroup org-protocol nil
   "Intercept calls from emacsclient to trigger custom actions.
