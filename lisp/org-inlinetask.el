@@ -81,9 +81,11 @@
 (require 'org-macs)
 (org-assert-version)
 
-(require 'org)
-(defvar org-inlinetask-min-level)
-(declare-function org-inlinetask-outline-regexp "org-element" ())
+(require 'org-element)
+(require 'org-mode)
+(require 'org-edit-structure)
+
+(declare-function org-get-valid-level "org")
 
 (defgroup org-inlinetask nil
   "Options concerning inline tasks in Org mode."
