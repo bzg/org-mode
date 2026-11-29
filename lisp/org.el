@@ -134,7 +134,6 @@
 Stars are put in group 1 and the trimmed body in group 2.")
 
 (declare-function calendar-check-holidays "holidays" (date))
-(declare-function Info-goto-node "info" (nodename &optional fork strict-case))
 (declare-function feature-file "loadhist" (feature))
 (declare-function org-add-archive-files "org-archive" (files))
 (declare-function org-agenda-list "org-agenda" (&optional arg start-day span with-hour))
@@ -2614,54 +2613,6 @@ package ox-bibtex by Taru Karttunen."
 ;;;; Functions extending outline functionality
 
 (require 'org-move)
-
-;;; Conveniently switch to Info nodes
-
-(defun org-info-find-node (&optional nodename)
-  "Find Info documentation NODENAME or Org documentation according context.
-Started from `gnus-info-find-node'."
-  (interactive)
-  (Info-goto-node
-   (or nodename
-       (let ((default-org-info-node "(org) Top"))
-         (cond
-          ((eq 'org-agenda-mode major-mode) "(org) Agenda Views")
-          ((eq 'org-mode major-mode)
-           (let* ((context (org-element-at-point))
-                  (element-info-nodes ; compare to `org-element-all-elements'.
-                   `((babel-call . "(org) Evaluating Code Blocks")
-                     (center-block . "(org) Paragraphs")
-                     (clock . ,default-org-info-node)
-                     (comment . "(org) Comment Lines")
-                     (comment-block . "(org) Comment Lines")
-                     (diary-sexp . ,default-org-info-node)
-                     (drawer . "(org) Drawers")
-                     (dynamic-block . "(org) Dynamic Blocks")
-                     (example-block . "(org) Literal Examples")
-                     (export-block . "(org) ASCII/Latin-1/UTF-8 export")
-                     (fixed-width . ,default-org-info-node)
-                     (footnote-definition . "(org) Creating Footnotes")
-                     (headline . "(org) Document Structure")
-                     (horizontal-rule . "(org) Built-in Table Editor")
-                     (inlinetask . ,default-org-info-node)
-                     (item . "(org) Plain Lists")
-                     (keyword . "(org) Per-file keywords")
-                     (latex-environment . "(org) LaTeX Export")
-                     (node-property . "(org) Properties and Columns")
-                     (paragraph . "(org) Paragraphs")
-                     (plain-list . "(org) Plain Lists")
-                     (planning . "(org) Deadlines and Scheduling")
-                     (property-drawer . "(org) Properties and Columns")
-                     (quote-block . "(org) Paragraphs")
-                     (section . ,default-org-info-node)
-                     (special-block . ,default-org-info-node)
-                     (src-block . "(org) Working with Source Code")
-                     (table . "(org) Tables")
-                     (table-row . "(org) Tables")
-                     (verse-block . "(org) Paragraphs"))))
-             (or (cdr (assoc (car context) element-info-nodes))
-                 default-org-info-node)))
-          (t default-org-info-node))))))
 
 
 

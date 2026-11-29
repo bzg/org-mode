@@ -90,6 +90,7 @@
 (declare-function org-add-archive-files "org-archive" (files))
 (declare-function org-capture "org-capture" (&optional goto keys))
 (declare-function org-clock-modify-effort-estimate "org-clock" (&optional value))
+(declare-function org-info-find-node "org-misc")
 
 (defvar calendar-mode-map)
 (defvar org-clock-current-task)
