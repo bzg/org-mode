@@ -34,8 +34,10 @@
 (org-assert-version)
 
 (require 'cl-lib)
-(require 'org)
 (require 'org-table)
+(require 'org-element)
+(require 'ob-core)
+(require 'org-time)
 
 (declare-function gnuplot-mode "ext:gnuplot" ())
 (declare-function gnuplot-send-buffer-to-gnuplot "ext:gnuplot" ())
