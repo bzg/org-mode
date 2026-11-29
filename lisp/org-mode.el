@@ -48,6 +48,15 @@
 (declare-function org-agenda-files "org")
 (declare-function org-latex-preview "org-latex-preview")
 
+(defvar org-todo-keywords-1)
+(defvar org-done-keywords)
+(defvar org-todo-heads)
+(defvar org-todo-sets)
+(defvar org-todo-log-states)
+(defvar org-todo-kwd-alist)
+(defvar org-todo-key-alist)
+(defvar org-todo-key-trigger)
+
 (defcustom org-mode-hook nil
   "Mode hook for Org mode, run after the mode was turned on."
   :group 'org
