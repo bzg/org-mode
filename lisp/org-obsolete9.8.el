@@ -47,6 +47,7 @@
 (define-obsolete-variable-alias 'org-inline-image-overlays
   'org-link-preview-overlays "9.8")
 
+(declare-function org-archive-subtree "org-archive")
 (define-obsolete-function-alias 'org-advertized-archive-subtree
   #'org-archive-subtree "9.8")
 

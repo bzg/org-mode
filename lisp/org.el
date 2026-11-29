@@ -66,14 +66,6 @@
 ;;
 ;;; Code:
 
-(defvar org-inlinetask-min-level)
-(defvar org-footnote-definition-re)
-(defvar org-comment-regexp)
-(declare-function org-collect-keywords "org-element" (keywords &optional unique directory))
-(declare-function org-element-org-data "org-element" ())
-
-;;;; Require other packages
-
 (require 'org-macs)
 (org-assert-version)
 
@@ -137,87 +129,23 @@
 
 (require 'org-cycle)
 
-(defvar org-property-re)
-
 (defvar org-heading-regexp "^\\(\\*+\\)\\(?: +\\(.*?\\)\\)?[ \t]*$"
   "Matches a headline, putting stars and text into groups.
 Stars are put in group 1 and the trimmed body in group 2.")
 
 (declare-function calendar-check-holidays "holidays" (date))
 (declare-function Info-goto-node "info" (nodename &optional fork strict-case))
-(declare-function isearch-no-upper-case-p "isearch" (string regexp-flag))
 (declare-function feature-file "loadhist" (feature))
 (declare-function org-add-archive-files "org-archive" (files))
-(declare-function org-agenda-entry-get-agenda-timestamp "org-agenda" (pom))
-(declare-function org-agenda-todo-yesterday "org-agenda" (&optional arg))
 (declare-function org-agenda-list "org-agenda" (&optional arg start-day span with-hour))
-(declare-function org-agenda-redo "org-agenda" (&optional all))
-(declare-function org-archive-subtree "org-archive" (&optional find-done))
-(declare-function org-archive-subtree-default "org-archive" ())
-(declare-function org-archive-to-archive-sibling "org-archive" ())
-(declare-function org-attach "org-attach" ())
 (declare-function org-attach-dir "org-attach"
 		  (&optional create-if-not-exists-p no-fs-check))
-(declare-function org-babel-do-in-edit-buffer "ob-core" (&rest body) t)
 (declare-function org-babel-tangle-file "ob-tangle" (file &optional target-file lang))
-(declare-function org-beamer-mode "ox-beamer" (&optional prefix) t)
-(declare-function org-clock-auto-clockout "org-clock" ())
-(declare-function org-clock-cancel "org-clock" ())
-(declare-function org-clock-display "org-clock" (&optional arg))
-(declare-function org-clock-get-last-clock-out-time "org-clock" ())
-(declare-function org-clock-goto "org-clock" (&optional select))
-(declare-function org-clock-in "org-clock" (&optional select start-time))
-(declare-function org-clock-out "org-clock" (&optional switch-to-state fail-quietly at-time))
-(declare-function org-clock-out-if-current "org-clock" ())
-(declare-function org-clock-remove-overlays "org-clock" (&optional beg end noremove))
-(declare-function org-clock-report "org-clock" (&optional arg))
-(declare-function org-clock-sum "org-clock" (&optional tstart tend headline-filter propname))
-(declare-function org-clock-sum-current-item "org-clock" (&optional tstart))
-(declare-function org-clock-timestamps-down "org-clock" (&optional n))
-(declare-function org-clock-timestamps-up "org-clock" (&optional n))
 (declare-function org-clock-update-time-maybe "org-clock" ())
-(declare-function org-clocktable-shift "org-clock" (dir n))
-(declare-function org-columns-quit "org-colview" ())
-(declare-function org-columns-insert-dblock "org-colview" ())
-(declare-function org-duration-from-minutes "org-duration" (minutes &optional fmt canonical))
-(declare-function org-duration-to-minutes "org-duration" (duration &optional canonical))
-(declare-function org-export-dispatch "ox" (&optional arg))
-(declare-function org-export-get-backend "ox" (name))
-(declare-function org-export-get-environment "ox" (&optional backend subtreep ext-plist))
-(declare-function org-feed-goto-inbox "org-feed" (feed))
-(declare-function org-feed-update-all "org-feed" ())
-(declare-function org-goto "org-goto" (&optional alternative-interface))
-(declare-function org-id-get-create "org-id" (&optional force))
-(declare-function org-inlinetask-outline-regexp "org-inlinetask" ())
-(declare-function org-inlinetask-demote "org-inlinetask" ())
-(declare-function org-inlinetask-promote "org-inlinetask" ())
-(declare-function org-latex-make-preamble "ox-latex" (info &optional template snippet?))
-(declare-function org-num-mode "org-num" (&optional arg))
-(declare-function org-plot/gnuplot "org-plot" (&optional params))
-(declare-function org-persist-load "org-persist")
 (declare-function org-tags-view "org-agenda" (&optional todo-only match))
-(declare-function org-timer "org-timer" (&optional restart no-insert))
-(declare-function org-timer-item "org-timer" (&optional arg))
-(declare-function org-timer-pause-or-continue "org-timer" (&optional stop))
-(declare-function org-timer-start "org-timer" (&optional offset))
-(declare-function org-toggle-archive-tag "org-archive" (&optional find-done))
-(declare-function org-latex-preview "org-latex-preview" (&optional mode))
-
-(defvar org-agenda-buffer-name)
-(defvar org-element-paragraph-separate)
-(defvar org-element-cache-map-continue-from)
-(defvar org-element--timestamp-regexp)
-(defvar org-indent-indentation-per-level)
-(defvar org-radio-target-regexp)
-(defvar org-target-link-regexp)
-(defvar org-target-regexp)
-(defvar org-id-overriding-file-name)
-(defvar org-edit-src-content-indentation)
 
 ;; load languages based on value of `org-babel-load-languages'
 (defvar org-babel-load-languages)
-
-(defvar crm-separator)  ; dynamically scoped param
 
 ;;;###autoload
 (defun org-babel-do-load-languages (sym value)
@@ -806,45 +734,14 @@ scope."
 
 ;;; Functions and variables from their packages
 ;;  Declared here to avoid compiler warnings
-(defvar mark-active)
 
 ;; Various packages
-(declare-function calc-eval "calc" (str &optional separator &rest args))
 (declare-function calendar-forward-day "cal-move" (arg))
 (declare-function calendar-goto-date "cal-move" (date))
 (declare-function calendar-goto-today "cal-move" ())
-(declare-function calendar-iso-from-absolute "cal-iso" (date))
-(declare-function calendar-iso-to-absolute "cal-iso" (date))
-(declare-function org-agenda-change-all-lines
-		  "org-agenda"
-		  (newhead hdmarker &optional fixface just-this))
 (declare-function org-agenda-copy-local-variable "org-agenda" (var))
-(declare-function org-agenda-format-item
-		  "org-agenda"
-		  (extra txt &optional level category tags dotime
-			 remove-re habitp))
-(declare-function org-agenda-new-marker "org-agenda" (&optional pos))
-(declare-function org-agenda-save-markers-for-cut-and-paste
-		  "org-agenda"
-		  (beg end))
-(declare-function org-agenda-set-restriction-lock "org-agenda" (&optional type))
-(declare-function org-agenda-skip "org-agenda" (&optional element))
 (declare-function org-attach-reveal "org-attach" ())
 (declare-function org-attach-reveal-in-emacs "org-attach" ())
-(declare-function org-indent-mode "org-indent" (&optional arg))
-(declare-function org-inlinetask-goto-end "org-inlinetask" ())
-(declare-function org-inlinetask-in-task-p "org-inlinetask" ())
-(declare-function parse-time-string "parse-time" (string &optional form))
-
-(defvar align-mode-rules-list)
-(defvar calc-embedded-close-formula)
-(defvar calc-embedded-open-formula)
-(defvar calc-embedded-open-mode)
-(defvar org-agenda-tags-todo-honor-ignore-options)
-(defvar remember-data-file)
-
-(declare-function org-clock-save-markers-for-cut-and-paste "org-clock" (beg end))
-(declare-function org-clock-update-mode-line "org-clock" (&optional refresh))
 
 (defgroup org-archive nil
   "Options concerning archiving in Org mode."
@@ -865,17 +762,6 @@ Instead, use the key `v' to cycle the archives-mode in the agenda."
   :group 'org-archive
   :group 'org-properties
   :type 'boolean)
-
-;; Declare Column View Code
-
-(declare-function org-columns-get-format-and-top-level "org-colview" ())
-(declare-function org-columns-compute "org-colview" (property))
-
-;; Declare ID code
-
-(declare-function org-id-locations-load "org-id")
-(declare-function org-id-locations-save "org-id")
-(defvar org-id-track-globally)
 
 ;;; Variables for pre-computed regular expressions, all buffer local
 
@@ -956,14 +842,6 @@ After a match, the following groups carry important information:
 (defvar org-selected-window nil
   "Used in various places to store a window configuration.")
 
-(defvar org-last-state)
-
-;; Defined somewhere in this file, but used before definition.
-(defvar org-entities)     ;; defined in org-entities.el
-(defvar org-struct-menu)
-(defvar org-org-menu)
-(defvar org-tbl-menu)
-
 ;;;; Define the Org mode
 
 (defun org-before-change-function (_beg _end)
@@ -971,9 +849,6 @@ After a match, the following groups carry important information:
   (setq org-table-may-need-update t))
 (defvar org-mode-map)
 (defvar org-agenda-keep-modes nil)      ; Dynamically-scoped param.
-
-(defvar bidi-paragraph-direction)
-(defvar buffer-face-mode-face)
 
 (require 'outline)
 
@@ -992,9 +867,6 @@ After a match, the following groups carry important information:
 ;; babel
 (require 'ob)
 
-(defvar org-element-cache-version); Defined in org-element.el
-(defvar org-element-cache-persistent); Defined in org-element.el
-(defvar org-element-use-cache); Defined in org-element.el
 (defvar org-mode-loading nil
   "Non-nil during Org mode initialization.")
 
@@ -1604,9 +1476,6 @@ to read."
      (t (error "This should not happen")))))
 
 
-;;;; Refiling
-
-(declare-function org-string-nw-p "org-macs" (s))
 ;;;; Completion
 
 (declare-function org-export-backend-options "ox" (cl-x) t)
