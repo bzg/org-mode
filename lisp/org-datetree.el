@@ -36,8 +36,13 @@
 (org-assert-version)
 
 (require 'cal-iso)
-(require 'org)
 (require 'org-element)
+(require 'org-edit-structure)
+(require 'org-move)
+(require 'org-narrow)
+
+(declare-function org-back-over-empty-lines "org")
+(declare-function org-get-valid-level "org")
 
 (defcustom org-datetree-add-timestamp nil
   "When non-nil, add a time stamp matching date of entry.
