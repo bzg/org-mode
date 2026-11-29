@@ -41,13 +41,14 @@
 
 (require 'org-macs)
 (require 'org-compat)
-(require 'org)
+(require 'org-indent-static)
+(require 'org-font-lock)
+(require 'outline)
 
 (require 'cl-lib)
 
 (declare-function org-list-item-body-column "org-list" (item))
 (defvar org-inlinetask-show-first-star)
-(defvar org-property-re)
 
 (defgroup org-indent nil
   "Options concerning dynamic virtual outline indentation."
