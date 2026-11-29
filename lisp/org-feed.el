@@ -91,7 +91,9 @@
 (require 'org-macs)
 (org-assert-version)
 
-(require 'org)
+(require 'org-mark-ring)
+(require 'org-move)
+(require 'org-edit-structure)
 
 (declare-function url-retrieve-synchronously "url"
                   (url &optional silent inhibit-cookies timeout))
@@ -101,6 +103,7 @@
 (declare-function xml-get-attribute-or-nil "xml" (node attribute))
 (declare-function xml-substitute-special "xml" (string))
 
+(declare-function org-get-valid-level "org")
 (declare-function org-capture-escaped-% "org-capture" ())
 (declare-function org-capture-expand-embedded-elisp "org-capture" (&optional mark))
 (declare-function org-capture-inside-embedded-elisp-p "org-capture" ())
