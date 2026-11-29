@@ -377,6 +377,8 @@ Your patch will be posted to the Org mailing list.
      "--"
      ["Expand This Menu" org-create-customize-menu t])
     ["Send Bug Report" org-submit-bug-report t]
+    ["Send Feature Request" org-submit-feature-request t]
+    ["Send Patch" org-submit-patch t]
     "--"
     ("Restart/Reload"
      ["Restart Org in Current Buffer" org-mode-restart t]
