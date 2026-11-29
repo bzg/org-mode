@@ -200,7 +200,6 @@ For backward compatibility, this variable may also be just a list
 of keywords.  In this case the interpretation (sequence or type) will be
 taken from the (otherwise obsolete) variable `org-todo-interpretation'."
   :group 'org-todo
-  :group 'org-keywords
   :type '(choice
 	  (repeat :tag "Old syntax, just keywords"
 		  (string :tag "Keyword"))

@@ -619,6 +619,11 @@ commands behave.
 
 ** Removed or renamed functions and variables
 
+*** ~org-keywords~ customization group is now obsolete
+
+I was only used for two custom options that are already in ~org-todo~
+group.
+
 *** ~org-html-style~ has been removed
 
 This variable has been obsolete since Org 8.0.

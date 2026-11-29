@@ -31,6 +31,14 @@
 
 (require 'org-macs)
 
+;;;; Groups
+
+;; It was used only for two non-obsolete variables.
+(defgroup org-keywords nil
+  "Keywords in Org mode."
+  :tag "Org Keywords"
+  :group 'org)
+
 ;;;; Obsolete aliases
 
 (define-obsolete-function-alias 'org-file-has-changed-p

@@ -547,11 +547,6 @@ When FORCE, load backends even when ox is loaded."
 
 (eval-after-load 'ox '(org-load-export-backends 'force))
 
-(defgroup org-keywords nil
-  "Keywords in Org mode."
-  :tag "Org Keywords"
-  :group 'org)
-
 (defgroup org-structure nil
   "Options concerning the general structure of Org files."
   :tag "Org Structure"

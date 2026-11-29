@@ -119,7 +119,6 @@ property and include the word \"recursive\" into the value."
 (defcustom org-closed-keep-when-no-todo nil
   "Remove CLOSED: timestamp when switching back to a non-todo state?"
   :group 'org-todo
-  :group 'org-keywords
   :version "24.4"
   :package-version '(Org . "8.0")
   :type 'boolean)
