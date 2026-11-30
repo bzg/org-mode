@@ -1829,6 +1829,12 @@ for the columns according to COLUMNS-FORMAT."
     (cons (mapcar #'org-columns--spec-title org-columns-current-fmt-compiled)
 	  (cons 'hline (nreverse table)))))
 
+(defun org-quote-vert (s)
+  "Replace \"|\" with \"\\vert\" in S."
+  (while (string-match "|" s)
+    (setq s (replace-match "\\vert" t t s)))
+  s)
+
 (defun org-columns--clean-item (item)
   "Remove sensitive contents from string ITEM.
 This includes objects that may not be duplicated within
