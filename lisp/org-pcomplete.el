@@ -47,12 +47,12 @@
 (declare-function org-entry-properties "org" (&optional pom which))
 (declare-function org-export-backend-options "ox" (cl-x) t)
 (declare-function org-get-buffer-tags "org" ())
-(declare-function org-get-export-keywords "org" ())
 (declare-function org-get-tags "org" (&optional pos local))
 (declare-function org-link-heading-search-string "ol" (&optional string))
 (declare-function org-tag-alist-to-string "org" (alist &optional skip-key))
 (declare-function org-time-stamp-format "org" (&optional with-time inactive custom))
 (declare-function org-priority-to-string "org" (priority))
+(declare-function org-export-backend-name "ox" (cl-x) t)
 
 (defvar org-babel-common-header-args-w-values)
 (defvar org-current-tag-alist)
@@ -224,6 +224,22 @@ When completing for #+STARTUP, for example, this function returns
 
 
 ;;; Completion functions
+
+(defun org-get-export-keywords ()
+  "Return a list of all currently understood export keywords.
+Export keywords include options, block names, attributes and
+keywords relative to each registered export backend."
+  (let (keywords)
+    (dolist (backend
+	     (bound-and-true-p org-export-registered-backends)
+	     (delq nil keywords))
+      ;; Backend name (for keywords, like #+LATEX:)
+      (push (upcase (symbol-name (org-export-backend-name backend))) keywords)
+      ;; Backend attributes, like #+ATTR_LATEX:
+      (push (format "ATTR_%s" (upcase (symbol-name (org-export-backend-name backend)))) keywords)
+      (dolist (option-entry (org-export-backend-options backend))
+	;; Backend options.
+	(push (nth 1 option-entry) keywords)))))
 
 (defun pcomplete/org-mode/file-option ()
   "Complete against all valid file options."
