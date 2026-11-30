@@ -570,6 +570,33 @@ used as a communication channel."
 			 categories)))))))
    ","))
 
+(defun org-diary-to-ical-string (frombuf)
+  "Get iCalendar entries from diary entries in buffer FROMBUF.
+This uses the icalendar.el library."
+  (let* ((tmpdir temporary-file-directory)
+	 (tmpfile (make-temp-name
+		   (expand-file-name "orgics" tmpdir)))
+	 buf rtn b e)
+    (unwind-protect
+        (with-current-buffer frombuf
+          (if (fboundp 'diary-icalendar-export-region)
+              (diary-icalendar-export-region (point-min) (point-max) tmpfile)
+            ;; Emacs < 31
+            (with-suppressed-warnings ((obsolete icalendar-export-region))
+              (icalendar-export-region (point-min) (point-max) tmpfile)))
+          (setq buf (find-buffer-visiting tmpfile))
+          (set-buffer buf)
+          (goto-char (point-min))
+          (when (re-search-forward "^BEGIN:VEVENT" nil t)
+	    (setq b (match-beginning 0)))
+          (goto-char (point-max))
+          (when (re-search-backward "^END:VEVENT" nil t)
+	    (setq e (match-end 0)))
+          (setq rtn (if (and b e) (concat (buffer-substring b e) "\n") "")))
+      (when (and buf (buffer-live-p buf)) (kill-buffer buf))
+      (delete-file tmpfile))
+    rtn))
+
 ;; TODO: this should also support other fields such as DESCRIPTION,
 ;; CATEGORIES, LOCATION, LITERAL-ICAL, etc
 (defun org-icalendar-transcode-diary-sexp (sexp uid summary)
