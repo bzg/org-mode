@@ -36,8 +36,6 @@
 
 ;;; Function Declarations
 
-(defvar org-latex-default-packages-alist)
-(defvar org-latex-packages-alist)
 (defvar orgtbl-exp-regexp)
 
 (declare-function engrave-faces-latex-gen-preamble "ext:engrave-faces-latex")
@@ -427,7 +425,29 @@ to \"\\autoref{%s}\" or \"\\cref{%s}\" for example."
   "The default LaTeX class."
   :group 'org-export-latex
   :type '(string :tag "LaTeX class"))
+;;;
+(defun org-set-packages-alist (var val &optional buffer-local)
+  "Set the packages alist and make sure it has at least 3 elements per entry.
+Minimum will be:
+(ARGS PACKAGE t)
+which will make packages be used in snippets too."
+  (let ((set-function (if buffer-local
+                          #'set-local #'set-default-toplevel-value)))
+    (funcall set-function var
+             (mapcar (lambda (x)
+		       (if (and (consp x) (= (length x) 2))
+			   (list (car x) (nth 1 x) t)
+		         x))
+		     val))))
 
+(defun org-get-packages-alist (var)
+  "Get the packages alist and make sure it has 3 elements per entry."
+  (mapcar (lambda (x)
+	    (if (and (consp x) (= (length x) 2))
+		(list (car x) (nth 1 x) t)
+	      x))
+	  (default-value var)))
+;;;
 (defcustom org-latex-default-packages-alist
   '(;; amsmath before fontspec for lualatex and xetex
     (""     "amsmath"   t ("lualatex" "xelatex"))

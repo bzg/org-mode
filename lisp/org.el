@@ -702,21 +702,6 @@ scope."
 	      (const :tag "Agenda Archives" agenda-archives)
 	      (repeat :inline t (file))))
 
-(defun org-set-packages-alist (var val)
-  "Set the packages alist and make sure it has 3 elements per entry."
-  (set-default-toplevel-value var (mapcar (lambda (x)
-		                            (if (and (consp x) (= (length x) 2))
-			                        (list (car x) (nth 1 x) t)
-		                              x))
-		                          val)))
-
-(defun org-get-packages-alist (var)
-  "Get the packages alist and make sure it has 3 elements per entry."
-  (mapcar (lambda (x)
-	    (if (and (consp x) (= (length x) 2))
-		(list (car x) (nth 1 x) t)
-	      x))
-	  (default-value var)))
 
 ;;; Functions and variables from their packages
 ;;  Declared here to avoid compiler warnings
