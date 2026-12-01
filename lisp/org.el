@@ -134,7 +134,6 @@
 Stars are put in group 1 and the trimmed body in group 2.")
 
 (declare-function feature-file "loadhist" (feature))
-(declare-function org-add-archive-files "org-archive" (files))
 (declare-function org-agenda-list "org-agenda" (&optional arg start-day span with-hour))
 (declare-function org-attach-dir "org-attach"
 		  (&optional create-if-not-exists-p no-fs-check))
@@ -2089,63 +2088,6 @@ and :keyword."
 
     (setq clist (nreverse (delq nil clist)))
     clist))
-
-;; Defined in org-agenda.el
-(defvar org-agenda-restrict)
-(defvar org-agenda-restrict-begin)
-(defvar org-agenda-restrict-end)
-(defun org-occur-in-agenda-files (regexp &optional _nlines)
-  "Call `multi-occur' with buffers for all agenda files."
-  (interactive "sOrg-files matching: ")
-  (let* ((files (org-agenda-files))
-	 (tnames (mapcar #'file-truename files))
-	 (extra org-agenda-text-search-extra-files)
-         (narrows nil))
-    (when (and (eq (car extra) 'agenda-archives)
-               (not org-agenda-restrict))
-      (setq extra (cdr extra))
-      (setq files (org-add-archive-files files)))
-    (unless org-agenda-restrict
-      (dolist (f extra)
-        (unless (member (file-truename f) tnames)
-	  (unless (member f files) (setq files (append files (list f))))
-	  (setq tnames (append tnames (list (file-truename f)))))))
-    (multi-occur
-     (mapcar (lambda (x)
-	       (with-current-buffer
-		   ;; FIXME: Why not just (find-file-noselect x)?
-		   ;; Is it to avoid the "revert buffer" prompt?
-		   (or (get-file-buffer x) (find-file-noselect x))
-                 (if (eq (current-buffer) org-agenda-restrict)
-		     (progn
-                       ;; Save the narrowing state.
-                       (push (list (current-buffer) (point-min) (point-max))
-                             narrows)
-                       (widen)
-                       (narrow-to-region org-agenda-restrict-begin
-				         org-agenda-restrict-end))
-		   (widen))
-		 (current-buffer)))
-	     files)
-     regexp)
-    ;; Restore the narrowing.
-    (dolist (narrow narrows)
-      (with-current-buffer (car narrow)
-        (widen)
-        (narrow-to-region (nth 1 narrow) (nth 2 narrow))))))
-
-(add-hook 'occur-mode-find-occurrence-hook
-	  (lambda () (when (derived-mode-p 'org-mode) (org-fold-reveal))))
-
-(defun org-occur-link-in-agenda-files ()
-  "Create a link and search for it in the agendas.
-The link is not stored in `org-stored-links', it is just created
-for the search purpose."
-  (interactive)
-  (let ((link (condition-case nil
-		  (org-store-link nil)
-		(error "Unable to create a link to here"))))
-    (org-occur-in-agenda-files (regexp-quote link))))
 
 (defun org-back-over-empty-lines ()
   "Move backwards over whitespace, to the beginning of the first empty line.
