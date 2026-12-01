@@ -224,8 +224,7 @@
      ["Insert Environment" cdlatex-environment (fboundp 'cdlatex-environment)]
      ["Insert Math Symbol" cdlatex-math-symbol (fboundp 'cdlatex-math-symbol)]
      ["Modify Math Symbol" org-cdlatex-math-modify
-      (org-inside-LaTeX-fragment-p)]
-     ["Insert Citation" org-reftex-citation t])
+      (org-inside-LaTeX-fragment-p)])
     "--"
     ("Documentation"
      ["Show Version" org-version t]

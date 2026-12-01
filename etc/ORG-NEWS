@@ -619,6 +619,17 @@ commands behave.
 
 ** Removed or renamed functions and variables
 
+*** ~org-reftex-citation~ is now obsolete and the key binding is removed
+
+This command predates native citation support.
+The key binding and menu entry for the function have been removed as well.
+Please let us know if you are still using the comment.
+To bind it back, use
+
+#+begin_src emacs-lisp
+(org-defkey org-mode-map (kbd "C-c C-x [") #'org-reftex-citation)
+#+end_src
+
 *** ~org-keywords~ customization group is now obsolete
 
 I was only used for two custom options that are already in ~org-todo~

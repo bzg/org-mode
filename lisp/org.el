@@ -2328,39 +2328,6 @@ region only contains such lines."
                 (forward-line)))))))
       (set-marker end nil))))
 
-
-;;; Other stuff
-
-(defvar reftex-docstruct-symbol)
-(defvar org--rds)
-
-(defun org-reftex-citation ()
-  "Use `reftex-citation' to insert a citation into the buffer.
-This looks for a line like
-
-#+BIBLIOGRAPHY: foo plain option:-d
-
-and derives from it that foo.bib is the bibliography file relevant
-for this document.  It then installs the necessary environment for RefTeX
-to work in this buffer and calls `reftex-citation'  to insert a citation
-into the buffer.
-
-Export of such citations to both LaTeX and HTML is handled by the contributed
-package ox-bibtex by Taru Karttunen."
-  (interactive nil org-mode)
-  (let ((reftex-docstruct-symbol 'org--rds)
-	org--rds bib)
-    (org-with-wide-buffer
-     (let ((case-fold-search t)
-	   (re "^[ \t]*#\\+BIBLIOGRAPHY:[ \t]+\\([^ \t\n]+\\)"))
-       (if (not (save-excursion
-		(or (re-search-forward re nil t)
-		    (re-search-backward re nil t))))
-	   (user-error "No bibliography defined in file")
-	 (setq bib (concat (match-string 1) ".bib")
-	       org--rds (list (list 'bib bib))))))
-    (call-interactively #'reftex-citation)))
-
 ;;;; Functions extending outline functionality
 
 (require 'org-move)
