@@ -118,9 +118,13 @@ When called from Lisp, the timestamp is inactive if INACTIVE is
 non-nil."
   (interactive "P" org-mode)
   (let* ((ts (cond
-	      ((org-at-date-range-p t)
-	       (match-string (if (< (point) (- (match-beginning 2) 2)) 1 2)))
-	      ((org-at-timestamp-p 'lax) (match-string 0))))
+              ;; Custom 'display' properties like those added by
+              ;; 'org-display-custom-times' are not conducive to
+              ;; minibuffer editing so we strip text properties here.
+              ((org-at-date-range-p t)
+               (match-string-no-properties (if (< (point) (- (match-beginning 2) 2)) 1 2)))
+              ((org-at-timestamp-p 'lax)
+               (match-string-no-properties 0))))
 	 ;; Default time is either the timestamp at point or today.
 	 ;; When entering a range, only the range start is considered.
          (default-time (and ts (org-time-string-to-time ts)))
