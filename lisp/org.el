@@ -133,14 +133,12 @@
   "Matches a headline, putting stars and text into groups.
 Stars are put in group 1 and the trimmed body in group 2.")
 
-(declare-function calendar-check-holidays "holidays" (date))
 (declare-function feature-file "loadhist" (feature))
 (declare-function org-add-archive-files "org-archive" (files))
 (declare-function org-agenda-list "org-agenda" (&optional arg start-day span with-hour))
 (declare-function org-attach-dir "org-attach"
 		  (&optional create-if-not-exists-p no-fs-check))
 (declare-function org-babel-tangle-file "ob-tangle" (file &optional target-file lang))
-(declare-function org-clock-update-time-maybe "org-clock" ())
 (declare-function org-tags-view "org-agenda" (&optional todo-only match))
 
 ;; load languages based on value of `org-babel-load-languages'
@@ -707,9 +705,6 @@ scope."
 ;;  Declared here to avoid compiler warnings
 
 ;; Various packages
-(declare-function calendar-forward-day "cal-move" (arg))
-(declare-function calendar-goto-date "cal-move" (date))
-(declare-function calendar-goto-today "cal-move" ())
 (declare-function org-agenda-copy-local-variable "org-agenda" (var))
 (declare-function org-attach-reveal "org-attach" ())
 (declare-function org-attach-reveal-in-emacs "org-attach" ())
