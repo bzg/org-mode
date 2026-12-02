@@ -654,11 +654,6 @@ scope."
 (declare-function org-attach-reveal "org-attach" ())
 (declare-function org-attach-reveal-in-emacs "org-attach" ())
 
-(defgroup org-archive nil
-  "Options concerning archiving in Org mode."
-  :tag "Org Archive"
-  :group 'org-structure)
-
 (defcustom org-columns-skip-archived-trees t
   "Non-nil means ignore archived trees when creating column view."
   :group 'org-archive
