@@ -769,6 +769,15 @@ package ox-bibtex by Taru Karttunen."
     (call-interactively #'reftex-citation)))
 (make-obsolete 'org-reftex-citation "predates native citation support" "10.0")
 
+(defun org-remove-keyword-keys (list)
+  "Remove a pair of parenthesis at the end of each string in LIST."
+  (mapcar (lambda (x)
+	    (if (string-match "(.*)$" x)
+		(substring x 0 (match-beginning 0))
+	      x))
+	  list))
+(make-obsolete 'org-remove-keyword-keys "no longer used" "10.0")
+
 (provide 'org-obsolete10.0)
 
 ;;; org-obsolete10.0.el ends here

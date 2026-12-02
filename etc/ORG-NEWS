@@ -619,6 +619,11 @@ commands behave.
 
 ** Removed or renamed functions and variables
 
+*** ~org-remove-keyword-keys~ is now obsolete
+
+This function is unused in Org code.
+Let us know if you still need it.
+
 *** ~org-reftex-citation~ is now obsolete and the key binding is removed
 
 This command predates native citation support.

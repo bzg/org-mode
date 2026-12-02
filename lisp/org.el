@@ -758,14 +758,6 @@ After a match, the following groups carry important information:
 2  the first time, range or not
 4  the second time, if it is a range.")
 
-(defun org-remove-keyword-keys (list)
-  "Remove a pair of parenthesis at the end of each string in LIST."
-  (mapcar (lambda (x)
-	    (if (string-match "(.*)$" x)
-		(substring x 0 (match-beginning 0))
-	      x))
-	  list))
-
 ;;; Some variables used in various places
 
 (defvar org-window-configuration nil
