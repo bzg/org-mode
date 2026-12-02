@@ -719,13 +719,6 @@ After a match, the following groups carry important information:
 (defvar org-mode-loading nil
   "Non-nil during Org mode initialization.")
 
-(defvar org-mode-tags-syntax-table
-  (let ((st (make-syntax-table org-mode-syntax-table)))
-    (modify-syntax-entry ?@ "w" st)
-    (modify-syntax-entry ?_ "w" st)
-    st)
-  "Syntax table including \"@\" and \"_\" as word constituents.")
-
 ;;;###autoload
 ;; Update `customize-package-emacs-version-alist'
 (add-to-list 'customize-package-emacs-version-alist
