@@ -326,6 +326,9 @@ the following lines anywhere in the buffer:
   :package-version '(Org . "8.0")
   :type 'boolean)
 
+;; FIXME: Org parser depends on the syntax table implicitly.  We may
+;; consider moving this table to Org parser and even defining it
+;; without inheritance to make Org syntax more deterministic.
 (defvar org-mode-syntax-table
   (let ((st (make-syntax-table outline-mode-syntax-table)))
     (modify-syntax-entry ?\" "\"" st)
