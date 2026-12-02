@@ -1978,13 +1978,6 @@ Returns the number of empty lines passed."
     (goto-char (min (point) pos))
     (count-lines (point) pos)))
 
-;;; TODO: Only called once, from ox-odt which should probably use
-;;; org-export-inline-image-p or something.
-(defun org-file-image-p (file)
-  "Return non-nil if FILE is an image."
-  (save-match-data
-    (string-match (image-file-name-regexp) file)))
-
 (defun org-get-cursor-date (&optional with-time)
   "Return the date at cursor in as a time.
 This works in the calendar and in the agenda, anywhere else it just
