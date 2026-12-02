@@ -1858,7 +1858,7 @@ for the columns according to COLUMNS-FORMAT."
          (concat match (and maxlevel (format "+LEVEL<=%d" maxlevel)))
        (and maxlevel (format "LEVEL<=%d" maxlevel)))
      (and local 'tree)
-     'archive 'comment)
+     (when org-columns-skip-archived-trees 'archive) 'comment)
     (dolist (row rows) (set-marker (car row) nil))
     (org-columns--clear-markers)
     (setq org-columns-current-fmt nil)
