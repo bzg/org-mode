@@ -1315,8 +1315,8 @@ new entry in `org-odt-automatic-styles'.  Return (OBJECT-NAME
 		      " number:format-source=\"fixed\"")
 	      output ))))
 
-;;; FIXME: Only called once, which should probably use
-;;; org-export-inline-image-p or something.
+;; FIXME: Only called once, which should probably use
+;; org-export-inline-image-p or something.
 (defun org-file-image-p (file)
   "Return non-nil if FILE is an image."
   (save-match-data
