@@ -808,6 +808,49 @@ another block
                                   ))
                        (funcall count-blocks-in-target-files
                                 (org-babel-tangle-collect-blocks))))
+
+        ;; Pass in TANGLE-FILES argument as is used in C-u C-u
+        ;; `org-babel-tangle'
+        (should (equal (funcall normalize-expected-targets-alist
+                                '(("relative.el" . 8)
+                                  ))
+                       (funcall count-blocks-in-target-files
+                                (org-babel-tangle-collect-blocks
+                                 nil
+                                 `(,(expand-file-name "relative.el" test-dir))))))
+
+        (should (equal (funcall normalize-expected-targets-alist
+                                '(("/tmp/absolute.el" . 7)
+                                  ))
+                       (funcall count-blocks-in-target-files
+                                (org-babel-tangle-collect-blocks
+                                 nil
+                                 '("/tmp/absolute.el")))))
+
+        (should (equal (funcall normalize-expected-targets-alist
+                                '(("/tmp/a/foo.el" . 2)
+                                  ("/tmp/a/bar.el" . 2)
+                                  ))
+                       (funcall count-blocks-in-target-files
+                                (org-babel-tangle-collect-blocks
+                                 nil
+                                 '("/tmp/a/foo.el"
+                                   "/tmp/a/bar.el")))))
+
+        (should (equal (funcall normalize-expected-targets-alist
+                                '(("/tmp/a/foo.el" . 2)
+                                  ("/tmp/a/bar.el" . 2)
+                                  ("/tmp/b/foo.el" . 1)
+                                  ("/tmp/b/bar.el" . 1)
+                                  ))
+                       (funcall count-blocks-in-target-files
+                                (org-babel-tangle-collect-blocks
+                                 nil
+                                 '("/tmp/a/foo.el"
+                                   "/tmp/a/bar.el"
+                                   "/tmp/b/foo.el"
+                                   "/tmp/b/bar.el")))))
+
         ;; Simulate TARGET-FILE to test as `org-babel-tangle' and
         ;; `org-babel-load-file' would call
         ;; `org-babel-tangle-collect-blocks'.

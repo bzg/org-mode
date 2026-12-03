@@ -264,7 +264,8 @@ matching a regular expression."
   ;; Possibly Restrict the buffer to the current code block
   (save-restriction
     (save-excursion
-      (when (equal arg '(4))
+      (when (or (equal arg '(4))
+		(equal arg '(16)))
 	(let ((head (org-babel-where-is-src-block-head)))
 	  (if head
 	      (goto-char head)
@@ -275,10 +276,9 @@ matching a regular expression."
 		 (org-babel-merge-params org-babel-default-header-args
 					 (list (cons :tangle target-file)))
 	       org-babel-default-header-args))
-	    (tangle-file
+	    (tangle-files
 	     (when (equal arg '(16))
-	       (or (cdr (assq :tangle (nth 2 (org-babel-get-src-block-info 'no-eval))))
-		   (user-error "Point is not in a source code block"))))
+	       (mapcar #'car (org-babel-tangle-single-block 1 t))))
 	    path-collector
             (source-file (org-base-buffer-file-name)))
 	(mapc ;; map over file-names
@@ -363,7 +363,7 @@ matching a regular expression."
                    (push file-name path-collector))))))
 	 (if (equal arg '(4))
 	     (org-babel-tangle-single-block 1 t)
-	   (org-babel-tangle-collect-blocks lang-re tangle-file)))
+	   (org-babel-tangle-collect-blocks lang-re tangle-files)))
 	(message "Tangled %d code block%s from %s" block-counter
 		 (if (= block-counter 1) "" "s")
 		 (file-name-nondirectory
@@ -490,7 +490,7 @@ header argument, as computed by `org-babel-tangle-single-block'."
       (if (and ext (string= "yes" src-tfile))
           (concat base-name "." ext) base-name))))
 
-(defun org-babel-tangle-collect-blocks (&optional lang-re tangle-file)
+(defun org-babel-tangle-collect-blocks (&optional lang-re tangle-files)
   "Collect source blocks in the current Org file.
 Return an association list of language and source-code block
 specifications of the form used by `org-babel-spec-to-string'
@@ -499,8 +499,9 @@ grouped by tangled file name.
 Optional argument LANG-RE can be used to limit the collected
 source code blocks by languages matching a regular expression.
 
-Optional argument TANGLE-FILE can be used to limit the collected
+Optional argument TANGLE-FILES can be used to limit the collected
 code blocks by target file."
+  (setq tangle-files (ensure-list tangle-files))
   (let ((counter 0)
         last-heading-pos blocks)
     (org-babel-map-src-blocks (buffer-file-name)
@@ -522,7 +523,7 @@ code blocks by target file."
             (unless (or (not src-file)
                         ;; src block without lang
                         (and (not src-lang) src-file)
-                        (and tangle-file (not (equal tangle-file src-file)))
+			(and tangle-files (not (member src-file tangle-files)))
                         ;; lang-re but either no lang or lang doesn't match
                         (and lang-re
                              (or (not src-lang)
