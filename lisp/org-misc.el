@@ -238,7 +238,7 @@ Started from `gnus-info-find-node'."
 (declare-function org-at-table-p "org-table" (&optional table-type))
 (declare-function org-make-tdiff-string "org-time" (y d h m))
 (declare-function org-at-date-range-p "org" (&optional inactive-ok))
-(defvar org-tr-regexp-both) ; org-regexps.el
+(defvar org-tr-regexp-both)
 ;;;###autoload
 (defun org-evaluate-time-range (&optional to-buffer)
   "Evaluate a time range by computing the difference between start and end.
@@ -251,7 +251,6 @@ days in order to avoid rounding problems."
   (interactive "P" org-mode)
   (require 'org-clock)
   (require 'org-time)
-  (require 'org-regexps)
   (or
    (org-clock-update-time-maybe)
    (save-excursion
