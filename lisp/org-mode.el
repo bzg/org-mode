@@ -39,6 +39,7 @@
 (require 'org-comment)
 (require 'org-pcomplete)
 (require 'org-dnd)
+(require 'org-bookmark)
 
 (defvar org-enforce-todo-dependencies)
 (defvar org-enforce-todo-checkbox-dependencies)
@@ -832,6 +833,16 @@ Respect keys that are already there."
   (add-hook 'occur-mode-find-occurrence-hook
             #'org-occur-reveal-occurrence nil 'local))
 
+(defun org-setup-bookmark ()
+  "Setup bookmark support."
+  ;; Make `bookmark-jump' show the jump location if it was hidden.
+  (add-hook 'bookmark-after-jump-hook #'org-bookmark-jump-unhide nil 'local))
+
+(defun org-setup-saveplace ()
+  "Setup saveplace support."
+  ;; Make sure saveplace shows the location if it was hidden
+  (advice-add 'save-place-find-file-hook :after #'org-bookmark-jump-unhide))
+
 (define-derived-mode org-mode outline-mode "Org"
   "Outline-based notes management and organizer, alias
 \"Carsten's outline-mode for keeping track of everything.\"
@@ -1049,6 +1060,8 @@ The following commands are available:
   (org-setup-yank-dnd-handlers)
   ;; `occur' support.
   (org-setup-occur)
+  (org-setup-bookmark)
+  (org-setup-saveplace)
   ;; Remove folds when changing major mode
   (add-hook 'change-major-mode-hook
             #'org-fold-show-all 'append 'local))
