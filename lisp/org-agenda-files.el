@@ -386,6 +386,8 @@ If the current buffer does not, find the first agenda file."
     (find-file (car (or files fs)))
     (when (buffer-base-buffer) (pop-to-buffer-same-window (buffer-base-buffer)))))
 
+;; FIXME: This is slightly out of scope - helper function to create
+;; menu `find-file' entry.
 (defun org-file-menu-entry (file)
   (vector file (list 'find-file file) t))
 
