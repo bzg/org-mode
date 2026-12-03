@@ -280,13 +280,26 @@ When a buffer is unmodified, it is just killed.  When modified, it is saved
                                (progn (org-end-of-subtree t t) (point))
 			       'org-stats stats)))))))
 
-(defvar org-todo-keywords-for-agenda nil)
-(defvar org-done-keywords-for-agenda nil)
-(defvar org-todo-keyword-alist-for-agenda nil)
+(defvar org-todo-keywords-for-agenda nil
+  "Combined `org-todo-keywords' from all agenda files.
+The agenda files are the files processed by
+`org-agenda-prepare-buffers'.")
+(defvar org-done-keywords-for-agenda nil
+  "Combined `org-done-keywords' from all agenda files.
+The agenda files are the files processed by
+`org-agenda-prepare-buffers'.")
+(defvar org-todo-keyword-alist-for-agenda nil
+  "Combined `org-todo-keyword-alist' from all agenda files.
+The agenda files are the files processed by
+`org-agenda-prepare-buffers'.")
 (defvar org-tag-alist-for-agenda nil
-  "Alist of all tags from all agenda files.")
+  "Alist of all tags from all agenda files.
+The agenda files are the files processed by
+`org-agenda-prepare-buffers'.")
 (defvar org-tag-groups-alist-for-agenda nil
-  "Alist of all groups tags from all current agenda files.")
+  "Alist of all groups tags from all current agenda files.
+The agenda files are the files processed by
+`org-agenda-prepare-buffers'.")
 
 (defun org-agenda-prepare-buffers (files)
   "Create buffers for all agenda files, protect archived trees and comments."
