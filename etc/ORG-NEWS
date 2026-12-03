@@ -619,6 +619,11 @@ commands behave.
 
 ** Removed or renamed functions and variables
 
+*** ~org-refresh-property~ and ~org-refresh-properties~ are now obsolete
+
+These functions are no longer used by Org mode and represent old
+internal caching mechanisms.
+
 *** ~org-remove-keyword-keys~ is now obsolete
 
 This function is unused in Org code.
