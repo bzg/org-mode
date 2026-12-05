@@ -7665,6 +7665,40 @@ option for Org buffers."
   :package-version '(Org . "9.4")
   :group 'org-agenda)
 
+(defun org-get-cursor-date (&optional with-time)
+  "Return the date at cursor in as a time.
+This works in the calendar and in the agenda, anywhere else it just
+returns the current time.
+If WITH-TIME is non-nil, returns the time of the event at point (in
+the agenda) or the current time of the day; otherwise returns the
+earliest time on the cursor date that Org treats as that date
+(bearing in mind `org-extend-today-until')."
+  (let (date day defd tp hod mod)
+    (when with-time
+      (setq tp (get-text-property (point) 'time))
+      (when (and tp (string-match "\\([0-2]?[0-9]\\):\\([0-5][0-9]\\)" tp))
+	(setq hod (string-to-number (match-string 1 tp))
+	      mod (string-to-number (match-string 2 tp))))
+      (or tp (let ((now (decode-time)))
+	       (setq hod (decoded-time-hour now)
+		     mod (decoded-time-minute now)))))
+    (cond
+     ((eq major-mode 'calendar-mode)
+      (setq date (calendar-cursor-to-date)
+	    defd (org-encode-time 0 (or mod 0) (or hod org-extend-today-until)
+                                  (calendar-extract-day date)
+                                  (calendar-extract-month date)
+                                  (calendar-extract-year date))))
+     ((eq major-mode 'org-agenda-mode)
+      (setq day (get-text-property (point) 'day))
+      (when day
+	(setq date (calendar-gregorian-from-absolute day)
+	      defd (org-encode-time 0 (or mod 0) (or hod org-extend-today-until)
+                                    (calendar-extract-day date)
+                                    (calendar-extract-month date)
+                                    (calendar-extract-year date))))))
+    (or defd (current-time))))
+
 (defun org-agenda-bulk-action (&optional arg)
   "Execute an remote-editing action on all marked entries.
 The prefix arg is passed through to the command if possible."

@@ -753,6 +753,8 @@ of the day at point (if any) or the current HH:MM time."
   (interactive "P")
   (when (and org-capture-use-agenda-date
 	     (eq major-mode 'org-agenda-mode))
+    (require 'org-agenda)
+    (declare-function org-get-cursor-date "org-agenda" (&optional with-time))
     (setq org-overriding-default-time
 	  (org-get-cursor-date (equal goto 1))))
   (cond
