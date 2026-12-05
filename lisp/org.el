@@ -244,14 +244,6 @@ After a match, the following groups carry important information:
                    ("9.7" . "30.1")
                    ("9.8" . "31.1")))
 
-;;;; Font-Lock stuff, including the activators
-
-(defconst org-match-substring-with-braces-regexp
-  (concat
-   "\\(\\S-\\)\\([_^]\\)"
-   "\\(" (org-create-multibrace-regexp "{" "}" org-match-sexp-depth) "\\)")
-  "The regular expression matching a sub- or superscript, forcing braces.")
-
 (provide 'org)
 
 ;;; org.el ends here

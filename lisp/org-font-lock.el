@@ -48,7 +48,6 @@
 (defvar org-tag-groups-alist)
 
 (defvar org-drawer-regexp)
-(defvar org-match-substring-with-braces-regexp)
 (defvar org-archive-tag)
 (defvar org-closed-string)
 (defvar org-scheduled-string)

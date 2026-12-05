@@ -5438,6 +5438,12 @@ CONTENTS is the contents of the object."
    "\\(?:\\*\\|[+-]?[[:alnum:].,\\]*[[:alnum:]]\\)\\)")
   "The regular expression matching a sub- or superscript.")
 
+(defconst org-match-substring-with-braces-regexp
+  (concat
+   "\\(\\S-\\)\\([_^]\\)"
+   "\\(" (org-create-multibrace-regexp "{" "}" org-match-sexp-depth) "\\)")
+  "The regular expression matching a sub- or superscript, forcing braces.")
+
 (defun org-element-subscript-parser ()
   "Parse subscript at point, if any.
 
