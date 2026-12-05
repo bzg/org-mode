@@ -115,6 +115,21 @@ When nil, only the minibuffer will be available."
   :group 'org-time
   :type 'boolean)
 
+(defconst org-plain-time-of-day-regexp
+  (concat
+   "\\(\\<[012]?[0-9]"
+   "\\(\\(:\\([0-5][0-9]\\([AaPp][Mm]\\)?\\)\\)\\|\\([AaPp][Mm]\\)\\)\\>\\)"
+   "\\(--?"
+   "\\(\\<[012]?[0-9]"
+   "\\(\\(:\\([0-5][0-9]\\([AaPp][Mm]\\)?\\)\\)\\|\\([AaPp][Mm]\\)\\)\\>\\)"
+   "\\)?")
+  "Regular expression to match a plain time or time range.
+Examples:  11:45 or 8am-13:15 or 2:45-2:45pm.  After a match, the following
+groups carry important information:
+0  the full match
+1  the first time, range or not
+8  the second time, if it is a range.")
+
 (defvar org-date-ovl (make-overlay 1 1))
 (overlay-put org-date-ovl 'face 'org-date-selected)
 (delete-overlay org-date-ovl)
@@ -134,8 +149,6 @@ When nil, only the minibuffer will be available."
 (defvar org-def)
 (defvar org-defdecode)
 (defvar org-with-time)
-
-(defvar org-plain-time-of-day-regexp) ; defined below
 
 (defun org-get-compact-tod (s)
   "Transform time range S into compact form suitable for `org-read-date'.

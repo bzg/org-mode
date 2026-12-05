@@ -28,9 +28,9 @@
 (require 'org-agenda-global)
 (require 'org-property)
 (require 'org-duration)
+(require 'org-read-date)
 
 (defvar org-stamp-time-of-day-regexp)
-(defvar org-plain-time-of-day-regexp)
 
 ;;; Customizations
 
