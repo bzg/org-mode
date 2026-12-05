@@ -36,10 +36,7 @@
 (require 'org-read-date)
 (require 'org-move)
 
-(declare-function org-todo "org")
-(declare-function org-at-date-range-p "org")
 (declare-function org-clock-update-time-maybe "org-clock")
-(declare-function org-get-heading "org")
 
 (defgroup org-time nil
   "Options concerning time stamps and deadlines in Org mode."
@@ -245,7 +242,10 @@ With prefix ARG, change that many days."
   (interactive "p" org-mode)
   (if (and (not (org-at-timestamp-p 'lax))
 	   (org-at-heading-p))
-      (org-todo 'up)
+      (progn
+        (require 'org-todo)
+        (declare-function org-todo "org-todo" (&optional arg))
+        (org-todo 'up))
     (org-timestamp-change (prefix-numeric-value arg) 'day 'updown)))
 
 (defun org-timestamp-down-day (&optional arg)
@@ -478,6 +478,8 @@ When SUPPRESS-TMP-DELAY is non-nil, suppress delays like
 		    (goto-char (match-beginning 1))
 		    (let (org-clock-adjust-closest)
 		      (org-timestamp-change n timestamp? updown))
+                    (require 'org-property)
+                    (declare-function org-get-heading "org-property" (&optional no-tags no-todo no-priority no-comment))
 		    (message "Clock adjusted in %s for heading: %s"
 			     (file-name-nondirectory (buffer-file-name))
 			     (org-get-heading t t)))))))))

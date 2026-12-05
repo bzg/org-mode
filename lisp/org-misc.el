@@ -237,7 +237,6 @@ Started from `gnus-info-find-node'."
 (declare-function org-table-align "org-table" ())
 (declare-function org-at-table-p "org-table" (&optional table-type))
 (declare-function org-make-tdiff-string "org-time" (y d h m))
-(declare-function org-at-date-range-p "org" (&optional inactive-ok))
 (defvar org-tr-regexp-both)
 ;;;###autoload
 (defun org-evaluate-time-range (&optional to-buffer)

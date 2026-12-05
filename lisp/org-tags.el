@@ -26,27 +26,22 @@
 (require 'org-macs)
 (org-assert-version)
 
+(require 'crm)
+
 (require 'org-move)
 (require 'org-element-context)
 
-(defvar org-loop-over-headlines-in-active-region)
-
-(defvar org-current-tag-alist)
-(defvar org-todo-key-alist)
-(declare-function org-map-entries "org")
-(declare-function org--tag-add-to-alist "org")
-(declare-function org-agenda-files "org")
-(defvar crm-separator)
-(declare-function org-get-heading "org")
 (declare-function org-agenda-change-all-lines "org-agenda")
-(defvar org-done-keywords)
-(declare-function org-get-todo-face "org")
-(declare-function org-todo "org")
+(declare-function org-agenda-files "org-agenda" (&optional unrestricted archives))
+(declare-function org-map-entries "org-map" (func &optional match scope &rest skip))
+(declare-function org--tag-add-to-alist "org-mode" (alist1 alist2))
+(declare-function org-get-heading "org-property" (&optional no-tags no-todo no-priority no-comment))
+(declare-function org-todo "org-todo" (&optional arg))
+(declare-function org-get-todo-face "org-font-lock" (kwd))
+(defvar org-tag-groups-alist-for-agenda)
+(defvar org-loop-over-headlines-in-active-region)
 (defvar org-trust-scanner-tags)
 (defvar org-scanner-tags)
-(defvar org-tag-groups-alist)
-(defvar org-tag-groups-alist-for-agenda)
-(defvar org-mode-tags-syntax-table)
 
 ;;;; Customizations
 

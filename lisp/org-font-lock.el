@@ -54,8 +54,6 @@
 (defvar org-heading-keyword-regexp-format)
 
 (declare-function outline-next-heading "outline")
-(declare-function org-get-property-block "org")
-(declare-function org-fix-decoded-time "org")
 
 (defgroup org-appearance nil
   "Settings for Org mode appearance."
@@ -1166,6 +1164,8 @@ needs to be inserted at a specific position in the font-lock sequence.")
 (defun org-toggle-custom-properties-visibility ()
   "Display or hide properties in `org-custom-properties'."
   (interactive nil org-mode)
+  (require 'org-property)
+  (declare-function org-get-property-block "org-property" (&optional beg force))
   (if org-custom-properties-overlays
       (progn (mapc #'delete-overlay org-custom-properties-overlays)
 	     (setq org-custom-properties-overlays nil))

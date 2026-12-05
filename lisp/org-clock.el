@@ -36,33 +36,18 @@
 (require 'org-log-note)
 (require 'org-edit-structure)
 (require 'org-todo)
-(defvar org-todo-keywords-1)
-(defvar org-done-keywords)
-(declare-function org-remove-empty-drawer-at "org")
 (require 'org-narrow)
 (require 'org-sparse-tree)
 (require 'org-dblock)
 (require 'cal-iso)
 (declare-function org-add-archive-files "org-archive")
-(declare-function org-agenda-prepare-buffers "org")
 
 
 (declare-function notifications-notify "notifications" (&rest params))
-(declare-function org-element-property "org-element-ast" (property node))
-(declare-function org-element-contents-end "org-element" (node))
-(declare-function org-element-end "org-element" (node))
-(declare-function org-element-type "org-element-ast" (node &optional anonymous))
-(declare-function org-element-type-p "org-element-ast" (node types))
-(defvar org-element-use-cache)
 (declare-function org-inlinetask-at-task-p "org-inlinetask" ())
 (declare-function org-inlinetask-goto-beginning "org-inlinetask" ())
 (declare-function org-inlinetask-goto-end "org-inlinetask" ())
 (declare-function org-inlinetask-in-task-p "org-inlinetask" ())
-(declare-function org-link-display-format "ol" (s))
-(declare-function org-link-normalize-string (string &optional (ignored-contents '(statistics-cookie search-syntax))))
-(declare-function org-link-create-headline-link-for-table "ol" (headline))
-(declare-function org-link-make-string "ol" (link &optional description))
-(declare-function org-table-goto-line "org-table" (n))
 (declare-function w32-notification-notify "w32fns.c" (&rest params))
 (declare-function w32-notification-close "w32fns.c" (&rest params))
 (declare-function dbus-list-activatable-names "dbus" (&optional bus))
@@ -70,14 +55,8 @@
 (declare-function dbus-get-property "dbus" (bus service path interface property))
 (declare-function haiku-notifications-notify "haikuselect.c")
 (declare-function android-notifications-notify "androidselect.c")
-(declare-function org-reduced-level "org-element" (stars))
 
 (defvar org-frame-title-format-backup nil)
-(defvar org-state)
-(defvar org-link-bracket-re)
-(defvar org-element-clock-line-re)
-
-(defvar org-odd-levels-only)
 
 (defgroup org-clock nil
   "Options concerning clocking working time in Org mode."

@@ -29,14 +29,6 @@
 
 (require 'org-map)
 
-(defvar org-not-done-regexp)
-(defvar org-todo-keywords-1)
-(defvar org-deadline-warning-days)
-(declare-function org-deadline-close-p "org")
-(declare-function org-agenda-prepare-buffers "org")
-
-
-
 (defvar org-inhibit-highlight-removal nil) ; dynamically scoped param
 (defvar org-ts-type nil)
 

@@ -28,8 +28,6 @@
 
 (require 'org-edit-structure)
 
-(declare-function org-open-at-point "org")
-
 (defcustom org-self-insert-cluster-for-undo nil
   "Non-nil means cluster self-insert commands for undo when possible.
 If this is set, then, like in the Emacs command loop, 20 consecutive

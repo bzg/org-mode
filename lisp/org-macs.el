@@ -39,6 +39,10 @@
 (declare-function uuid-v4 "uuid" (&rest args))
 (declare-function uuid-to-string "uuid" (uuid))
 
+(declare-function org-time-string-to-seconds "org-time" (s))
+(declare-function org-timestamp-inactive "org-timestamp" (&optional arg))
+(declare-function org-agenda-files "org-agenda-files" (&optional unrestricted archives))
+
 ;;; Org version verification.
 
 (defvar org--inhibit-version-check nil
@@ -119,9 +123,6 @@ Version mismatch is commonly encountered in the following situations:
 ;; version here will interfere with Org build process.
 ;; (org-assert-version)
 
-(declare-function org-mode "org" ())
-(declare-function org-agenda-files "org" (&optional unrestricted archives))
-(declare-function org-time-string-to-seconds "org" (s))
 (declare-function org-fold-save-outline-visibility "org-fold" (use-markers &rest body))
 (declare-function org-fold-next-visibility-change "org-fold" (&optional pos limit ignore-hidden-p previous-p))
 (declare-function org-fold-folded-p "org-fold" (&optional pos limit ignore-hidden-p previous-p))
@@ -1141,8 +1142,6 @@ error when the user input is empty."
 	   (intern func))
 	  (allow-empty? nil)
 	  (t (user-error "Empty input is not valid")))))
-
-(declare-function org-timestamp-inactive "org" (&optional arg))
 
 (defun org-completing-read (&rest args)
   "Completing-read with SPACE being a normal character."

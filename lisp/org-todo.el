@@ -41,10 +41,6 @@
 (defvar org-closed-keep-when-no-todo)
 (require 'org-log-note)
 (declare-function org-clock-out-if-current "org-clock")
-(declare-function org-entry-end-position "org")
-(declare-function org-remove-timestamp-with-keyword "org")
-(declare-function org-cancel-repeaters "org")
-(defvar org-todo-key-alist)
 (require 'org-time)
 (require 'org-planning)
 
@@ -488,7 +484,7 @@ enough to shift date past today.  Continue? "
       (setq org-log-post-message msg)
       (message msg))))
 
-(defvar org-state)
+(defvar org-state nil)
 ;; FIXME: We should refactor this and similar dynamically scoped blocker flags.
 (defvar org-blocked-by-checkboxes nil) ; dynamically scoped
 (defun org-todo (&optional arg)

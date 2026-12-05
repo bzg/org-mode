@@ -34,8 +34,8 @@
 (require 'org-element)
 (require 'org-element-context)
 (require 'org-src)
-(declare-function org-current-level "org" ())
-(declare-function org-log-into-drawer "org" ())
+
+(declare-function org-log-into-drawer "org-log-note" ())
 
 (defcustom org-adapt-indentation nil
   "Non-nil means adapt indentation to outline node level.

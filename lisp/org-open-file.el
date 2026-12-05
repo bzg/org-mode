@@ -26,6 +26,8 @@
 (require 'org-macs)
 (org-assert-version)
 
+(require 'org-mark-ring)
+
 (defvar org-wait nil)
 
 (defvar org-link-frame-setup)
@@ -38,8 +40,6 @@
 (declare-function mailcap-mime-info
 		  "mailcap" (string &optional request no-decode))
 
-
-(declare-function org-mark-ring-push "org")
 
 (defconst org-file-apps-gnu
   '((remote . emacs)

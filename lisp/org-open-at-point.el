@@ -32,9 +32,6 @@
 (require 'org-time)
 (require 'org-move)
 
-(defvar org-complex-heading-regexp)
-(declare-function org-at-date-range-p "org" (&optional inactive-ok))
-
 ;;;###autoload
 (defun org-find-file-at-mouse (ev)
   "Open file link or URL at mouse."

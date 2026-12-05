@@ -35,23 +35,16 @@
 
 (require 'org-edit-structure-common)
 
-(declare-function org-todo "org")
-(declare-function org-get-heading "org")
-(declare-function org-clocking-buffer "org")
 (declare-function org-clock-sum "org-clock")
-(declare-function org-remove-empty-drawer-at "org")
-(declare-function org-update-parent-todo-statistics "org")
-(declare-function org-level-increment "org")
+(declare-function org-clocking-buffer "org-clock" ())
 (declare-function org-id-get-create "org-id")
 (declare-function org-agenda-save-markers-for-cut-and-paste "org-agenda")
 (declare-function org-clock-save-markers-for-cut-and-paste "org-clock")
 (declare-function org-inlinetask-in-task-p "org-inlinetask")
 (declare-function org-inlinetask-goto-end "org-inlinetask")
+(declare-function org-update-parent-todo-statistics "org-todo" ())
+(declare-function org-todo "org-todo" (&optional arg))
 
-
-(defvar org-todo-line-regexp)
-(defvar org-done-keywords)
-(defvar org-todo-keywords-1)
 (defvar org-provide-todo-statistics)
 (defvar org-log-note-marker)
 (defvar org-id-overriding-file-name)

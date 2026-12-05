@@ -44,8 +44,6 @@
 (require 'format-spec)
 (require 'ox)
 
-(declare-function org-at-heading-p "org" (&optional _))
-
 
 ;;; Variables
 

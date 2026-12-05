@@ -49,7 +49,6 @@
 (require 'ol)
 
 (declare-function image-mode-window-get "image-mode" (prop &optional winprops))
-(declare-function org-open-file "org" (path &optional in-emacs line search))
 
 (org-link-set-parameters "docview"
 			 :follow #'org-docview-open

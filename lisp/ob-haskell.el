@@ -42,16 +42,17 @@
 (require 'org-macs)
 (org-assert-version)
 
-(require 'ob)
 (require 'org-macs)
+(require 'org-element)
+(require 'ob)
+(require 'org-property)
 (require 'comint)
 
 (declare-function haskell-mode "ext:haskell-mode" ())
 (declare-function run-haskell "ext:inf-haskell" (&optional arg))
 (declare-function inferior-haskell-load-file
 		  "ext:inf-haskell" (&optional reload))
-(declare-function org-entry-get "org" (pom property &optional inherit literal-nil))
-(defvar org-src-preserve-indentation)
+
 (defvar org-babel-tangle-lang-exts)
 (add-to-list 'org-babel-tangle-lang-exts '("haskell" . "hs"))
 

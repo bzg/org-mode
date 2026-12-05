@@ -27,6 +27,7 @@
 (require 'org-macs)
 (org-assert-version)
 
+(require 'org-mark)
 (require 'org-table)
 (require 'org-element)
 (require 'org-cycle)
@@ -47,8 +48,6 @@
 (declare-function org-update-dblock "org-dblock")
 (declare-function org-plot/gnuplot "org-plot")
 (declare-function org-indent-mode "org-indent")
-(declare-function org-mark-element "org")
-(defvar org-done-keywords)
 (declare-function org-inlinetask-demote "org-inlinetask")
 (declare-function org-inlinetask-promote "org-inlinetask")
 

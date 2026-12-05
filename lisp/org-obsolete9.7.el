@@ -177,7 +177,7 @@ Returns the newly created buffer."
                   value))))))))))
 (make-obsolete 'org-refresh-category-properties "no longer used" "9.7")
 
-(declare-function org-refresh-properties "org")
+(declare-function org-refresh-properties "org-obsolete10.0")
 (defvar org-effort-property) ; org-property.el
 (defun org-refresh-effort-properties ()
   "Refresh effort properties."
@@ -189,8 +189,8 @@ Returns the newly created buffer."
 
 (defvar org-cached-props nil)
 (defvar org-use-property-inheritance)
-(declare-function org-entry-get "org" (epom property &optional inherit literal-nil))
-(declare-function org-entry-properties "org" (&optional epom which))
+(declare-function org-entry-get "org-property" (epom property &optional inherit literal-nil))
+(declare-function org-entry-properties "org-property" (&optional epom which))
 (defun org-cached-entry-get (pom property)
   (if (or (eq t org-use-property-inheritance)
 	  (and (stringp org-use-property-inheritance)

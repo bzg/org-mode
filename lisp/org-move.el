@@ -30,11 +30,7 @@
 (require 'org-fold)
 (require 'outline)
 
-(defvar org-complex-heading-regexp)
-(declare-function org-current-level "org" ())
-(defvar org-planning-line-re)
 (defvar org-logbook-drawer-re)
-(defvar org-keyword-regexp)
 
 (defvaralias 'org-special-ctrl-a 'org-special-ctrl-a/e)
 (defcustom org-special-ctrl-a/e nil

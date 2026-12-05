@@ -110,34 +110,19 @@
 (require 'org-macs)
 (org-assert-version)
 
+
 (require 'bibtex)
 (require 'cl-lib)
 (require 'org-compat)
 (require 'org-macs)
 (require 'ol)
+(require 'org-indent-static)
+(require 'org-tags)
+(require 'org-edit-structure)
+(require 'org-id)
+(require 'org-open-at-point)
 
-(defvar org-agenda-overriding-header)
-(defvar org-agenda-search-view-always-boolean)
 (defvar org-bibtex-description nil)
-(defvar org-id-locations)
-(defvar org-property-end-re)
-(defvar org-special-properties)
-(defvar org-window-config-before-follow-link)
-(defvar org-tag--invalid-char-re)
-
-(declare-function org-back-to-heading "org" (&optional invisible-ok))
-(declare-function org-entry-get "org" (pom property &optional inherit literal-nil))
-(declare-function org-entry-properties "org" (&optional pom which))
-(declare-function org-get-tags "org" (&optional pos local))
-(declare-function org-heading-components "org" ())
-(declare-function org-insert-heading "org" (&optional arg invisible-ok top))
-(declare-function org-map-entries "org" (func &optional match scope &rest skip))
-(declare-function org-narrow-to-subtree "org" (&optional element))
-(declare-function org-set-property "org" (property value))
-(declare-function org-toggle-tag "org" (tag &optional onoff))
-(declare-function org-indent-region "org" (start end))
-
-(declare-function org-search-view "org-agenda" (&optional todo-only string edit-at))
 
 
 ;;; BibTeX data
@@ -797,6 +782,9 @@ headline of the entry at point."
   "Search for bibliographical entries in agenda files.
 This function relies `org-search-view' to locate results."
   (interactive "sSearch string: ")
+  (require 'org-agenda)
+  (defvar org-agenda-overriding-header)
+  (defvar org-agenda-search-view-always-boolean)
   (let ((org-agenda-overriding-header "Bib search results:")
         (org-agenda-search-view-always-boolean t))
     (org-search-view nil

@@ -55,11 +55,10 @@
 (require 'org-macs)
 (require 'org-compat)
 (require 'org-element)
+(require 'org-element-context)
 
-(declare-function org-collect-keywords "org" (keywords &optional unique directory))
-(declare-function org-entry-get "org" (pom property &optional inherit literal-nil))
-(declare-function org-in-commented-heading-p "org" (&optional no-inheritance element))
 (declare-function org-link-search "ol" (s &optional avoid-pos stealth new-heading-container))
+(declare-function org-entry-get "org-property" (epom property &optional inherit literal-nil))
 (declare-function vc-backend "vc-hooks" (f))
 (declare-function vc-call "vc-hooks" (fun file &rest args) t)
 (declare-function vc-exec-after "vc-dispatcher" (code &optional success))

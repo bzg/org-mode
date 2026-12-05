@@ -29,12 +29,7 @@
 (require 'org-agenda-files)
 (require 'org-agenda-line-format)
 (defvar org-agenda-show-log-scoped) ;; FIXME: in future org-agenda-mode.el
-
 (defvar org-agenda-archives-mode)
-(defvar org-done-keywords)
-(defvar org-todo-keywords-1)
-(defvar org-done-keywords)
-(declare-function org-at-date-range-p "org")
 
 ;;; FIXME:
 ;;; Customization that really belongs to org-agenda-line-format, but

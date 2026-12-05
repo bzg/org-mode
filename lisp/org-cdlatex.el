@@ -29,6 +29,7 @@
 (require 'org-keys)
 (require 'org-element)
 (require 'org-element-context)
+(require 'org-edit)
 
 (declare-function cdlatex-math-symbol "ext:cdlatex")
 (declare-function cdlatex-compute-tables "ext:cdlatex" ())
@@ -36,9 +37,6 @@
 (declare-function cdlatex-environment "ext:cdlatex" (environment item))
 (declare-function cdlatex-math-modify "ext:cdlatex")
 (declare-function cdlatex-sub-superscript "ext:cdlatex")
-
-(declare-function org-return "org" (&optional indent arg interactive))
-(declare-function org-inside-LaTeX-fragment-p "org" (&optional element))
 
 (defvar org-cdlatex-mode-map (make-sparse-keymap)
   "Keymap for the minor `org-cdlatex-mode'.")

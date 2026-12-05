@@ -34,44 +34,24 @@
 (org-assert-version)
 
 (require 'org-macs)
+(require 'org-load)
 (require 'org-compat)
 (require 'pcomplete)
 (require 'org-element)
+(require 'org-mode-common)
+(require 'org-property)
 
-(declare-function org-load-export-backends "org" ())
 (declare-function org-babel-combine-header-arg-lists "ob-core" (original &rest others))
 (declare-function org-babel-get-src-block-info "ob-core" (&optional no-eval datum))
-(declare-function org-before-first-heading-p "org" ())
-(declare-function org-buffer-property-keys "org" (&optional specials defaults columns))
-(declare-function org-end-of-meta-data "org" (&optional full))
-(declare-function org-entry-properties "org" (&optional pom which))
 (declare-function org-export-backend-options "ox" (cl-x) t)
-(declare-function org-get-buffer-tags "org" ())
-(declare-function org-get-tags "org" (&optional pos local))
 (declare-function org-link-heading-search-string "ol" (&optional string))
-(declare-function org-tag-alist-to-string "org" (alist &optional skip-key))
-(declare-function org-time-stamp-format "org" (&optional with-time inactive custom))
-(declare-function org-priority-to-string "org" (priority))
 (declare-function org-export-backend-name "ox" (cl-x) t)
 
 (defvar org-babel-common-header-args-w-values)
-(defvar org-current-tag-alist)
-(defvar org-element-affiliated-keywords)
-(defvar org-entities)
 (defvar org-export-default-language)
 (defvar org-export-exclude-tags)
 (defvar org-export-select-tags)
-(defvar org-priority-highest)
-(defvar org-priority-default)
-(defvar org-priority-lowest)
-(defvar org-link-abbrev-alist)
-(defvar org-options-keywords)
-(defvar org-outline-regexp)
-(defvar org-property-re)
 (defvar org-startup-options)
-(defvar org-tag-re)
-(defvar org-todo-keywords-1)
-(defvar org-todo-line-regexp)
 
 (defconst org-options-keywords
   '("ARCHIVE:" "AUTHOR:" "BIBLIOGRAPHY:" "BIND:" "CATEGORY:" "CITE_EXPORT:"
@@ -296,6 +276,10 @@ keywords relative to each registered export backend."
 
 (defun pcomplete/org-mode/file-option/priorities ()
   "Complete arguments for the #+PRIORITIES file option."
+  (require 'org-priority)
+  (defvar org-priority-highest)
+  (defvar org-priority-lowest)
+  (defvar org-priority-default)
   (pcomplete-here
    (list (format "%s %s %s"
                  (org-priority-to-string org-priority-highest)
