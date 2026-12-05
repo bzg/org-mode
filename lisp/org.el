@@ -704,43 +704,6 @@ odd number.  Returns values greater than 0."
 	    ((< change 0) (max 1 (1+ (* 2 (/ (+ level (* 2 change)) 2))))))
     (max 1 (+ level (or change 0)))))
 
-;; Outline path
-
-(defun org-display-outline-path (&optional file-or-title current separator just-return-string)
-  "Display the current outline path in the echo area.
-
-If FILE-OR-TITLE is `title', prepend outline with file title.  If
-it is non-nil or title is not present in document, prepend
-outline path with the file name.
-If CURRENT is non-nil, append the current heading to the output.
-SEPARATOR is passed through to `org-format-outline-path'.  It separates
-the different parts of the path and defaults to \"/\".
-If JUST-RETURN-STRING is non-nil, return a string, don't display a message."
-  (interactive "P" org-mode)
-  (let* (case-fold-search
-	 (bfn (buffer-file-name (buffer-base-buffer)))
-         (prefix (when (eq file-or-title 'title)
-                   (or (org-get-title) (file-name-nondirectory bfn))))
-	 (path (and (derived-mode-p 'org-mode) (org-get-outline-path)))
-	 res)
-    (when current (setq path (append path
-				     (save-excursion
-				       (org-back-to-heading-or-point-min t)
-				       (when (looking-at org-complex-heading-regexp)
-					 (list (match-string 4)))))))
-    (setq res
-	  (org-format-outline-path
-	   path
-	   (1- (frame-width))
-	   prefix
-	   separator))
-    (add-face-text-property 0 (length res)
-			    `(:height ,(face-attribute 'default :height))
-			    nil res)
-    (if just-return-string
-	res
-      (org-unlogged-message "%s" res))))
-
 ;;; Refresh properties
 
 (defun org--forward-sentence-thing-at-point-provider (&optional backward)
