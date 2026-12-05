@@ -729,6 +729,8 @@ Matched keyword is in group 1.")
 		org-clock-string org-closed-string))
   "List of time keywords.")
 
+
+(defvaralias 'org-drawer-regexp 'org-element-drawer-re)
 (defconst org-element-drawer-re
   (rx line-start (0+ (any ?\s ?\t))
       ":" (group (1+ (any ?- ?_ word))) ":"

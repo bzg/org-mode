@@ -130,14 +130,6 @@
 
 ;;;; Drawer
 
-(defconst org-drawer-regexp
-  ;; FIXME: Duplicate of `org-element-drawer-re'.
-  (rx line-start (0+ (any ?\s ?\t))
-      ":" (group (1+ (any ?- ?_ word))) ":"
-      (0+ (any ?\s ?\t)) line-end)
-  "Matches first or last line of a hidden block.
-Group 1 contains drawer's name or \"END\".")
-
 (defconst org-clock-drawer-start-re "^[ \t]*:CLOCK:[ \t]*$"
   "Regular expression matching the first line of a clock drawer.")
 

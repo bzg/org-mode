@@ -47,7 +47,6 @@
 (defvar org-group-tags)
 (defvar org-tag-groups-alist)
 
-(defvar org-drawer-regexp)
 (defvar org-archive-tag)
 (defvar org-closed-string)
 (defvar org-scheduled-string)

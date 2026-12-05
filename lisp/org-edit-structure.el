@@ -55,7 +55,6 @@
 (defvar org-provide-todo-statistics)
 (defvar org-log-note-marker)
 (defvar org-id-overriding-file-name)
-(defvar org-drawer-regexp)
 (defvar org-clock-marker)
 
 (defcustom org-insert-heading-hook nil

@@ -56,7 +56,6 @@
 
 (defvar org-babel-common-header-args-w-values)
 (defvar org-current-tag-alist)
-(defvar org-drawer-regexp)
 (defvar org-element-affiliated-keywords)
 (defvar org-entities)
 (defvar org-export-default-language)
