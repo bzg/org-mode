@@ -26,12 +26,12 @@
 (require 'org-macs)
 (org-assert-version)
 
+(require 'org-load)
 (require 'org-element)
 (require 'org-element-context)
 (require 'org-table)
 (require 'org-compat)
 
-(declare-function org-require-autoloaded-modules "org")
 (declare-function org-clock-in "org-clock")
 
 (defsubst org-in-subtree-not-table-p ()

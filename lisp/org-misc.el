@@ -26,10 +26,9 @@
 (require 'org-macs)
 (org-assert-version)
 
+(require 'org-load)
 (require 'org-element)
 (require 'org-element-context)
-
-(declare-function org-require-autoloaded-modules "org")
 
 ;;; Bug reporting
 
