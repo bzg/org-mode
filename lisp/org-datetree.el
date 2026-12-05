@@ -40,8 +40,7 @@
 (require 'org-edit-structure)
 (require 'org-move)
 (require 'org-narrow)
-
-(declare-function org-back-over-empty-lines "org")
+(require 'org-edit-structure-common)
 
 (defcustom org-datetree-add-timestamp nil
   "When non-nil, add a time stamp matching date of entry.
