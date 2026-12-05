@@ -661,17 +661,6 @@ After a match, the following groups carry important information:
    "\\(" (org-create-multibrace-regexp "{" "}" org-match-sexp-depth) "\\)")
   "The regular expression matching a sub- or superscript, forcing braces.")
 
-
-
-
-;;; Refresh properties
-
-(defun org--forward-sentence-thing-at-point-provider (&optional backward)
-  "`forward-thing' provider function."
-  (if backward
-      (org-backward-sentence)
-    (org-forward-sentence)))
-
 
 ;;;; TODO, DEADLINE, Comments
 

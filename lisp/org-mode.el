@@ -824,6 +824,12 @@ Respect keys that are already there."
       (cons (org-element-begin context)
             (org-element-end context)))))
 
+(defun org--forward-sentence-thing-at-point-provider (&optional backward)
+  "`forward-thing' provider function."
+  (if backward
+      (org-backward-sentence)
+    (org-forward-sentence)))
+
 (defun org-occur-reveal-occurrence ()
   "Reveal folded text found by Occur in Org mode."
   (when (derived-mode-p 'org-mode) (org-fold-reveal)))
