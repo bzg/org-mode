@@ -31,7 +31,6 @@
 (require 'org-mode)
 (require 'org-element-context)
 
-(defvar org-window-configuration)
 (defvar org-todo-keywords-1)
 (defvar org-done-keywords)
 (defvar org-todo-key-alist)

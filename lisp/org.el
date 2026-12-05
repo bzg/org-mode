@@ -211,8 +211,6 @@ After a match, the following groups carry important information:
 
 ;;; Some variables used in various places
 
-(defvar org-window-configuration nil
-  "Used in various places to store a window configuration.")
 ;; Other stuff we need.
 (when (< emacs-major-version 28)  ; preloaded in Emacs 28
   (require 'easymenu))

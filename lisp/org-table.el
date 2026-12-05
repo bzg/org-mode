@@ -45,6 +45,7 @@
 (require 'org-element)
 (require 'org-element-context)
 (require 'org-duration)
+(require 'org-mode-common)
 
 (declare-function calc-eval "calc" (str &optional separator &rest args))
 (declare-function org-delete-backward-char "org" (N))
@@ -79,7 +80,6 @@
 (defvar org-ts-regexp-both)
 (defvar org-ts-regexp-inactive)
 (defvar org-ts-regexp3)
-(defvar org-window-configuration)
 (defvar sort-fold-case)
 
 
