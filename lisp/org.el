@@ -124,23 +124,6 @@
 (require 'org-cycle)
 (require 'org-open-at-point)
 
-
-
-;;; Syntax Constants
-
-;;;; Drawer
-
-(defconst org-clock-drawer-start-re "^[ \t]*:CLOCK:[ \t]*$"
-  "Regular expression matching the first line of a clock drawer.")
-
-(defconst org-clock-drawer-end-re "^[ \t]*:END:[ \t]*$"
-  "Regular expression matching the last line of a clock drawer.")
-
-(defconst org-clock-drawer-re
-  (concat "\\(" org-clock-drawer-start-re "\\)[^z-a]*?\\("
-	  org-clock-drawer-end-re "\\)\n?")
-  "Matches an entire clock drawer.")
-
 
 ;;; The custom variables
 

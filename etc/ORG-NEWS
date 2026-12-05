@@ -619,6 +619,12 @@ commands behave.
 
 ** Removed or renamed functions and variables
 
+*** ~org-clock-drawer-re~, ~org-clock-drawer-start-re~, and ~org-clock-drawer-end-re~ are now obsolete
+
+These constants are not reflecting actual clock drawers and are not
+used in Org code.  The clocking drawer name is controlled by
+~org-clock-into-drawer~, which see.
+
 *** ~org-plain-time-extension-regexp~ is now obsolete
 
 This variable is unused by Org.

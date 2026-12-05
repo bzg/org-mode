@@ -318,6 +318,20 @@ groups carry important information:
 9  minutes of duration")
 (make-obsolete-variable 'org-plain-time-extension-regexp "no longer used" "10.0")
 
+(defconst org-clock-drawer-start-re "^[ \t]*:CLOCK:[ \t]*$"
+  "Regular expression matching the first line of a clock drawer.")
+(make-obsolete-variable 'org-clock-drawer-start-re "no longer used" "10.0")
+
+(defconst org-clock-drawer-end-re "^[ \t]*:END:[ \t]*$"
+  "Regular expression matching the last line of a clock drawer.")
+(make-obsolete-variable 'org-clock-drawer-end-re "no longer used" "10.0")
+
+(defconst org-clock-drawer-re
+  (concat "\\(" org-clock-drawer-start-re "\\)[^z-a]*?\\("
+	  org-clock-drawer-end-re "\\)\n?")
+  "Matches an entire clock drawer.")
+(make-obsolete-variable 'org-clock-drawer-re "no longer used" "10.0")
+
 ;;;; Obsolete functions and macros
 
 (defun org-between-regexps-p (start-re end-re &optional lim-up lim-down)
