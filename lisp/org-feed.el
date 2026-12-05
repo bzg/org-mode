@@ -103,7 +103,6 @@
 (declare-function xml-get-attribute-or-nil "xml" (node attribute))
 (declare-function xml-substitute-special "xml" (string))
 
-(declare-function org-get-valid-level "org")
 (declare-function org-capture-escaped-% "org-capture" ())
 (declare-function org-capture-expand-embedded-elisp "org-capture" (&optional mark))
 (declare-function org-capture-inside-embedded-elisp-p "org-capture" ())

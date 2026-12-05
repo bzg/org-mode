@@ -41,7 +41,6 @@
 (declare-function org-update-parent-todo-statistics "org")
 (declare-function org-back-over-empty-lines "org")
 (declare-function org-level-increment "org")
-(declare-function org-get-valid-level "org")
 (declare-function org-id-get-create "org-id")
 (declare-function org-agenda-save-markers-for-cut-and-paste "org-agenda")
 (declare-function org-clock-save-markers-for-cut-and-paste "org-clock")

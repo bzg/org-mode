@@ -85,8 +85,6 @@
 (require 'org-mode)
 (require 'org-edit-structure)
 
-(declare-function org-get-valid-level "org")
-
 (defgroup org-inlinetask nil
   "Options concerning inline tasks in Org mode."
   :tag "Org Inline Tasks"

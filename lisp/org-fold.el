@@ -67,7 +67,7 @@
 (declare-function org-item-re "org-list" ())
 (declare-function org-up-heading-safe "org" ())
 (declare-function org-get-tags "org" (&optional epom local))
-(declare-function org-get-valid-level "org" (level &optional change))
+(declare-function org-get-valid-level "org-element" (level &optional change))
 (declare-function org-before-first-heading-p "org" ())
 (declare-function org-goto-sibling "org" (&optional previous))
 (declare-function org-block-map "org" (function &optional start end))

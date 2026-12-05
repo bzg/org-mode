@@ -37,7 +37,6 @@
 (require 'org-bookmark)
 (defvar org-clock-hd-marker)
 (defvar org-clock-heading)
-(declare-function org-get-valid-level "org")
 (defvar org-loop-over-headlines-in-active-region)
 (declare-function org-back-over-empty-lines "org")
 
