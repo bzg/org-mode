@@ -78,6 +78,7 @@
 (require 'find-func)
 (require 'format-spec)
 (require 'thingatpt)
+(require 'outline)
 
 (condition-case err
     (load (concat (file-name-directory load-file-name)
@@ -127,7 +128,7 @@
 (require 'org-indirect-buffer)
 (require 'org-menu)
 (require 'org-edit-markup)
-
+(require 'org-move)
 (require 'org-cycle)
 
 (defvar org-heading-regexp "^\\(\\*+\\)\\(?: +\\(.*?\\)\\)?[ \t]*$"
@@ -135,11 +136,6 @@
 Stars are put in group 1 and the trimmed body in group 2.")
 
 (declare-function feature-file "loadhist" (feature))
-(declare-function org-agenda-list "org-agenda" (&optional arg start-day span with-hour))
-(declare-function org-attach-dir "org-attach"
-		  (&optional create-if-not-exists-p no-fs-check))
-(declare-function org-babel-tangle-file "ob-tangle" (file &optional target-file lang))
-(declare-function org-tags-view "org-agenda" (&optional todo-only match))
 
 ;; load languages based on value of `org-babel-load-languages'
 (defvar org-babel-load-languages)
@@ -220,7 +216,6 @@ requirement."
 		 (const :tag "Sqlite" sqlite))
 		:value-type (boolean :tag "Activate" :value t)))
 
-;;;; Customization variables
 ;;; Version
 (org-check-version)
 
@@ -511,8 +506,6 @@ When FORCE, load backends even when ox is loaded."
 
 (eval-after-load 'ox '(org-load-export-backends 'force))
 
-(defvar org-odd-levels-only)
-
 (defvar-local org-todo-keywords-1 nil
   "All TODO and DONE keywords active in a buffer.")
 
@@ -548,14 +541,6 @@ Custom commands can set this variable in the options section."
   :version "24.4"
   :package-version '(Org . "8.0")
   :type 'integer)
-
-;;; Functions and variables from their packages
-;;  Declared here to avoid compiler warnings
-
-;; Various packages
-(declare-function org-agenda-copy-local-variable "org-agenda" (var))
-(declare-function org-attach-reveal "org-attach" ())
-(declare-function org-attach-reveal-in-emacs "org-attach" ())
 
 ;;; Variables for pre-computed regular expressions, all buffer local
 
@@ -627,12 +612,6 @@ After a match, the following groups carry important information:
   "Used in various places to store a window configuration.")
 (defvar org-selected-window nil
   "Used in various places to store a window configuration.")
-
-;;;; Define the Org mode
-
-(defvar org-mode-map)
-
-(require 'outline)
 
 ;; Other stuff we need.
 (when (< emacs-major-version 28)  ; preloaded in Emacs 28
@@ -754,8 +733,6 @@ don't try to find the delay cookie in the scheduled timestamp."
 
 
 
-;;; Menu entries
-
 ;;;; Documentation
 
 (defun org-require-autoloaded-modules ()
@@ -785,11 +762,11 @@ With prefix arg UNCOMPILED, load the uncompiled versions."
 		 (sort
 		  (setq feats
 			(delq nil (mapcar
-				   (lambda (f)
-				     (if (and (string-match feature-re f)
-					      (not (string-match remove-re f)))
-					 f nil))
-				   feats)))
+				 (lambda (f)
+				   (if (and (string-match feature-re f)
+					    (not (string-match remove-re f)))
+				       f nil))
+				 feats)))
 		  'string-lessp)
 		 (list "org-version" "org")))
 	 (load-suffixes (if uncompiled (reverse load-suffixes) load-suffixes))
@@ -813,8 +790,6 @@ With prefix arg UNCOMPILED, load the uncompiled versions."
 	(message "Some error occurred while reloading Org feature%s\n%s\nPlease check *Messages*!\n%s"
 		 (if (> (length load-misses) 1) "s" "") load-misses (org-version nil 'full))
       (message "Successfully reloaded Org\n%s" (org-version nil 'full)))))
-
-;;;; Miscellaneous stuff
 
 ;;; Generally useful functions
 
@@ -983,12 +958,6 @@ earliest time on the cursor date that Org treats as that date
                                     (calendar-extract-month date)
                                     (calendar-extract-year date))))))
     (or defd (current-time))))
-
-;;;; Functions extending outline functionality
-
-(require 'org-move)
-
-
 
 (provide 'org)
 
