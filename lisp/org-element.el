@@ -3885,6 +3885,9 @@ Return a new syntax node of `horizontal-rule' type containing
 
 ;;;; Keyword
 
+(defconst org-keyword-regexp "^[ \t]*#\\+\\(\\S-+?\\):[ \t]*\\(.*\\)$"
+  "Regular expression for keyword-lines.")
+
 (defun org-element-keyword-parser (limit affiliated)
   "Parse a keyword at point.
 

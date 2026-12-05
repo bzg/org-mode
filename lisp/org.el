@@ -127,11 +127,6 @@
 
 
 ;;; Syntax Constants
-;;;; Comments
-
-;;;; Keyword
-(defconst org-keyword-regexp "^[ \t]*#\\+\\(\\S-+?\\):[ \t]*\\(.*\\)$"
-  "Regular expression for keyword-lines.")
 
 ;;;; Drawer
 
