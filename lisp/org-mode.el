@@ -26,6 +26,8 @@
 (require 'org-macs)
 (org-assert-version)
 
+(require 'org-load)
+
 (require 'outline)
 (require 'org-element)
 (require 'org-mode-common)

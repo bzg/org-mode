@@ -69,20 +69,50 @@
 (require 'org-macs)
 (org-assert-version)
 
+(require 'org-mode)
+
+(defgroup org nil
+  "Outline-based notes management and organizer."
+  :tag "Org"
+  :group 'outlines
+  :group 'calendar)
+
+;;;###autoload
+;; Update `customize-package-emacs-version-alist'
+(add-to-list 'customize-package-emacs-version-alist
+	     '(Org ("8.0" . "24.4")
+		   ("8.1" . "24.4")
+		   ("8.2" . "24.4")
+		   ("8.2.7" . "24.4")
+		   ("8.3" . "26.1")
+		   ("9.0" . "26.1")
+		   ("9.1" . "26.1")
+		   ("9.2" . "27.1")
+		   ("9.3" . "27.1")
+		   ("9.4" . "27.2")
+		   ("9.5" . "28.1")
+		   ("9.6" . "29.1")
+                   ("9.7" . "30.1")
+                   ("9.8" . "31.1")))
+
+;;;; Require other packages
+
 (require 'cl-lib)
-(require 'map)
-
 (eval-when-compile (require 'gnus-sum))
-
+(require 'map)
 (require 'calendar)
 (require 'find-func)
 (require 'format-spec)
 (require 'thingatpt)
 (require 'outline)
+(require 'time-date)
 
-(require 'org-macs)
+;;;; Require other Org libraries.
+
+;; These libraries are loaded to keep third-party code relying upon
+;; (require 'org) operational.
+(eval-and-compile (require 'org-macs))
 (require 'org-compat)
-(require 'org-load)
 (require 'org-keys)
 (require 'ol)
 (require 'oc)
@@ -105,7 +135,6 @@
 (require 'org-property)
 (require 'org-priority)
 (require 'org-log-note)
-(require 'org-mode)
 (require 'org-agenda-files)
 (require 'org-map)
 (require 'org-sparse-tree)
@@ -118,29 +147,9 @@
 (require 'org-mark)
 (require 'org-narrow)
 (require 'org-indirect-buffer)
-(require 'org-menu)
 (require 'org-edit-markup)
-(require 'org-move)
-(require 'org-cycle)
 (require 'org-open-at-point)
-
-
-;;; The custom variables
-
-(defgroup org nil
-  "Outline-based notes management and organizer."
-  :tag "Org"
-  :group 'outlines
-  :group 'calendar)
-
-;;; Variables for pre-computed regular expressions, all buffer local
-
-;;; Some variables used in various places
-
-;; Other stuff we need.
-(when (< emacs-major-version 28)  ; preloaded in Emacs 28
-  (require 'easymenu))
-
+(require 'org-cycle)
 (require 'org-entities)
 (require 'org-faces)
 (require 'org-list)
@@ -148,27 +157,9 @@
 (require 'org-src)
 (require 'org-footnote)
 (require 'org-macro)
-
-;; babel
 (require 'ob)
-
-;;;###autoload
-;; Update `customize-package-emacs-version-alist'
-(add-to-list 'customize-package-emacs-version-alist
-	     '(Org ("8.0" . "24.4")
-		   ("8.1" . "24.4")
-		   ("8.2" . "24.4")
-		   ("8.2.7" . "24.4")
-		   ("8.3" . "26.1")
-		   ("9.0" . "26.1")
-		   ("9.1" . "26.1")
-		   ("9.2" . "27.1")
-		   ("9.3" . "27.1")
-		   ("9.4" . "27.2")
-		   ("9.5" . "28.1")
-		   ("9.6" . "29.1")
-                   ("9.7" . "30.1")
-                   ("9.8" . "31.1")))
+(require 'org-menu)
+(require 'org-move)
 
 (provide 'org)
 
