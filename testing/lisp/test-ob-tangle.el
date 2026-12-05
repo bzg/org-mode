@@ -29,7 +29,6 @@
 
 (require 'subr-x)
 (require 'ob-tangle)
-(require 'org)
 
 (defvar org-capture-templates)
 

@@ -28,7 +28,6 @@
 (eval-when-compile (require 'cl-lib))
 
 (require 'org-element)
-(require 'org)
 (require 'org-inlinetask)
 
 (defun org-test-parse-and-interpret (text)

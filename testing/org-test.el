@@ -31,7 +31,6 @@
 
 ;;;; Code:
 
-(require 'org)
 (require 'org-id)
 (require 'org-macs)
 

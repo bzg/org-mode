@@ -51,7 +51,6 @@
 (require 'cl-lib)
 (require 'ol)
 (require 'org-fold-core)
-(require 'org)
 (require 'org-macs)
 (require 'org-refile)
 (require 'org-element)
@@ -64,6 +63,7 @@
 (require 'org-agenda-line-format)
 (require 'org-agenda-diary)
 (require 'org-edit-structure-common)
+(require 'org-indirect-buffer)
 
 
 (declare-function diary-add-to-list "diary-lib"

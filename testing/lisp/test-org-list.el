@@ -26,7 +26,6 @@
 (require 'org-test "../testing/org-test")
 
 (require 'org-list)
-(require 'org)
 
 (ert-deftest test-org-list/list-ending ()
   "Test if lists end at the right place."

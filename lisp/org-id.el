@@ -73,10 +73,10 @@
 (require 'org-macs)
 (org-assert-version)
 
-(require 'org)
 (require 'org-element-ast)
 (require 'org-refile)
 (require 'ol)
+(require 'org-narrow)
 
 (declare-function message-make-fqdn "message" ())
 (declare-function org-goto-location "org-goto" (&optional _buf help))

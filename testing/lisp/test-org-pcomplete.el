@@ -26,8 +26,6 @@
 
 (require 'org-test "../testing/org-test")
 
-(require 'org)
-
 (ert-deftest test-org-pcomplete/clocktable ()
   "Test completion of clock table parameters."
   (should

@@ -67,8 +67,8 @@
 ;; components.
 
 ;;; Code:
-(require 'org)
 (require 'org-element)
+(require 'org-font-lock)
 (require 'cus-start) ; ensure 'cursor-type has its 'custom-type set
 (require 'cl-seq)
 (require 'cl-extra)
