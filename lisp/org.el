@@ -249,10 +249,6 @@ After a match, the following groups carry important information:
                    ("9.7" . "30.1")
                    ("9.8" . "31.1")))
 
-(when (fboundp 'abbrev-table-put)
-  (abbrev-table-put org-mode-abbrev-table
-		    :parents (list text-mode-abbrev-table)))
-
 ;;;; Font-Lock stuff, including the activators
 
 (defconst org-match-substring-with-braces-regexp
