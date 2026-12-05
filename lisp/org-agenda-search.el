@@ -24,6 +24,7 @@
 
 ;;; Code:
 
+(require 'org-element-context)
 (require 'org-agenda-global)
 (require 'org-agenda-files)
 (require 'org-agenda-line-format)

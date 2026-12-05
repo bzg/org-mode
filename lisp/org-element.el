@@ -562,6 +562,19 @@ The duration is in match group 3."))
        line-end)))
   "Regexp matching a clock line.")
 
+(eval-and-compile
+  (defconst org-element-TBLFM-keyword "TBLFM"
+    "Table formula keyword string.")
+
+  (defvaralias 'org-TBLFM-regexp 'org-element-TBLFM-regexp)
+  (defconst org-element-TBLFM-regexp
+    (rx-to-string `(seq bol (0+ (any " \t")) "#+" ,org-element-TBLFM-keyword ": "))
+    "Detect a #+TBLFM line."))
+
+(defvaralias 'org-table-hline-regexp 'org-element-table-hline-regexp)
+(defconst org-element-table-hline-regexp "^[ \t]*|-"
+  "Detect an org-type table hline.")
+
 (defconst org-property-drawer-re
   (concat "^[ \t]*:PROPERTIES:[ \t]*\n"
 	  "\\(?:[ \t]*:\\S-+:\\(?:[ \t].*\\)?[ \t]*\n\\)*?"
@@ -4293,7 +4306,10 @@ Assume point is at the beginning of the table."
 		(goto-char (match-beginning 0))
 	      (point)))
 	   (tblfm (let (acc)
-		    (while (looking-at "[ \t]*#\\+TBLFM: +\\(.*\\)[ \t]*$")
+		    (while (looking-at
+                            (eval-and-compile
+                              (concat org-element-TBLFM-regexp
+                                      " *\\(.*\\)[ \t]*$")))
 		      (push (match-string-no-properties 1) acc)
 		      (forward-line))
 		    acc))
@@ -4331,7 +4347,7 @@ CONTENTS is a string, if table's type is `org', or nil."
     (concat (with-temp-buffer (insert contents)
 			      (org-table-align)
 			      (buffer-string))
-	    (mapconcat (lambda (fm) (concat "#+TBLFM: " fm))
+	    (mapconcat (lambda (fm) (concat "#+" org-element-TBLFM-keyword ": " fm))
 		       (reverse (org-element-property :tblfm table))
 		       "\n"))))
 
@@ -4345,7 +4361,7 @@ Return a new syntax node of `table-row' type containing `:begin',
 `:end', `:contents-begin', `:contents-end', `:type', `:post-blank' and
 `:post-affiliated' properties."
   (save-excursion
-    (let* ((type (if (looking-at-p "^[ \t]*|-") 'rule 'standard))
+    (let* ((type (if (looking-at-p org-element-table-hline-regexp) 'rule 'standard))
 	   (begin (point))
 	   ;; A table rule has no contents.  In that case, ensure
 	   ;; CONTENTS-BEGIN matches CONTENTS-END.
@@ -9835,6 +9851,15 @@ deferred and slow to retrieve."
   (or (org-element-at-point pom 'cached-only)
       (org-element-with-disabled-cache (org-element-at-point pom))))
 
+(defun org-element-nested-p (elem-A elem-B)
+  "Non-nil when elements ELEM-A and ELEM-B are nested."
+  (let ((beg-A (org-element-begin elem-A))
+	(beg-B (org-element-begin elem-B))
+	(end-A (org-element-end elem-A))
+	(end-B (org-element-end elem-B)))
+    (or (and (>= beg-A beg-B) (<= end-A end-B))
+	(and (>= beg-B beg-A) (<= end-B end-A)))))
+
 ;;;###autoload
 (defun org-element-context (&optional element)
   "Return smallest element or object around point.
@@ -9989,312 +10014,6 @@ This function may modify match data."
 		     (setq restriction (org-element-restriction next)))
 		    ;; Otherwise, return NEXT.
 		    (t (throw 'exit next)))))))))))))
-
-(defun org-before-first-heading-p ()
-  "Return non-nil when point is before first heading.
-Respect narrowing."
-  (let ((headline (org-element-lineage (org-element-at-point) 'headline t)))
-    (or (not headline)
-        (< (org-element-begin headline) (point-min)))))
-
-(defun org-at-heading-p (&optional invisible-not-ok)
-  "Return t if point is on a (possibly invisible) heading line.
-If INVISIBLE-NOT-OK is non-nil, an invisible heading line is not ok."
-  (save-excursion
-    (forward-line 0)
-    (and (or (not invisible-not-ok) (not (org-invisible-p)))
-         (org-element-type-p
-          (org-element-at-point)
-          (if org-called-with-limited-levels
-              '(headline) '(headline inlinetask)))
-         ;; Some Org code relies upon match data being modified here.
-	 (looking-at org-element-headline-re))))
-
-(defun org-in-commented-heading-p (&optional no-inheritance element)
-  "Non-nil if point is under a commented heading.
-This function also checks ancestors of the current headline,
-unless optional argument NO-INHERITANCE is non-nil.
-
-Optional argument ELEMENT contains element at point."
-  (unless element
-    (setq
-     element
-     (org-element-lineage
-      (org-element-at-point)
-      '(headline inlinetask) 'with-self)))
-  (if no-inheritance
-      (org-element-property :commentedp element)
-    (org-element-property-inherited :commentedp element 'with-self)))
-
-(defun org-in-archived-heading-p (&optional no-inheritance element)
-  "Non-nil if point is under an archived heading.
-This function also checks ancestors of the current headline,
-unless optional argument NO-INHERITANCE is non-nil.
-
-Optional argument ELEMENT contains element at point."
-  (unless element
-    (setq
-     element
-     (org-element-lineage
-      (org-element-at-point)
-      '(headline inlinetask) 'with-self)))
-  (if no-inheritance
-      (org-element-property :archivedp element)
-    (org-element-property-inherited :archivedp element 'with-self)))
-
-(defsubst org-at-planning-p ()
-  "Non-nil when point is on a planning info line."
-  (org-element-type-p (org-element-at-point) 'planning))
-
-(defalias 'org-at-latex-p #'org-inside-LaTeX-fragment-p)
-(defsubst org-inside-LaTeX-fragment-p (&optional element)
-  "Test if point is inside a LaTeX fragment or environment.
-
-When optional argument ELEMENT is non-nil, it should be element/object
-at point."
-  (org-element-type-p
-   (or element (org-element-context))
-   '(latex-fragment latex-environment)))
-
-(defun org-inside-latex-macro-p ()
-  "Is point inside a LaTeX macro or its arguments?"
-  (save-match-data (org-in-regexp org-element--latex-macro-re)))
-
-(defsubst org-at-comment-p ()
-  "Return t if cursor is in a commented line."
-  (save-match-data (org-element-type-p (org-element-at-point) 'comment)))
-
-(defun org-at-keyword-p ()
-  "Return t if cursor is at a keyword-line."
-  (when-let* ((element (org-element-at-point)))
-    (or (org-element-type-p element 'keyword)
-        (< (point) (org-element-post-affiliated element)))))
-
-(defun org-at-drawer-p ()
-  "Return t if cursor is at a drawer keyword."
-  (save-excursion
-    (forward-line 0)
-    (looking-at org-element-drawer-re-nogroup)))
-
-(defalias 'org-in-block-p #'org-at-block-p)
-(defun org-at-block-p (&optional names)
-  "Return block name, as a string, if cursor is at a block.
-When optional argument NAMES is non-nil, it should be a list of block
-names as strings."
-  (when names
-    (setq names
-          (mapcar
-           (lambda (name) (intern (format "%s-block" name)))
-           names)))
-  (let ((element (org-element-at-point)))
-    (when
-        (org-element-type-p
-         element
-         (or names
-             '( center-block comment-block dynamic-block
-                example-block export-block quote-block
-                special-block src-block verse-block)))
-      (string-match "\\([^-]+\\)-block" (symbol-name (org-element-type element)))
-      (match-string 1 (symbol-name (org-element-type element))))))
-
-(defun org-in-clocktable-p ()
-  "Check if the cursor is in a clocktable."
-  (when-let* ((element (org-element-lineage (org-element-at-point) '(dynamic-block))))
-    (when (equal "clocktable" (org-element-property :block-name element))
-      (org-element-post-affiliated element))))
-
-(defalias 'org-at-src-block-p #'org-in-src-block-p)
-(defun org-in-src-block-p (&optional inside element)
-  "Return t when point is at a source block element.
-When INSIDE is non-nil, return t only when point is between #+BEGIN_SRC
-and #+END_SRC lines.
-
-Note that affiliated keywords and blank lines after are considered a
-part of a source block.
-
-When ELEMENT is provided, it is considered to be element at point."
-  (setq element (or element (save-match-data (org-element-at-point))))
-  (when (org-element-type-p element 'src-block)
-    (or (not inside)
-        (not (or (<= (line-beginning-position)
-                  (org-element-post-affiliated element))
-               (>= (line-end-position)
-                  (org-with-point-at (org-element-end element)
-                    (skip-chars-backward " \t\n\r")
-                    (point))))))))
-
-(defun org-at-property-drawer-p ()
-  "Non-nil when point is at the first line of a property drawer."
-  (let ((pdrawer (org-element-at-point)))
-    (and (org-element-type-p pdrawer 'property-drawer)
-         (< (point) (org-element-contents-begin pdrawer)))))
-
-(defun org-at-property-p ()
-  "Non-nil when point is inside a property drawer.
-See `org-property-re' for match data, if applicable."
-  (and (org-element-type-p (org-element-at-point) 'node-property)
-       (org-match-line org-property-re)))
-
-;; FIXME: It is confusing that the default matching is only against
-;; active timestamps.  Also, lax matching is in odds with the parser
-;; and may need to be somehow integrated into org-element API.
-(defun org-at-timestamp-p (&optional extended)
-  "Non-nil if point is inside a timestamp.
-
-By default, the function only consider syntactically valid active
-timestamps.  However, the caller may have a broader definition
-for timestamps.  As a consequence, optional argument EXTENDED can
-be set to the following values
-
-  `inactive'
-
-    Include also syntactically valid inactive timestamps.
-
-  `agenda'
-
-    Include timestamps allowed in Agenda, i.e., those in
-    properties drawers, planning lines and clock lines.
-
-  `lax'
-
-    Ignore context.  The function matches any part of the
-    document looking like a timestamp.  This includes comments,
-    example blocks...
-
-For backward-compatibility with Org 9.0, every other non-nil
-value is equivalent to `inactive'.
-
-When at a timestamp, return the position of the point as a symbol
-among `bracket', `after', `year', `month', `hour', `minute',
-`day' or a number of character from the last know part of the
-time stamp.  If diary sexp timestamps, any point inside the timestamp
-is considered `day' (i.e. only `bracket', `day', and `after' return
-values are possible).
-
-When matching, the match groups are the following:
-  group 2: year, if any
-  group 3: month, if any
-  group 4: day number, if any
-  group 5: day name, if any
-  group 7: hours, if any
-  group 8: minutes, if any"
-  (let* ((regexp
-          (if extended
-              (if (eq extended 'agenda)
-                  (rx-to-string
-                   `(or (regexp ,org-ts-regexp3)
-                        (regexp ,org-element--timestamp-regexp)))
-		org-ts-regexp3)
-            org-ts-regexp2))
-	 (pos (point))
-	 (match?
-	  (let ((boundaries (org-in-regexp regexp)))
-	    (save-match-data
-	      (cond ((null boundaries) nil)
-		    ((eq extended 'lax) t)
-		    (t
-		     (or (and (eq extended 'agenda)
-			      (or (org-at-planning-p)
-				  (org-at-property-p)
-				  (and (bound-and-true-p
-					org-agenda-include-inactive-timestamps)
-				       (org-at-clock-log-p))))
-			 (eq 'timestamp
-			     (save-excursion
-			       (when (= pos (cdr boundaries)) (forward-char -1))
-			       (org-element-type (org-element-context)))))))))))
-    (cond
-     ((not match?)                        nil)
-     ((= pos (match-beginning 0))         'bracket)
-     ;; Distinguish location right before the closing bracket from
-     ;; right after it.
-     ((= pos (1- (match-end 0)))          'bracket)
-     ((= pos (match-end 0))               'after)
-     ((org-pos-in-match-range pos 2)      'year)
-     ((org-pos-in-match-range pos 3)      'month)
-     ((org-pos-in-match-range pos 7)      'hour)
-     ((org-pos-in-match-range pos 8)      'minute)
-     ((or (org-pos-in-match-range pos 4)
-	  (org-pos-in-match-range pos 5)) 'day)
-     ((and (or (match-end 8) (match-end 5))
-           (> pos (or (match-end 8) (match-end 5)))
-	   (< pos (match-end 0)))
-      (- pos (or (match-end 8) (match-end 5))))
-     (t                                   'day))))
-
-(defun org-at-clock-log-p ()
-  "Non-nil if point is on a clock log line."
-  (org-element-type-p (save-match-data (org-element-at-point)) 'clock))
-
-(defun org-point-at-end-of-empty-headline ()
-  "Return non-nil when point is at the end of an empty headline.
-If the heading only contains a TODO keyword, it is still considered
-empty."
-  (and (looking-at-p "[ \t]*$")
-       (let ((element (org-element-at-point)))
-         (and (org-element-type-p element 'headline)
-              (not (org-element-property :priority element))
-              (not (org-element-property :tags element))
-              (not (org-element-property :title element))))))
-
-(defun org-at-heading-or-item-p ()
-  "Return non-nil, when point is at heading or item."
-  (org-element-type-p
-   (org-element-at-point)
-   '(plain-list item headline inlinetask)))
-
-(defun org-first-sibling-p ()
-  "Is this heading the first child of its parents?
-Respect narrowing."
-  (let ((heading (org-element-at-point)))
-    (unless (and (org-element-type-p heading 'headline)
-                 (<= (org-element-begin heading)
-                    (point)
-                    (org-element-contents-begin heading)))
-      (user-error "Not at a heading"))
-    (let* ((start-at-bob? (> (org-element-begin heading) (point-min)))
-           (previous (and (not start-at-bob?)
-                          (org-element-lineage
-                           (org-element-at-point
-                            (1- (org-element-begin heading)))
-                           '(headline) 'with-self))))
-      (and previous (< (org-element-property :true-level previous)
-                       (org-element-property :true-level heading))))))
-
-(defsubst org-in-verbatim-emphasis ()
-  "Return non-nil, when point is at code or verbatim emphasis."
-  (org-element-lineage (org-element-context) '(code verbatim)))
-
-(defun org-element-nested-p (elem-A elem-B)
-  "Non-nil when elements ELEM-A and ELEM-B are nested."
-  (let ((beg-A (org-element-begin elem-A))
-	(beg-B (org-element-begin elem-B))
-	(end-A (org-element-end elem-A))
-	(end-B (org-element-end elem-B)))
-    (or (and (>= beg-A beg-B) (<= end-A end-B))
-	(and (>= beg-B beg-A) (<= end-B end-A)))))
-
-(defun org-outline-level ()
-  "Compute the outline level of the heading at point.
-
-If this is called at a normal headline, the level is the number
-of stars.  Use `org-reduced-level' to remove the effect of
-`org-odd-levels-only'.  Unlike `org-current-level', this function
-takes into consideration inlinetasks."
-  (org-with-wide-buffer
-   (end-of-line)
-   (if (re-search-backward org-outline-regexp-bol nil t)
-       (1- (- (match-end 0) (match-beginning 0)))
-     0)))
-
-(defun org-current-level ()
-  "Return the level of the current entry, or nil if before the first headline.
-The level is the number of stars at the beginning of the
-headline.  Use `org-reduced-level' to remove the effect of
-`org-odd-levels-only'.  Unlike `org-outline-level', this function
-ignores inlinetasks."
-  (let ((level (org-with-limited-levels (org-outline-level))))
-    (and (> level 0) level)))
 
 (defun org-element-swap-A-B (elem-A elem-B)
   "Swap elements ELEM-A and ELEM-B.

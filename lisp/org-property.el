@@ -29,6 +29,7 @@
 (org-assert-version)
 
 (require 'org-element)
+(require 'org-element-context)
 (declare-function org-inlinetask-in-task-p "org-inlinetask")
 (require 'org-move)
 (require 'org-duration)

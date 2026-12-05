@@ -28,6 +28,7 @@
 
 (require 'outline)
 (require 'org-element)
+(require 'org-mode-common)
 (require 'ol)
 (require 'org-tags)
 (require 'org-property)
@@ -167,9 +168,6 @@ equivalent option for agenda views."
   :package-version '(Org . "9.4")
   :group 'org-todo
   :group 'org-archive)
-
-(defvar org-inhibit-startup nil)        ; Dynamically-scoped param.
-(defvar org-inhibit-startup-visibility-stuff nil) ; Dynamically-scoped param.
 
 (defgroup org-startup nil
   "Startup options Org uses when first visiting a file."
@@ -332,81 +330,10 @@ the following lines anywhere in the buffer:
   :package-version '(Org . "8.0")
   :type 'boolean)
 
-;; FIXME: Org parser depends on the syntax table implicitly.  We may
-;; consider moving this table to Org parser and even defining it
-;; without inheritance to make Org syntax more deterministic.
-(defvar org-mode-syntax-table
-  (let ((st (make-syntax-table outline-mode-syntax-table)))
-    (modify-syntax-entry ?\" "\"" st)
-    (modify-syntax-entry ?\\ "_" st)
-    (modify-syntax-entry ?~ "_" st)
-    (modify-syntax-entry ?< "(>" st)
-    (modify-syntax-entry ?> ")<" st)
-    st)
-  "Standard syntax table for Org mode buffers.")
-
-(defvar org-mode-tags-syntax-table
-  (let ((st (make-syntax-table org-mode-syntax-table)))
-    (modify-syntax-entry ?@ "w" st)
-    (modify-syntax-entry ?_ "w" st)
-    st)
-  "Syntax table including \"@\" and \"_\" as word constituents.")
-
 (defvar org-display-table nil
   "The display table for Org mode, in case `org-ellipsis' is non-nil.")
 
 ;;; Variables for pre-computed regular expressions, all buffer local
-
-(defvar-local org-current-tag-alist nil
-  "Alist of all tag groups in current buffer.
-This variable takes into consideration `org-tag-alist',
-`org-tag-persistent-alist' and TAGS keywords in the buffer.")
-
-(defvar-local org-not-done-keywords nil)
-(defvar-local org-tag-groups-alist nil)
-
-(defvar-local org-todo-regexp nil
-  "Matches any of the TODO state keywords.
-Since TODO keywords are case-sensitive, `case-fold-search' is
-expected to be bound to nil when matching against this regexp.")
-
-(defvar-local org-not-done-regexp nil
-  "Matches any of the TODO state keywords except the last one.
-Since TODO keywords are case-sensitive, `case-fold-search' is
-expected to be bound to nil when matching against this regexp.")
-
-(defvar-local org-not-done-heading-regexp nil
-  "Matches a TODO headline that is not done.
-Since TODO keywords are case-sensitive, `case-fold-search' is
-expected to be bound to nil when matching against this regexp.")
-
-(defvar-local org-todo-line-regexp nil
-  "Matches a headline and puts TODO state into group 2 if present.
-Since TODO keywords are case-sensitive, `case-fold-search' is
-expected to be bound to nil when matching against this regexp.")
-
-(defvar-local org-complex-heading-regexp nil
-  "Matches a headline and puts everything into groups:
-
-group 1: Stars
-group 2: The TODO keyword, maybe
-group 3: Priority cookie
-group 4: True headline
-group 5: Tags
-
-Since TODO keywords are case-sensitive, `case-fold-search' is
-expected to be bound to nil when matching against this regexp.")
-
-(defvar-local org-complex-heading-regexp-format nil
-  "`format' string to make regexp to match an exact headline.
-This regexp will match the headline of any node which has the
-exact headline text that is put into the format, but may have any
-TODO state, priority, tags, statistics cookies (at the beginning
-or end of the headline title), or COMMENT keyword.")
-
-(defvar-local org-todo-line-tags-regexp nil
-  "Matches a headline and puts TODO state into group 2 if present.
-Also put tags into group 4 if tags are present.")
 
 (defconst org-heading-keyword-regexp-format
   "^\\(\\*+\\)\\(?: +%s\\)\\(?: +\\(.*?\\)\\)?[ \t]*$"

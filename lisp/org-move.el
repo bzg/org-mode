@@ -26,6 +26,7 @@
 ;;; Code:
 
 (require 'org-element)
+(require 'org-element-context)
 (require 'org-fold)
 (require 'outline)
 

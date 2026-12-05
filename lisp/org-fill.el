@@ -40,7 +40,7 @@
 
 (require 'org-element)
 (require 'org-move)
-(declare-function org-at-timestamp-p "org" (&optional extended))
+(require 'org-element-context)
 (defvar org-mode-transpose-word-syntax-table)
 
 (defun org-setup-filling ()

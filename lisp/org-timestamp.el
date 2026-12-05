@@ -31,6 +31,7 @@
 (require 'time-date)
 
 (require 'org-element)
+(require 'org-element-context)
 (require 'org-time)
 (require 'org-read-date)
 (require 'org-move)
