@@ -898,6 +898,10 @@ non-nil."
   (rx line-start (1+ "*") " ")
   "Regexp matching a headline.")
 
+(defvar org-heading-regexp "^\\(\\*+\\)\\(?: +\\(.*?\\)\\)?[ \t]*$"
+  "Matches a headline, putting stars and text into groups.
+Stars are put in group 1 and the trimmed body in group 2.")
+
 (defconst org-element--context-free-re
   (rx bol (0+ (any " \t"))
       (group (0+ ",") (or "*" "#+")))

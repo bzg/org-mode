@@ -124,9 +124,6 @@
 (require 'org-cycle)
 (require 'org-open-at-point)
 
-(defvar org-heading-regexp "^\\(\\*+\\)\\(?: +\\(.*?\\)\\)?[ \t]*$"
-  "Matches a headline, putting stars and text into groups.
-Stars are put in group 1 and the trimmed body in group 2.")
 
 
 ;;; Syntax Constants
