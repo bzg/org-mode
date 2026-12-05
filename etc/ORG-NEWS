@@ -619,6 +619,10 @@ commands behave.
 
 ** Removed or renamed functions and variables
 
+*** ~org-tr-level~ is now obsolete
+
+This function is unused in Org code.
+
 *** ~org-refresh-property~ and ~org-refresh-properties~ are now obsolete
 
 These functions are no longer used by Org mode and represent old

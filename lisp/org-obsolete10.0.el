@@ -839,6 +839,12 @@ the whole buffer."
 	    (put-text-property start end prop (funcall f p))))))))
 (make-obsolete 'org-refresh-property "no longer used" "10.0")
 
+(defvar org-odd-levels-only)
+(defun org-tr-level (n)
+  "Make N odd if required."
+  (if org-odd-levels-only (1+ (/ n 2)) n))
+(make-obsolete 'org-tr-level "no longer used" "10.0")
+
 (provide 'org-obsolete10.0)
 
 ;;; org-obsolete10.0.el ends here
