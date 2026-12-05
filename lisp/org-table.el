@@ -73,7 +73,6 @@
 (defvar org-finish-function)
 (defvar org-inhibit-highlight-removal)
 (defvar org-inhibit-startup)
-(defvar org-selected-window)
 (defvar org-self-insert-cluster-for-undo)
 (defvar org-self-insert-command-undo-counter)
 (defvar org-ts-regexp)
@@ -3307,6 +3306,9 @@ Parameters get priority."
 
 (defvar org-table--fedit-source nil
   "Position of the TBLFM line being edited.")
+
+(defvar org-selected-window nil
+  "Used in org-table to store a window configuration.")
 
 ;; FIXME: This is a major-mode that is not defined as such.
 ;; As a result, we cannot use (interactive ... mode)

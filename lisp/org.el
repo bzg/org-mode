@@ -213,9 +213,6 @@ After a match, the following groups carry important information:
 
 (defvar org-window-configuration nil
   "Used in various places to store a window configuration.")
-(defvar org-selected-window nil
-  "Used in various places to store a window configuration.")
-
 ;; Other stuff we need.
 (when (< emacs-major-version 28)  ; preloaded in Emacs 28
   (require 'easymenu))
