@@ -619,6 +619,13 @@ commands behave.
 
 ** Removed or renamed functions and variables
 
+*** ~org-agenda-skip-regexp~ is now obsolete
+
+This dynamic variable is only used by other obsolete functions:
+~org-agenda-skip-entry-when-regexp-matches~,
+~org-agenda-skip-subtree-when-regexp-matches~, and
+~org-agenda-skip-entry-when-regexp-matches-in-subtree~.
+
 *** ~org-tr-level~ is now obsolete
 
 This function is unused in Org code.

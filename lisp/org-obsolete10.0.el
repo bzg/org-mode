@@ -299,6 +299,13 @@ images at the same place."
  "Use `org-latex-preview-cache' instead."
  "10.0")
 
+(defvar org-agenda-skip-regexp nil
+  "Regular expression used in skipping subtrees for the agenda.
+This is basically a temporary global variable that can be set and then
+used by user-defined selections using `org-agenda-skip-function'.")
+(make-obsolete-variable 'org-agenda-skip-regexp "Has no effect" "10.0")
+
+
 ;;;; Obsolete functions and macros
 
 (defun org-between-regexps-p (start-re end-re &optional lim-up lim-down)
