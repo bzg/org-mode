@@ -619,6 +619,11 @@ commands behave.
 
 ** Removed or renamed functions and variables
 
+*** ~org-plain-time-extension-regexp~ is now obsolete
+
+This variable is unused by Org.
+Let us know if you still need it.
+
 *** ~org-agenda-skip-regexp~ is now obsolete
 
 This dynamic variable is only used by other obsolete functions:
