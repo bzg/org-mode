@@ -130,6 +130,7 @@
 (require 'org-edit-markup)
 (require 'org-move)
 (require 'org-cycle)
+(require 'org-open-at-point)
 
 (defvar org-heading-regexp "^\\(\\*+\\)\\(?: +\\(.*?\\)\\)?[ \t]*$"
   "Matches a headline, putting stars and text into groups.
