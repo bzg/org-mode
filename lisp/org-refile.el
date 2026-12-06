@@ -495,7 +495,7 @@ prefix argument (\\`C-u C-u C-u C-c C-w')."
     (let* ((actionmsg (cond (msg msg)
 			    ((equal arg 3) "Refile (and keep)")
 			    (t "Refile")))
-	   (regionp (org-region-active-p))
+	   (regionp (use-region-p))
 	   (region-start (and regionp (region-beginning)))
 	   (region-end (and regionp (region-end)))
 	   (org-refile-keep (if (equal arg 3) t org-refile-keep))
@@ -553,8 +553,8 @@ prefix argument (\\`C-u C-u C-u C-c C-w')."
 			 (and (>= pos region-start)
 			      (<= pos region-end))
 		       (and (>= pos (save-excursion
-                                      (org-back-to-heading t)
-                                      (point)))
+                                     (org-back-to-heading t)
+                                     (point)))
 			    (< pos (save-excursion
 				     (org-end-of-subtree t t))))))
 	    (error "Cannot refile to position inside the tree or region"))

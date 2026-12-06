@@ -886,6 +886,23 @@ the whole buffer."
   (if org-odd-levels-only (1+ (/ n 2)) n))
 (make-obsolete 'org-tr-level "no longer used" "10.0")
 
+(defvar org-ignore-region nil
+  "Non-nil means temporarily disable the active region.")
+(make-obsolete-variable 'org-ignore-region "bind `transient-mark-mode' to nil instead" "10.0")
+
+(defun org-region-active-p ()
+  "Non-nil when the region active.
+Unlike to `use-region-p', this function also checks
+`org-ignore-region'."
+  (and (not org-ignore-region) (use-region-p)))
+(make-obsolete 'org-region-active-p "use `use-region-p' + ``transient-mark-mode'' instead" "10.0")
+
+(defun org-cursor-to-region-beginning ()
+  (when (and (use-region-p)
+             (> (point) (region-beginning)))
+    (exchange-point-and-mark)))
+(make-obsolete 'org-cursor-to-region-beginning "no longer used" "10.0")
+
 (provide 'org-obsolete10.0)
 
 ;;; org-obsolete10.0.el ends here

@@ -2175,11 +2175,11 @@ block of the same language as the previous."
                (before (org-element-begin copy))
                (beyond (org-element-end copy))
                (parts
-                (if (org-region-active-p)
+                (if (use-region-p)
                     (list body-beg (region-beginning) (region-end) body-end)
                   (list body-beg (point) body-end)))
                (pads ;; To calculate left-side white-space padding.
-                (if (org-region-active-p)
+                (if (use-region-p)
                     (list (region-beginning) (region-end))
                   (list (point))))
                (n (- (length parts) 2)) ;; 1 or 2 parts in `dolist' below.
@@ -2199,13 +2199,13 @@ block of the same language as the previous."
                               (seq-mapn #'cons parts (cdr parts))))
           ;; Map positions to columns for white-space padding.
           (setq pads (mapcar (lambda (p) (save-excursion
-                                           (goto-char p)
-                                           (current-column)))
+                                      (goto-char p)
+                                      (current-column)))
                              pads))
           (push 0 pads) ;; The 1st part never requires white-space padding.
           (setq parts (mapcar (lambda (p) (string-join
-                                           (list (make-string (car p) ?\s)
-                                                 (cdr p))))
+                                      (list (make-string (car p) ?\s)
+                                            (cdr p))))
                               (seq-mapn #'cons pads parts)))
           (delete-region before beyond)
           ;; Set `:post-blank' to 0.  We take care of spacing between blocks.
@@ -2255,7 +2255,7 @@ block of the same language as the previous."
 				        (mapcar (lambda (el) (intern (car el)))
 					        org-src-lang-modes)))))))
 	    (body (delete-and-extract-region
-		   (if (org-region-active-p) (mark) (point)) (point))))
+		   (if (use-region-p) (mark) (point)) (point))))
 	(insert (concat (if (looking-at "^") "" "\n")
 			(if arg (concat stars "\n") "")
 			(if upper-case-p "#+BEGIN_SRC " "#+begin_src ")

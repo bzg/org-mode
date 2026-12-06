@@ -162,7 +162,7 @@
      ["Customize Feeds" (customize-variable 'org-feed-alist) t])
     ("Tags and Properties"
      ["Set Tags" org-set-tags-command (not (org-before-first-heading-p))]
-     ["Change Tag in Region" org-change-tag-in-region (org-region-active-p)]
+     ["Change Tag in Region" org-change-tag-in-region (use-region-p)]
      "--"
      ["Set Property" org-set-property (not (org-before-first-heading-p))]
      ["Column View of Properties" org-columns t]
@@ -288,7 +288,7 @@
      ["Toggle Recalculate Mark" org-table-rotate-recalc-marks (org-at-table-p)]
      "--"
      ["Sum Column/Rectangle" org-table-sum
-      (or (org-at-table-p) (org-region-active-p))]
+      (or (org-at-table-p) (use-region-p))]
      ["Which Column?" org-table-current-column (org-at-table-p)])
     ["Debug Formulas"
      org-table-toggle-formula-debugger

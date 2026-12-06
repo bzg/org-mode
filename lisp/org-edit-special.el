@@ -245,12 +245,12 @@ same logic."
   (cond
    ((and (eq system-type 'darwin)
          (or (memq org-support-shift-select '(always except-timestamps everywhere))
-             (and org-support-shift-select (org-region-active-p))))
+             (and org-support-shift-select (use-region-p))))
     (org-call-for-shift-select 'backward-char))
    ((run-hook-with-args-until-success 'org-shiftmetaleft-hook))
    ((org-at-table-p) (call-interactively #'org-table-delete-column))
    ((org-at-heading-p) (call-interactively #'org-promote-subtree))
-   ((if (not (org-region-active-p)) (org-at-item-p)
+   ((if (not (use-region-p)) (org-at-item-p)
       (save-excursion (goto-char (region-beginning))
 		      (org-at-item-p)))
     (call-interactively #'org-outdent-item-tree))
@@ -272,12 +272,12 @@ same logic."
   (cond
    ((and (eq system-type 'darwin)
          (or (memq org-support-shift-select '(always except-timestamps everywhere))
-             (and org-support-shift-select (org-region-active-p))))
+             (and org-support-shift-select (use-region-p))))
     (org-call-for-shift-select 'forward-char))
    ((run-hook-with-args-until-success 'org-shiftmetaright-hook))
    ((org-at-table-p) (call-interactively #'org-table-insert-column))
    ((org-at-heading-p) (call-interactively #'org-demote-subtree))
-   ((if (not (org-region-active-p)) (org-at-item-p)
+   ((if (not (use-region-p)) (org-at-item-p)
       (save-excursion (goto-char (region-beginning))
 		      (org-at-item-p)))
     (call-interactively #'org-indent-item-tree))
@@ -348,7 +348,7 @@ function runs `org-metaleft-final-hook' using the same logic."
    ((org-at-table-p) (org-call-with-arg #'org-table-move-column 'left))
    ((org-with-limited-levels
      (or (org-at-heading-p)
-	 (and (org-region-active-p)
+	 (and (use-region-p)
 	      (save-excursion
 		(goto-char (region-beginning))
 		(org-at-heading-p)))))
@@ -358,7 +358,7 @@ function runs `org-metaleft-final-hook' using the same logic."
    ((org-at-heading-p)
     (call-interactively #'org-inlinetask-promote))
    ((or (org-at-item-p)
-	(and (org-region-active-p)
+	(and (use-region-p)
 	     (save-excursion
 	       (goto-char (region-beginning))
 	       (org-at-item-p))))
@@ -389,7 +389,7 @@ function runs `org-metaright-final-hook' using the same logic."
    ((org-at-block-p) (call-interactively #'org-indent-block))
    ((org-with-limited-levels
      (or (org-at-heading-p)
-	 (and (org-region-active-p)
+	 (and (use-region-p)
 	      (save-excursion
 		(goto-char (region-beginning))
 		(org-at-heading-p)))))
@@ -399,7 +399,7 @@ function runs `org-metaright-final-hook' using the same logic."
    ((org-at-heading-p)
     (call-interactively #'org-inlinetask-demote))
    ((or (org-at-item-p)
-	(and (org-region-active-p)
+	(and (use-region-p)
 	     (save-excursion
 	       (goto-char (region-beginning))
 	       (org-at-item-p))))
@@ -420,7 +420,7 @@ this function returns t, nil otherwise."
 	beg end)
     (save-excursion
       (catch 'exit
-	(unless (org-region-active-p)
+	(unless (use-region-p)
           (setq beg (line-beginning-position))
 	  (forward-line 1)
 	  (while (and (not (eobp)) ;; this is like `next-line'
@@ -449,7 +449,7 @@ function runs `org-metaup-final-hook' using the same logic."
   (interactive "P" org-mode)
   (cond
    ((run-hook-with-args-until-success 'org-metaup-hook))
-   ((and (org-region-active-p)
+   ((and (use-region-p)
          (org-with-limited-levels
           (save-excursion
             (goto-char (region-beginning))
@@ -485,7 +485,7 @@ function runs `org-metaup-final-hook' using the same logic."
         (if (= (region-beginning) (point))
             (set-mark (1+ end))
           (goto-char (1+ end))))))
-   ((org-region-active-p)
+   ((use-region-p)
     (let* ((a (save-excursion
                 (goto-char (region-beginning))
                 (line-beginning-position)))
@@ -529,7 +529,7 @@ function runs `org-metadown-final-hook' using the same logic."
   (interactive "P" org-mode)
   (cond
    ((run-hook-with-args-until-success 'org-metadown-hook))
-   ((and (org-region-active-p)
+   ((and (use-region-p)
          (org-with-limited-levels
           (save-excursion
             (goto-char (region-beginning))
@@ -551,7 +551,7 @@ function runs `org-metadown-final-hook' using the same logic."
           (while (> (point) beg)
             (call-interactively #'org-move-subtree-up)
             (setq deactivate-mark (org--deactivate-mark)))))))
-   ((org-region-active-p)
+   ((use-region-p)
     (let* ((a (save-excursion
                 (goto-char (region-beginning))
                 (line-beginning-position)))
@@ -604,7 +604,7 @@ more information."
   (interactive "P" org-mode)
   (cond
    ((run-hook-with-args-until-success 'org-shiftup-hook))
-   ((and org-support-shift-select (org-region-active-p))
+   ((and org-support-shift-select (use-region-p))
     (org-call-for-shift-select 'previous-line))
    ((and (not (eq org-support-shift-select 'everywhere))
          (org-at-timestamp-p 'lax))
@@ -644,7 +644,7 @@ more information."
   (interactive "P" org-mode)
   (cond
    ((run-hook-with-args-until-success 'org-shiftdown-hook))
-   ((and org-support-shift-select (org-region-active-p))
+   ((and org-support-shift-select (use-region-p))
     (org-call-for-shift-select 'next-line))
    ((and (not (eq org-support-shift-select 'everywhere))
          (org-at-timestamp-p 'lax))
@@ -687,7 +687,7 @@ variable for more information."
   (interactive "P" org-mode)
   (cond
    ((run-hook-with-args-until-success 'org-shiftright-hook))
-   ((and org-support-shift-select (org-region-active-p))
+   ((and org-support-shift-select (use-region-p))
     (org-call-for-shift-select 'forward-char))
    ((and (not (eq org-support-shift-select 'everywhere))
          (org-at-timestamp-p 'lax))
@@ -738,7 +738,7 @@ variable for more information."
   (interactive "P" org-mode)
   (cond
    ((run-hook-with-args-until-success 'org-shiftleft-hook))
-   ((and org-support-shift-select (org-region-active-p))
+   ((and org-support-shift-select (use-region-p))
     (org-call-for-shift-select 'backward-char))
    ((and (not (eq org-support-shift-select 'everywhere))
          (org-at-timestamp-p 'lax))
@@ -771,7 +771,7 @@ variable for more information."
   "Switch to next TODO set."
   (interactive nil org-mode)
   (cond
-   ((and org-support-shift-select (org-region-active-p))
+   ((and org-support-shift-select (use-region-p))
     (org-call-for-shift-select 'forward-word))
    ((and (not (memq org-support-shift-select '(always except-timestamps everywhere)))
 	 (org-at-heading-p))
@@ -784,7 +784,7 @@ variable for more information."
   "Switch to previous TODO set."
   (interactive nil org-mode)
   (cond
-   ((and org-support-shift-select (org-region-active-p))
+   ((and org-support-shift-select (use-region-p))
     (org-call-for-shift-select 'backward-word))
    ((and (not (memq org-support-shift-select '(always except-timestamps everywhere)))
 	 (org-at-heading-p))
@@ -1244,7 +1244,7 @@ Calls `org-table-insert-hline', `org-toggle-item', or
   (cond
    ((org-at-table-p)
     (call-interactively #'org-table-insert-hline))
-   ((org-region-active-p)
+   ((use-region-p)
     (call-interactively #'org-toggle-item))
    ((org-in-item-p)
     (call-interactively #'org-cycle-list-bullet))
@@ -1296,7 +1296,7 @@ number of stars to add."
       (when (listp current-prefix-arg) (setq current-prefix-arg 1))
       (org-mark-element))
 
-    (if (org-region-active-p)
+    (if (use-region-p)
 	(setq beg (funcall skip-blanks (region-beginning))
 	      end (copy-marker (save-excursion
 				 (goto-char (region-end))

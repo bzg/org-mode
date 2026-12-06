@@ -760,18 +760,18 @@ This means, between the beginning of line and the point."
 	(store-match-data mdata))
       (message "match: %S" (match-string 0))
       (popup-menu `(nil ,@(org-mouse-keyword-replace-menu
-			   '(" " "!" "^" "_" "$" "#" "*" "'") 0
-			   (lambda (mark)
-			     (cl-case (string-to-char mark)
-			       (?  "( ) Nothing Special")
-			       (?! "(!) Column Names")
-			       (?^ "(^) Field Names Above")
-			       (?_ "(^) Field Names Below")
-			       (?$ "($) Formula Parameters")
-			       (?# "(#) Recalculation: Auto")
-			       (?* "(*) Recalculation: Manual")
-			       (?' "(') Recalculation: None")))
-			   t))))
+			 '(" " "!" "^" "_" "$" "#" "*" "'") 0
+			 (lambda (mark)
+			   (cl-case (string-to-char mark)
+			     (?  "( ) Nothing Special")
+			     (?! "(!) Column Names")
+			     (?^ "(^) Field Names Above")
+			     (?_ "(^) Field Names Below")
+			     (?$ "($) Formula Parameters")
+			     (?# "(#) Recalculation: Auto")
+			     (?* "(*) Recalculation: Manual")
+			     (?' "(') Recalculation: None")))
+			 t))))
      ((assq :table contextlist)
       (popup-menu
        '(nil
@@ -810,7 +810,7 @@ This means, between the beginning of line and the point."
 	 "--"
 	 ["Toggle Recalculate Mark" org-table-rotate-recalc-marks]
 	 ["Sum Column/Rectangle" org-table-sum
-	  :active (or (org-at-table-p) (org-region-active-p))]
+	  :active (or (org-at-table-p) (use-region-p))]
 	 ["Field Info" org-table-field-info]
 	 ["Debug Formulas"
 	  (setq org-table-formula-debug (not org-table-formula-debug))
@@ -834,11 +834,11 @@ This means, between the beginning of line and the point."
 	 ["Set Deadline"
 	  (call-interactively #'org-deadline)
 	  :active (not (save-excursion
-			 (org-mouse-re-search-line org-deadline-regexp)))]
+		       (org-mouse-re-search-line org-deadline-regexp)))]
 	 ["Schedule Task"
 	  (call-interactively #'org-schedule)
 	  :active (not (save-excursion
-			 (org-mouse-re-search-line org-scheduled-regexp)))]
+		       (org-mouse-re-search-line org-scheduled-regexp)))]
 	 ["Insert Timestamp"
 	  (progn (org-mouse-end-headline) (insert " ") (org-timestamp nil)) t]
 					;	 ["Timestamp (inactive)" org-timestamp-inactive t]

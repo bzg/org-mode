@@ -448,7 +448,7 @@ If the region is active in `transient-mark-mode', promote all
 headings in the region."
   (interactive nil org-mode)
   (save-excursion
-    (if (org-region-active-p)
+    (if (use-region-p)
         (progn
           (org-map-region 'org-promote (region-beginning) (region-end))
           (setq deactivate-mark (org--deactivate-mark)))
@@ -461,7 +461,7 @@ If the region is active in `transient-mark-mode', demote all
 headings in the region."
   (interactive nil org-mode)
   (save-excursion
-    (if (org-region-active-p)
+    (if (use-region-p)
         (progn
           (org-map-region 'org-demote (region-beginning) (region-end))
           (setq deactivate-mark (org--deactivate-mark)))
@@ -1243,7 +1243,7 @@ function is being called interactively."
         txt what tmp)
     ;; Find beginning and end of region to sort
     (cond
-     ((org-region-active-p)
+     ((use-region-p)
       (setq start (region-beginning)
             end (region-end))
       ;; we will sort the region

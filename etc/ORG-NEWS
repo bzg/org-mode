@@ -619,6 +619,15 @@ commands behave.
 
 ** Removed or renamed functions and variables
 
+*** ~org-cursor-to-region-beginning~ is now obsolete
+
+This function is unused in Org.
+
+*** ~org-ignore-region~ and ~org-region-active-p~ and are now obsolete
+
+We can achieve the same effect now with built-in
+~transient-mark-mode~ + ~use-region-p~.
+
 *** ~org-clock-drawer-re~, ~org-clock-drawer-start-re~, and ~org-clock-drawer-end-re~ are now obsolete
 
 These constants are not reflecting actual clock drawers and are not

@@ -1569,7 +1569,7 @@ The function assumes BUFFER's major mode is `org-mode'."
                     (buffer-string)))))
           (narrowing
            (unless drop-narrowing
-             (if (org-region-active-p)
+             (if (use-region-p)
 	         (list (region-beginning) (region-end))
 	       (list (point-min) (point-max)))))
 	  (pos (point))
