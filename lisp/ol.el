@@ -3058,6 +3058,8 @@ INHIBIT-MODIFY is passed to `looking-at'."
             (looking-at (pop regexp-list)))
         (throw :found t)))))
 
+;; FIXME: Eventually, we should keep the target regexp updated
+;; automatically, via org-element-cache mechanisms.
 ;;;###autoload
 (defun org-update-radio-target-regexp ()
   "Find all radio targets in this file and update the regular expression.
