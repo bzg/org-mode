@@ -903,6 +903,12 @@ Unlike to `use-region-p', this function also checks
     (exchange-point-and-mark)))
 (make-obsolete 'org-cursor-to-region-beginning "no longer used" "10.0")
 
+(defun org-in-invisibility-spec-p (arg)
+  "Is ARG a member of `buffer-invisibility-spec'?"
+  (when (consp buffer-invisibility-spec)
+    (member arg buffer-invisibility-spec)))
+(make-obsolete-variable 'org-in-invisibility-spec-p "no longer used" "10.0")
+
 (provide 'org-obsolete10.0)
 
 ;;; org-obsolete10.0.el ends here

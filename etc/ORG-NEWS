@@ -619,6 +619,10 @@ commands behave.
 
 ** Removed or renamed functions and variables
 
+*** ~org-in-invisibility-spec-p~ is now obsolete
+
+This function is not used by Org.
+
 *** ~org-cursor-to-region-beginning~ is now obsolete
 
 This function is unused in Org.
