@@ -708,14 +708,6 @@ Used by `org-element-link-parser'.")
 (defvar org-link-any-re nil
   "Regular expression matching any link.")
 
-(defvar-local org-link-abbrev-alist-local nil
-  "Buffer-local version of `org-link-abbrev-alist', which see.
-The value of this is taken from the LINK keywords.")
-(make-obsolete-variable
- 'org-link-abbrev-alist-local
- "Use (org-element-property :link-abbrevs (org-element-org-data)) instead."
- "10.0")
-
 (defvar org-stored-links nil
   "Contains the links stored with `org-store-link'.")
 

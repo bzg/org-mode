@@ -332,6 +332,14 @@ groups carry important information:
   "Matches an entire clock drawer.")
 (make-obsolete-variable 'org-clock-drawer-re "no longer used" "10.0")
 
+(defvar-local org-link-abbrev-alist-local nil
+  "Buffer-local version of `org-link-abbrev-alist', which see.
+The value of this is taken from the LINK keywords.")
+(make-obsolete-variable
+ 'org-link-abbrev-alist-local
+ "Use (org-element-property :link-abbrevs (org-element-org-data)) instead."
+ "10.0")
+
 ;;;; Obsolete functions and macros
 
 (defun org-between-regexps-p (start-re end-re &optional lim-up lim-down)
