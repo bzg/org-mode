@@ -3221,6 +3221,10 @@ defined by `org-babel-lob'.  For example
 would set the value of argument \"a\" equal to \"9\".  Note that
 these arguments are not evaluated in the current source-code
 block but are passed literally to the \"example-block\"."
+  ;; FIXME: This is necessary because org-ref, ob-lob, and ob-core
+  ;; have cyclic dependecies.
+  (require 'ob-ref)
+  (require 'ob-lob)
   (let* ((context (or context :eval))
          (parent-buffer (or parent-buffer (current-buffer)))
 	 (info (or info (org-babel-get-src-block-info 'no-eval)))
