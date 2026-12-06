@@ -160,6 +160,7 @@
 (require 'ob)
 (require 'org-menu)
 (require 'org-move)
+(require 'org-link-preview)
 
 (provide 'org)
 
