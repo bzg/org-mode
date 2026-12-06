@@ -33,192 +33,26 @@
 (require 'org-compat)
 (require 'org-macs)
 (require 'org-fold)
+(require 'org-element)
+(require 'org-element-context)
+(require 'org-element-timestamp)
+(require 'org-mode-common)
+(require 'org-property)
+(require 'org-mark-ring)
+(require 'org-src)
 
 (require 'calendar)
 (require 'map)
 (require 'seq)
 
-(defvar clean-buffer-list-kill-buffer-names)
-(defvar org-agenda-buffer-name)
-(defvar org-comment-string)
-(defvar org-highlight-links)
-(defvar org-id-link-to-org-use-id)
-(defvar org-inhibit-startup)
-(defvar org-outline-regexp-bol)
-(defvar org-src-source-file-name)
-(defvar org-ts-regexp)
-(defvar org-link-abbrev-alist)
+(defvar clean-buffer-list-kill-buffer-names) ; midnight.el
+(defvar org-highlight-links) ; org-font-lock.el
 
-(declare-function dired-get-filename "dired" (&optional localp no-error-if-not-filep))
-(declare-function org-back-to-heading "org" (&optional invisible-ok))
-(declare-function org-before-first-heading-p "org" ())
-(declare-function org-element-at-point "org-element" (&optional pom cached-only))
-(declare-function org-element-parse-secondary-string "org-element"
-                  (string restriction &optional parent))
-(declare-function org-element-restriction "org-element" (element))
-(declare-function org-element-cache-refresh "org-element" (pos))
-(declare-function org-element-cache-reset "org-element" (&optional all no-persistence))
-(declare-function org-element-context "org-element" (&optional element))
-(declare-function org-element-lineage "org-element-ast" (datum &optional types with-self))
-(declare-function org-element-link-parser "org-element" ())
-(declare-function org-element-property "org-element-ast" (property node))
-(declare-function org-element-begin "org-element" (node))
-(declare-function org-element-end "org-element" (node))
-(declare-function org-element-type-p "org-element-ast" (node types))
-(declare-function org-element-update-syntax "org-element" ())
-(declare-function org-element-org-data "org-element" ())
-(declare-function org-entry-get "org" (pom property &optional inherit literal-nil))
-(declare-function org-find-property "org" (property &optional value))
-(declare-function org-get-heading "org" (&optional no-tags no-todo no-priority no-comment))
-(declare-function org-id-find-id-file "org-id" (id))
-(declare-function org-insert-heading "org" (&optional arg invisible-ok top))
-(declare-function org-load-modules-maybe "org" (&optional force))
-(declare-function org-mark-ring-push "org" (&optional pos buffer))
-(declare-function org-mode "org" ())
-(declare-function org-occur "org" (regexp &optional keep-previous callback))
-(declare-function org-open-file "org" (path &optional in-emacs line search))
-(declare-function org-cycle-overview "org-cycle" ())
-(declare-function org-restart-font-lock "org" ())
-(declare-function org-run-like-in-org-mode "org" (cmd))
-(declare-function org-src-coderef-format "org-src" (&optional element))
-(declare-function org-src-coderef-regexp "org-src" (fmt &optional label))
-(declare-function org-src-edit-buffer-p "org-src" (&optional buffer))
-(declare-function org-src-source-buffer "org-src" ())
-(declare-function org-src-source-type "org-src" ())
-(declare-function org-time-stamp-format "org" (&optional long inactive custom))
 (declare-function image-flush "image" (spec &optional frame))
-(declare-function org-entry-end-position "org" ())
-(declare-function org-element-contents-begin "org-element" (node))
-(declare-function org-element-contents-end "org-element" (node))
-(declare-function org-property-or-variable-value "org" (var &optional inherit))
+(declare-function org-restart-font-lock "org-font-lock" ())
 
 
 ;;; Customization
-
-(defgroup org-link nil
-  "Options concerning links in Org mode."
-  :tag "Org Link"
-  :group 'org)
-
-(defcustom org-link-parameters nil
-  "Alist of properties that defines all the links in Org mode.
-
-The key in each association is a string of the link type.
-Subsequent optional elements make up a property list for that
-type.
-
-All properties are optional.  However, the most important ones
-are, in this order, `:follow', `:export', and `:store', described
-below.
-
-`:follow'
-
-  Function used to follow the link, when the `org-open-at-point'
-  command runs on it.  It is called with two arguments: the path,
-  as a string, and a universal prefix argument.
-
-  Here, you may use `org-link-open-as-file' helper function for
-  types similar to \"file\".
-
-`:export'
-
-  Function that accepts four arguments:
-  - the path, as a string,
-  - the description as a string, or nil,
-  - the export backend,
-  - the export communication channel, as a plist.
-
-  When nil, export for that type of link is delegated to the
-  backend.
-
-`:store'
-
-  Function responsible for storing the link.  See the function
-  `org-store-link-functions' for a description of the expected
-  arguments.
-
-Additional properties provide more specific control over the
-link.
-
-`:activate-func'
-
-  Function to run at the end of Font Lock activation.  It must
-  accept four arguments:
-  - the buffer position at the start of the link,
-  - the buffer position at its end,
-  - the path, as a string,
-  - a boolean, non-nil when the link has brackets.
-
-`:complete'
-
-  Function that inserts a link with completion.  The function
-  takes one optional prefix argument.
-
-`:insert-description'
-
-  String or function used as a default when prompting users for a
-  link's description.  A string is used as-is, a function is
-  called with two arguments: the link location (a string such as
-  \"~/foobar\", \"id:some-org-id\" or \"https://www.foo.com\")
-  and the description generated by `org-insert-link'.  It should
-  return the description to use (this reflects the behavior of
-  `org-link-make-description-function').  If it returns nil, no
-  default description is used, but no error is thrown (from the
-  user's perspective, this is equivalent to a default description
-  of \"\").
-
-`:display'
-
-  Value for `invisible' text property on the hidden parts of the
-  link.  The most useful value is `full', which will not fold the
-  link in descriptive display.  Default is `org-link'.
-
-`:face'
-
-  Face for the link, or a function returning a face.  The
-  function takes one argument, which is the path.
-
-  The default face is `org-link'.
-
-`:preview'
-
-  Function to run to generate an in-buffer preview for the link.  It
-  must accept three arguments:
-  - an overlay placed from the start to the end of the link
-  - the link path, as a string
-  - the syntax node for the link
-
-  This function must return a non-nil value to indicate success.
-  A return value of nil implies that the preview failed, and the
-  overlay placed on the link will be removed.
-
-`:help-echo'
-
-  String or function used as a value for the `help-echo' text
-  property.  The function is called with one argument, the help
-  string to display, and should return a string.
-
-`:htmlize-link'
-
-  Function or plist for the `htmlize-link' text property.  The
-  function takes no argument.
-
-  Default is (:uri \"type:path\")
-
-`:keymap'
-
-  Active keymap when point is on the link.  Default is
-  `org-mouse-map'.
-
-`:mouse-face'
-
-  Face used when hovering over the link.  Default is
-  `highlight'."
-  :group 'org-link
-  :package-version '(Org . "9.8")
-  :type '(alist :tag "Link display parameters"
-		:value-type plist)
-  :risky t)
 
 (defun org-link--set-link-display (symbol value)
   "Set `org-link-descriptive' (SYMBOL) to VALUE.
@@ -306,18 +140,6 @@ of the link as an argument and returns the description."
   "Options concerning following links in Org mode."
   :tag "Org Follow Link"
   :group 'org-link)
-
-(defcustom org-link-translation-function nil
-  "Function to translate links with different syntax to Org syntax.
-This can be used to translate links created for example by the Planner
-or emacs-wiki packages to Org syntax.
-The function must accept two parameters, a TYPE containing the link
-protocol name like \"rmail\" or \"gnus\" as a string, and the linked path,
-which is everything after the link protocol.  It should return a cons
-with possibly modified values of type and path."
-  :group 'org-link-follow
-  :type '(choice (const nil) (function))
-  :safe #'null)
 
 (defcustom org-link-frame-setup
   '((vm . vm-visit-folder-other-frame)
@@ -669,45 +491,6 @@ This requires Emacs >= 24.1, built with imagemagick support."
 
 ;;; Public variables
 
-(defconst org-target-regexp (let ((border "[^<>\n\r \t]"))
-			      (format "<<\\(%s\\|%s[^<>\n\r]*%s\\)>>"
-				      border border border))
-  "Regular expression matching a link target.")
-
-(defconst org-radio-target-regexp (format "<%s>" org-target-regexp)
-  "Regular expression matching a radio target.")
-
-(defvar-local org-target-link-regexp nil
-  "Regular expression matching radio targets in plain text.")
-(defconst org-target-link-regexp-limit (ash 2 12)
-  "Maximum allowed length of regexp.
-The number should generally be ~order of magnitude smaller than
-MAX_BUF_SIZE in src/regex-emacs.c.  The number of regexp-emacs.c is
-for processed regexp, which appears to be larger compared to the
-original string length.")
-(defvar-local org-target-link-regexps nil
-  "List of regular expressions matching radio targets in plain text.
-This list is non-nil, when a single regexp would be too long to match
-all the possible targets, exceeding Emacs's regexp length limit.")
-
-(defvar org-link-types-re nil
-  "Matches a link that has a url-like prefix like \"http:\".")
-
-(defvar org-link-angle-re nil
-  "Matches link with angular brackets, spaces are allowed.")
-
-(defvar org-link-plain-re nil
-  "Matches plain link, without spaces.
-Group 1 must contain the link type (i.e. https).
-Group 2 must contain the link path (i.e. //example.com).
-Used by `org-element-link-parser'.")
-
-(defvar org-link-bracket-re nil
-  "Matches a link in double brackets.")
-
-(defvar org-link-any-re nil
-  "Regular expression matching any link.")
-
 (defvar org-stored-links nil
   "Contains the links stored with `org-store-link'.")
 
@@ -894,6 +677,7 @@ followed by another \"%[A-F0-9]{2}\" group."
 			  ll)))
 		    org-stored-links))
     (when (featurep 'org-id)
+      (declare-function org-id-find-id-file "org-id" (id))
       (setq b (mapcar (lambda(l)
 			(let ((ll (car l)))
 			  (when (and (string-match "^id:\\(.+\\)$" ll)
@@ -1324,10 +1108,6 @@ implies no special alignment."
 
 ;;; Public API
 
-(defun org-link-types ()
-  "Return a list of known link types."
-  (mapcar #'car org-link-parameters))
-
 (defun org-link-get-parameter (type key)
   "Get TYPE link property for KEY.
 TYPE is a string and KEY is a plist keyword.  See
@@ -1353,61 +1133,6 @@ PARAMETERS should be keyword value pairs.  See
 ;; See https://orgmode.org/list/a123389c-8f86-4836-a4fe-1e3f4281d33b@app.fastmail.com
 (gv-define-setter org-link-get-parameter (value type key)
   `(org-link-set-parameters ,type ,key ,value))
-
-(defun org-link-make-regexps ()
-  "Update the link regular expressions.
-This should be called after the variable `org-link-parameters' has changed."
-  (let ((types-re (regexp-opt (org-link-types) t)))
-    (setq org-link-types-re
-	  (concat "\\`" types-re ":")
-	  org-link-angle-re
-	  (format "<%s:\\([^>\n]*\\(?:\n[ \t]*[^> \t\n][^>\n]*\\)*\\)>"
-		  types-re)
-	  org-link-plain-re
-          (let* ((non-space-bracket "[^][ \t\n()<>]")
-	         (parenthesis
-		  `(seq (any "<([")
-		        (0+ (or (regex ,non-space-bracket)
-			        (seq (any "<([")
-				     (0+ (regex ,non-space-bracket))
-				     (any "])>"))))
-		        (any "])>"))))
-	    ;; Heuristics for an URL link inspired by
-	    ;; https://daringfireball.net/2010/07/improved_regex_for_matching_urls
-	    (rx-to-string
-	     `(seq word-start
-                   ;; Link type: match group 1.
-		   (regexp ,types-re)
-		   ":"
-                   ;; Link path: match group 2.
-                   (group
-		    (1+ (or (regex ,non-space-bracket)
-			    ,parenthesis))
-		    (or (regexp "[^[:punct:][:space:]\n]")
-                        ;; Allow "-" punctuation, as an exception
-                        ;; See https://list.orgmode.org/orgmode/87sexh9ddv.fsf@ice9.digital/
-                        ;; This is also in line with the heuristics
-                        ;; above - it also does not include "-"
-                        ;; punctuation.
-                        ?-
-		        ?/
-		        ,parenthesis)))))
-          org-link-bracket-re
-          (rx (seq "[["
-	           ;; URI part: match group 1.
-	           (group
-	            (one-or-more
-                     (or (not (any "[]\\"))
-			 (and "\\" (zero-or-more "\\\\") (any "[]"))
-			 (and (one-or-more "\\") (not (any "[]"))))))
-		   "]"
-		   ;; Description (optional): match group 2.
-		   (opt "[" (group (+? anything)) "]")
-		   "]"))
-	  org-link-any-re
-	  (concat "\\(" org-link-bracket-re "\\)\\|\\("
-		  org-link-angle-re "\\)\\|\\("
-		  org-link-plain-re "\\)"))))
 
 (defun org-link-complete-file (&optional arg)
   "Create a file link using completion.
@@ -1514,24 +1239,6 @@ characters that should be escaped."
 E.g. \"%C3%B6\" becomes the German o-Umlaut."
   (replace-regexp-in-string "\\(%[0-9A-Za-z]\\{2\\}\\)+"
 			    #'org-link--decode-compound s t t))
-
-(defun org-link-escape (link)
-  "Backslash-escape sensitive characters in string LINK."
-  (replace-regexp-in-string
-   (rx (seq (group (zero-or-more "\\")) (group (or string-end (any "[]")))))
-   (lambda (m)
-     (concat (match-string 1 m)
-	     (match-string 1 m)
-	     (and (/= (match-beginning 2) (match-end 2)) "\\")))
-   link nil t 1))
-
-(defun org-link-unescape (link)
-  "Remove escaping backslash characters from string LINK."
-  (replace-regexp-in-string
-   (rx (group (one-or-more "\\")) (or string-end (any "[]")))
-   (lambda (_)
-     (concat (make-string (/ (- (match-end 1) (match-beginning 1)) 2) ?\\)))
-   link nil t 1))
 
 (defun org-link-get-description (link &optional default-description)
   "Return description for LINK.
@@ -1876,8 +1583,14 @@ respects buffer narrowing."
 	  (error "No match for coderef: %s" coderef))))
      ((string-match "\\`/\\(.*\\)/\\'" normalized)
       ;; Look for a regular expression.
-      (funcall (if (derived-mode-p 'org-mode) #'org-occur #'org-do-occur)
-	       (match-string 1 s)))
+      (funcall
+       (if (derived-mode-p 'org-mode)
+           (progn
+             (require 'org-sparse-tree)
+             (declare-function org-occur "org-sparse-tree")
+             #'org-occur)
+         #'org-do-occur)
+       (match-string 1 s)))
      ;; From here, we handle fuzzy links.
      ;;
      ;; Look for targets, only if not in a headline search.
@@ -1938,6 +1651,8 @@ respects buffer narrowing."
           (widen))
         (goto-char new-heading-position)
         (unless (bolp) (newline))
+        (require 'org-edit-structure)
+        (declare-function org-insert-heading "org-edit-structure" (&optional arg invisible-ok level))
         (org-insert-heading nil t new-heading-level)
         (insert (if starred (substring s 1) s) "\n")
         (forward-line -1)))
@@ -2732,6 +2447,7 @@ NAME."
 
        ;; In dired, store a link to the file of the current line
        ((derived-mode-p 'dired-mode)
+        (declare-function dired-get-filename "dired" (&optional localp no-error-if-not-filep))
 	(let ((file (dired-get-filename nil t)))
 	  (setq file (if file
 			 (abbreviate-file-name
@@ -2754,10 +2470,10 @@ NAME."
        ;; buffers
        ((and (buffer-file-name (buffer-base-buffer)) (derived-mode-p 'org-mode))
 	(org-with-limited-levels
-	   ;; Just link to current headline.
-           (let ((here (org-link--file-link-to-here)))
-             (setq link (car here))
-             (setq desc (cdr here)))))
+	 ;; Just link to current headline.
+         (let ((here (org-link--file-link-to-here)))
+           (setq link (car here))
+           (setq desc (cdr here)))))
 
        ;; Buffer linked to file, but not an org-mode buffer.
        ((buffer-file-name (buffer-base-buffer))
@@ -3025,39 +2741,6 @@ This command can be called in any mode to insert a link in Org syntax."
   (org-load-modules-maybe)
   (org-run-like-in-org-mode 'org-insert-link))
 
-(defun org--re-list-search-forward (regexp-list &optional bound noerror count)
-  "Like `re-search-forward', but REGEXP-LIST is a list of regexps.
-BOUND, NOERROR, and COUNT are passed to `re-search-forward'."
-  (let (result (min-found most-positive-fixnum)
-               (pos-found nil)
-               (min-found-data nil)
-               (tail regexp-list))
-    (while tail
-      (setq result (save-excursion (re-search-forward (pop tail) bound t count)))
-      (when (and result (< result min-found))
-        (setq min-found result
-              pos-found (match-end 0)
-              min-found-data (match-data))))
-    (if (= most-positive-fixnum min-found)
-        (pcase noerror
-          (`t nil)
-          (_ (re-search-forward (car regexp-list) bound noerror count)))
-      (set-match-data min-found-data)
-      (goto-char pos-found))))
-
-(defun org--re-list-looking-at (regexp-list &optional inhibit-modify)
-  "Like `looking-at', but REGEXP-LIST is a list of regexps.
-INHIBIT-MODIFY is passed to `looking-at'."
-  (catch :found
-    (while regexp-list
-      (when
-          (if inhibit-modify
-              (looking-at-p (pop regexp-list))
-            ;; FIXME: In Emacs <29, `looking-at' does not accept
-            ;; optional INHIBIT-MODIFY argument.
-            (looking-at (pop regexp-list)))
-        (throw :found t)))))
-
 ;; FIXME: Eventually, we should keep the target regexp updated
 ;; automatically, via org-element-cache mechanisms.
 ;;;###autoload
@@ -3144,11 +2827,6 @@ Also refresh fontification if needed."
       ;; Re fontify buffer.
       (when (memq 'radio org-highlight-links)
 	(org-restart-font-lock)))))
-
-
-;;; Initialize Regexps
-
-(org-link-make-regexps)
 
 (provide 'ol)
 

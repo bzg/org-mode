@@ -30,6 +30,8 @@
 (require 'org-element)
 (require 'org-element-context)
 
+(require 'calendar)
+
 ;;; Bug reporting
 
 ;;;###autoload
@@ -315,11 +317,8 @@ days in order to avoid rounding problems."
 If there is a time stamp in the current line, go to that date.
 A prefix ARG can be used to force the current date."
   (interactive "P")
-  (require 'calendar)
   (require 'cal-move)
   (defvar calendar-move-hook)
-  (defvar calendar-view-holidays-initially-flag)
-  (defvar calendar-view-diary-initially-flag)
   (let ((calendar-move-hook nil)
         (calendar-view-holidays-initially-flag nil)
         (calendar-view-diary-initially-flag nil)

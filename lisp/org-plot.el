@@ -40,6 +40,8 @@
 (require 'ob-core)
 (require 'org-time)
 
+(defvar org-link-preview-overlays)
+
 (declare-function gnuplot-mode "ext:gnuplot" ())
 (declare-function gnuplot-send-buffer-to-gnuplot "ext:gnuplot" ())
 
