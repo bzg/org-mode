@@ -26,7 +26,10 @@
 (require 'org-test "../testing/org-test")
 
 (defvar org-babel-clojure-backend)
-(unless (and (featurep 'ob-clojure) org-babel-clojure-backend)
+(unless (and (featurep 'ob-clojure)
+             org-babel-clojure-backend
+             ;; CIDER is interactive only
+             (not (and (eq 'cider org-babel-clojure-backend) noninteractive)))
   (signal 'missing-test-dependency '("Support for Clojure code blocks")))
 (require 'ob-clojure)
 
