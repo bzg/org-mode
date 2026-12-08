@@ -64,6 +64,7 @@
 (require 'org-agenda-diary)
 (require 'org-edit-structure-common)
 (require 'org-indirect-buffer)
+(require 'org-mode-common)
 
 
 (declare-function diary-add-to-list "diary-lib"

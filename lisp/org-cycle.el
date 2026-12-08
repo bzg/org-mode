@@ -34,6 +34,7 @@
 
 (require 'org-macs)
 (require 'org-fold)
+(require 'org-mode-common)
 
 (declare-function org-element-type-p "org-element-ast" (node types))
 (declare-function org-element-property "org-element-ast" (property node))
@@ -77,7 +78,6 @@
 (defvar org-drawer-regexp)
 (defvar org-odd-levels-only)
 (defvar org-startup-folded)
-(defvar org-archive-tag)
 (defvar org-cycle-include-plain-lists)
 (defvar org-outline-regexp-bol)
 

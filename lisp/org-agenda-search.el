@@ -25,6 +25,7 @@
 ;;; Code:
 
 (require 'org-element-context)
+(require 'org-mode-common)
 (require 'org-agenda-global)
 (require 'org-agenda-files)
 (require 'org-agenda-line-format)
@@ -608,8 +609,6 @@ Optional argument ELEMENT contains element at point."
 	        (or (and (save-match-data (org-in-archived-heading-p nil element))
 		         (org-end-of-subtree t element))
 		    (and (progn
-                           (require 'org-archive)
-                           (defvar org-archive-tag)
                            (member org-archive-tag
                                    (org-element-property :tags (org-element-org-data))))
 		         (goto-char (point-max)))))

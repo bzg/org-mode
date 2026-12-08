@@ -44,6 +44,7 @@
 (require 'org-narrow)
 (require 'org-todo)
 (require 'org-element)
+(require 'org-mode-common)
 
 (declare-function org-datetree-find-date-create "org-datetree" (date &optional keep-restriction))
 (declare-function org-inlinetask-remove-END-maybe "org-inlinetask" ())
@@ -244,11 +245,6 @@ original file."
   :package-version '(Org . "9.8")
   :type 'hook
   :risky t)
-
-(defconst org-archive-tag "ARCHIVE"
-  "The tag that marks a subtree as archived.
-An archived subtree does not open during visibility cycling, and does
-not contribute to the agenda listings.")
 
 (defun org-get-archive-location (&optional epom)
   "Get archive location applying to EPOM or point.

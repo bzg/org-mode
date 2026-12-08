@@ -48,6 +48,7 @@
 
 (require 'org-macs)
 (require 'org-fold-core)
+(require 'org-mode-common)
 
 (defvar org-inlinetask-min-level)
 (defvar org-odd-levels-only)
@@ -55,7 +56,6 @@
 (defvar org-property-end-re)
 (defvar org-link-descriptive)
 (defvar org-outline-regexp-bol)
-(defvar org-archive-tag)
 (defvar org-custom-properties-overlays)
 (defvar org-element-headline-re)
 
