@@ -770,6 +770,7 @@ Respect keys that are already there."
   ;; Make sure saveplace shows the location if it was hidden
   (advice-add 'save-place-find-file-hook :after #'org-bookmark-jump-unhide))
 
+;;;###autoload
 (define-derived-mode org-mode outline-mode "Org"
   "Outline-based notes management and organizer, alias
 \"Carsten's outline-mode for keeping track of everything.\"
