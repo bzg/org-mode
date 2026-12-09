@@ -873,6 +873,84 @@ another block
                    (funcall count-blocks-in-target-files
                             (org-babel-tangle-collect-blocks)))))))))
 
+(ert-deftest ob-tangle/tangle-prefix-arg ()
+  "Test `org-babel-tangle' with prefix arguments."
+  (let* ((tangle-path (make-temp-file "org-tangle-"))
+         (tangle-file (file-name-nondirectory tangle-path))
+         (ignore-path (make-temp-file "org-tangle-"))
+         (ignore-file (file-name-nondirectory ignore-path))
+         (buffer-content
+          (format "
+#+begin_src c :tangle %s
+1
+#+end_src
+
+#+begin_src c :tangle %s
+2
+#+end_src
+
+#+begin_src c :tangle %s
+3
+#+end_src
+
+#+begin_src c :tangle %s
+4
+#+end_src
+"
+                  tangle-file
+                  ignore-file
+                  (concat "./" tangle-file)
+                  tangle-path))
+         (tangle-with
+          (lambda (arg block files)
+            (delete-file tangle-path)
+            (delete-file ignore-path)
+            (org-test-with-temp-text-in-file buffer-content
+              (when block (org-babel-next-src-block block))
+              (org-babel-tangle arg))
+            (mapconcat
+             (lambda (file)
+               (if (file-exists-p file)
+                   (with-temp-buffer
+                     (insert-file-contents file)
+                     (buffer-substring-no-properties
+                      (point-min) (point-max)))
+                 ""))
+             (ensure-list files)
+             ""))))
+    (unwind-protect
+        (progn
+          ;; No prefix: tangle every block.
+          (ert-info ("No prefix, point at `point-min'")
+            (should (equal "1\n\n3\n\n4\n2\n"
+                           (funcall tangle-with nil nil `(,tangle-path ,ignore-path)))))
+          ;; C-u: tangle only the block at point.
+          (ert-info ("C-u, point on block 2")
+            (should (equal "2\n" (funcall tangle-with '(4) 2 ignore-path)))
+            (should-not (file-exists-p tangle-path)))
+          (ert-info ("C-u, point on block 3")
+            (should (equal "3\n" (funcall tangle-with '(4) 3 tangle-path)))
+            (should-not (file-exists-p ignore-path)))
+          ;; C-u C-u: tangle every block whose target is the same file
+          ;; as the block at point.
+          (dolist (block '(1 3 4))
+            (ert-info ((format "C-u C-u, point on block %d" block))
+              (should (equal "1\n\n3\n\n4\n"
+                             (funcall tangle-with '(16) block tangle-path)))
+              (should-not (file-exists-p ignore-path))))
+          (ert-info ("C-u C-u, point on block 2")
+            (should (equal "2\n" (funcall tangle-with '(16) 2 ignore-path)))
+            (should-not (file-exists-p tangle-path)))
+          ;; Prefix arguments need point in a block.
+          (ert-info ("C-u, point outside any block")
+            (should-error (funcall tangle-with '(4) nil tangle-path)
+                          :type 'user-error))
+          (ert-info ("C-u C-u, point outside any block")
+            (should-error (funcall tangle-with '(16) nil tangle-path)
+                          :type 'user-error)))
+      (delete-file tangle-path)
+      (delete-file ignore-path))))
+
 (ert-deftest ob-tangle/bibtex ()
   "Tangle BibTeX into a `.bib' file."
   (let ((bib "@Misc{example,
