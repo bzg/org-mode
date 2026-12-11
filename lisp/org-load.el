@@ -458,10 +458,16 @@ With prefix arg UNCOMPILED, load the uncompiled versions."
 		 (if (> (length load-misses) 1) "s" "") load-misses (org-version nil 'full))
       (message "Successfully reloaded Org\n%s" (org-version nil 'full)))))
 
-(eval-after-load 'calendar '(require 'org-calendar))
-(eval-after-load 'flyspell '(require 'org-flyspell))
-(eval-after-load 'speedbar '(require 'org-speedbar))
-(eval-after-load 'ecb '(require 'org-ecb))
+;; FIXME: org-mode -> org-speedbar -> ... -> org-mode circular dep
+(with-eval-after-load 'org-mode
+  (require 'org-calendar)
+  (require 'org-flyspell)
+  (require 'org-speedbar)
+  (require 'org-ecb)
+  (with-eval-after-load 'calendar (require 'org-calendar))
+  (with-eval-after-load 'flyspell (require 'org-flyspell))
+  (with-eval-after-load 'speedbar (require 'org-speedbar))
+  (with-eval-after-load 'ecb (require 'org-ecb)))
 
 ;; Make "session.el" ignore our circular variable.
 ;; This is integration with an old third-party package session.el
