@@ -615,6 +615,30 @@ print(\"Hello\")
    (should (search-forward "\\begin{Verbatim}[fontsize=\\footnotesize]" nil t))
    (should (search-forward "\\begin{Verbatim}[fontsize=\\HUGE]" nil t)))))
 
+(ert-deftest test-ox-latex/polyglossia-legacy ()
+  "Test polyglossia legacy language configurations."
+
+  (org-test-with-exported-text
+   'latex
+   "#+latex_compiler: lualatex
+#+latex_header: \\usepackage[es-mx,AUTO,french]{polyglossia}
+#+language: en-gb
+
+* Testing legacy polyglossia
+
+Hi, this is a test for the legacy polyglossia configuration noone ever did.
+The mix of Org and polyglossia-native languages is intentional.
+AUTO is where I want it to be ;). In a real configuration, it would be the
+last language. Here I test that it doesn't /infect/ other languages with a
+potential variant.
+"
+   ;; (message "polyglossia-legacy: %s" (buffer-string))
+   (goto-char (point-min))
+   (should (search-forward "\\usepackage{polyglossia}" nil t))
+   (should (search-forward "\\setmainlanguage{french}" nil t))
+   (should (search-forward "\\setotherlanguage[variant=uk]{english}" nil t))
+   (should (search-forward "\\setotherlanguage[variant=mexican]{spanish}" nil t))))
+
 (ert-deftest test-ox-latex/lualatex-fontspec-recognised ()
   "Test that org-latex-fontspec-config is recognised for lualatex."
   (let ((org-latex-fontspec-config

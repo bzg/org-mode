@@ -2055,21 +2055,20 @@ Return the new header."
 	(replace-match
 	 (concat "\\usepackage{polyglossia}\n"
 		 (mapconcat
-		  #'(lambda (l)
+		  #'(lambda (lang)
 		      (let* ((plist (cdr
-				     (assoc language org-latex-language-alist)))
+				     (assoc lang org-latex-language-alist)))
 			     (polyglossia-variant (plist-get plist :polyglossia-variant))
 			     (polyglossia-lang (plist-get plist :polyglossia))
-			     (l (if (equal l language)
-				    polyglossia-lang
-				  l)))
-		        (format (if main-language-set (format "\\setotherlanguage{%s}\n" l)
-				  (setq main-language-set t)
-				  "\\setmainlanguage%s{%s}\n")
-			        (if polyglossia-variant
-				    (format "[variant=%s]" polyglossia-variant)
-				  "")
-			        l)))
+			     (lang (or polyglossia-lang lang))
+                             (main-other (or (and main-language-set "other") "main")))
+                        (progn
+                          (setq main-language-set t)
+		          (concat "\\set" main-other "language"
+			          (and polyglossia-variant
+				       (format "[variant=%s]" polyglossia-variant))
+				  (format "{%s}\n" lang)))))
+
 		  languages
 		  ""))
 	 t t header 0)))))
