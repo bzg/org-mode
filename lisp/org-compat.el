@@ -29,16 +29,11 @@
 
 ;;; Code:
 
-
-(require 'cl-lib)
-(require 'seq)
 (require 'org-macs)
 
-(require 'compat)
-
-(eval-when-compile (require 'subr-x))  ; Emacs < 28
-
 (org-assert-version)
+
+(require 'compat)
 
 (require 'org-compat-emacs31)
 (require 'org-compat-emacs30)
@@ -47,66 +42,6 @@
 (require 'org-compat-emacs27)
 (require 'org-compat-emacs26)
 (require 'org-obsolete)
-
-(declare-function org-agenda-diary-entry "org-agenda")
-(declare-function org-agenda-maybe-redo "org-agenda" ())
-(declare-function org-agenda-set-restriction-lock "org-agenda" (&optional type))
-(declare-function org-agenda-remove-restriction-lock "org-agenda" (&optional noupdate))
-(declare-function org-calendar-goto-agenda "org-agenda" ())
-(declare-function org-at-heading-p "org" (&optional ignored))
-(declare-function org-back-to-heading "org" (&optional invisible-ok))
-(declare-function org-element-at-point "org-element" (&optional pom cached-only))
-(declare-function org-element-at-point-no-context "org-element" (&optional pom))
-(declare-function org-element-context "org-element" (&optional element))
-(declare-function org-element-type "org-element-ast" (node &optional anonymous))
-(declare-function org-element-property "org-element-ast" (property node))
-(declare-function org-element-end "org-element" (node))
-(declare-function org-element-contents-begin "org-element" (node))
-(declare-function org-element-contents-end "org-element" (node))
-(declare-function org-element-post-affiliated "org-element" (node))
-(declare-function org-get-heading "org" (&optional no-tags no-todo no-priority no-comment))
-(declare-function org-link-display-format "ol" (s))
-(declare-function org-next-visible-heading "org" (arg))
-(declare-function org-reduced-level "org" (l))
-(declare-function org-fold-show-context "org-fold" (&optional key))
-(declare-function speedbar-line-directory "speedbar" (&optional depth))
-(declare-function org-fold-hide-sublevels "org-fold" (levels))
-(declare-function org-fold-hide-subtree "org-fold" ())
-(declare-function org-fold-region "org-fold" (from to flag &optional spec))
-(declare-function org-fold-show-children "org-fold" (&optional level))
-(declare-function org-fold-show-entry "org-fold" (&optional hide-drawers))
-
-(defvar calendar-mode-map)
-(defvar org-complex-heading-regexp)
-(defvar org-agenda-diary-file)
-(defvar org-agenda-overriding-restriction)
-(defvar org-agenda-restriction-lock-overlay)
-
-
-;;; Invisibility compatibility
-
-(defun org-move-to-column (column &optional force _buffer)
-  "Move to column COLUMN.
-Pass COLUMN and FORCE to `move-to-column'."
-  (let ((buffer-invisibility-spec
-         (if (listp buffer-invisibility-spec)
-             (remove '(org-filtered) buffer-invisibility-spec)
-           buffer-invisibility-spec)))
-    (move-to-column column force)))
-
-(defun org-count-lines (s)
-  "How many lines in string S?"
-  (let ((start 0) (n 1))
-    (while (string-match "\n" s start)
-      (setq start (match-end 0) n (1+ n)))
-    (when (and (> (length s) 0) (= (aref s (1- (length s))) ?\n))
-      (setq n (1- n)))
-    n))
-
-(defun org-kill-new (string &rest args)
-  (remove-text-properties 0 (length string) '(line-prefix t wrap-prefix t)
-                          string)
-  (apply #'kill-new string args))
 
 (provide 'org-compat)
 
