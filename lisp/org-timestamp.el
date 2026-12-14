@@ -258,7 +258,12 @@ With prefix ARG, change that many days."
       (calendar-cursor-to-date))))
 
 (defvar org-clock-history)                     ; defined in org-clock.el
-(defvar org-clock-adjust-closest nil)          ; defined in org-clock.el
+
+(defvar org-clock-adjust-closest nil
+  "When non-nil, `org-timestamp-change' adjusts the recent clock.
+The clock is taken from `org-clock-history'.
+This is a dynamically scoped variable.")
+
 (defun org-timestamp-change (n &optional what updown suppress-tmp-delay)
   "Change the date in the time stamp at point.
 
