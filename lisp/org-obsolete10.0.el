@@ -909,6 +909,93 @@ Unlike to `use-region-p', this function also checks
     (member arg buffer-invisibility-spec)))
 (make-obsolete-variable 'org-in-invisibility-spec-p "no longer used" "10.0")
 
+;;;; Obsolete advices
+
+;; Folding in outline-mode is not compatible with org-mode folding
+;; anymore. Working around to avoid breakage of external packages
+;; assuming the compatibility.
+(define-advice outline-flag-region (:around (oldfun from to flag &rest extra) fix-for-org-fold)
+  "Run `org-fold-region' when in `org-mode'."
+  (if (derived-mode-p 'org-mode)
+      (progn
+        (require 'org-fold-core)
+        (declare-function org-fold-core-region "org-fold-core" (from to flag &optional spec-or-alias))
+        (org-fold-core-region (max from (point-min)) (min to (point-max)) flag 'headline))
+    ;; Apply EXTRA to avoid breakages if advised function definition
+    ;; changes.
+    (apply oldfun from to flag extra)))
+
+(define-advice outline-next-visible-heading (:around (oldfun arg &rest extra) fix-for-org-fold)
+  "Run `org-next-visible-heading' when in `org-mode'."
+  (if (derived-mode-p 'org-mode)
+      (progn
+        (require 'org-move)
+        (declare-function org-next-visible-heading "org-move" (arg))
+        (org-next-visible-heading arg))
+    ;; Apply EXTRA to avoid breakages if advised function definition
+    ;; changes.
+    (apply oldfun arg extra)))
+
+(define-advice outline-back-to-heading (:around (oldfun &optional invisible-ok &rest extra) fix-for-org-fold)
+  "Run `org-back-to-heading' when in `org-mode'."
+  (if (derived-mode-p 'org-mode)
+      (progn
+        (forward-line 0)
+        (require 'org-element-context)
+        (declare-function org-at-heading-p "org-element-context" (&optional invisible-not-ok))
+        (or (org-at-heading-p (not invisible-ok))
+            (let (found)
+	      (save-excursion
+	        (while (not found)
+	          (or (re-search-backward (concat "^\\(?:" outline-regexp "\\)")
+				          nil t)
+                      (signal 'outline-before-first-heading nil))
+	          (setq found (and (or invisible-ok (not (org-invisible-p)))
+			           (point)))))
+	      (goto-char found)
+	      found)))
+    ;; Apply EXTRA to avoid breakages if advised function definition
+    ;; changes.
+    (apply oldfun invisible-ok extra)))
+
+(define-advice outline-on-heading-p (:around (oldfun &optional invisible-ok &rest extra) fix-for-org-fold)
+  "Run `org-at-heading-p' when in `org-mode'."
+  (if (derived-mode-p 'org-mode)
+      (org-at-heading-p (not invisible-ok))
+    ;; Apply EXTRA to avoid breakages if advised function definition
+    ;; changes.
+    (apply oldfun invisible-ok extra)))
+
+(define-advice outline-hide-sublevels (:around (oldfun levels &rest extra) fix-for-org-fold)
+  "Run `org-fold-hide-sublevels' when in `org-mode'."
+  (if (derived-mode-p 'org-mode)
+      (progn
+        (require 'org-fold)
+        (declare-function org-fold-hide-sublevels "org-fold" (levels))
+        (org-fold-hide-sublevels levels))
+    ;; Apply EXTRA to avoid breakages if advised function definition
+    ;; changes.
+    (apply oldfun levels extra)))
+
+(define-advice outline-toggle-children (:around (oldfun &rest extra) fix-for-org-fold)
+  "Run `org-fold-hide-sublevels' when in `org-mode'."
+  (if (derived-mode-p 'org-mode)
+      (save-excursion
+        (require 'org-fold)
+        (declare-function org-fold-show-entry "org-fold" (&optional hide-drawers))
+        (declare-function org-fold-show-children "org-fold" (&optional level))
+        (declare-function org-fold-hide-subtree "org-fold" ())
+        (require 'org-move)
+        (declare-function org-back-to-heading "org-move" (&optional invisible-ok))
+        (org-back-to-heading)
+        (if (not (org-invisible-p (line-end-position)))
+            (org-fold-hide-subtree)
+          (org-fold-show-children)
+          (org-fold-show-entry 'hide-drawers)))
+    ;; Apply EXTRA to avoid breakages if advised function definition
+    ;; changes.
+    (apply oldfun extra)))
+
 (provide 'org-obsolete10.0)
 
 ;;; org-obsolete10.0.el ends here

@@ -161,7 +161,7 @@ currently executed.")
            (goto-char (point-min))
            (condition-case nil
                (progn
-                 (outline-next-visible-heading 1)
+                 (org-next-visible-heading 1)
                  (org-fold-show-subtree)
                  (org-fold-show-all '(blocks)))
              (error nil))
