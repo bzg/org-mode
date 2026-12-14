@@ -39,19 +39,14 @@
 (require 'org-src)
 (require 'org-mode-common)
 (require 'org-flyspell)
+(require 'oc)
+(require 'org-mode-common)
 
 (defvar org-ellipsis)
 (defvar org-table-may-need-update)
 
-(defvar org-todo-regexp)
-(defvar org-not-done-keywords)
-(defvar org-done-keywords)
 (defvar org-group-tags)
-(defvar org-tag-groups-alist)
 
-(defvar org-closed-string)
-(defvar org-scheduled-string)
-(defvar org-deadline-string)
 (defvar org-heading-keyword-regexp-format)
 
 (declare-function outline-next-heading "outline")
