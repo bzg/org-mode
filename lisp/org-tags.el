@@ -30,6 +30,7 @@
 
 (require 'org-move)
 (require 'org-element-context)
+(require 'org-mode-common)
 
 (declare-function org-agenda-change-all-lines "org-agenda")
 (declare-function org-agenda-files "org-agenda" (&optional unrestricted archives))
@@ -39,7 +40,6 @@
 (declare-function org-todo "org-todo" (&optional arg))
 (declare-function org-get-todo-face "org-font-lock" (kwd))
 (defvar org-tag-groups-alist-for-agenda)
-(defvar org-loop-over-headlines-in-active-region)
 (defvar org-trust-scanner-tags)
 (defvar org-scanner-tags)
 

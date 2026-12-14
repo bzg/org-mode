@@ -83,6 +83,7 @@
 (require 'org-macs)
 (require 'org-compat)
 (require 'org-fold-core)
+(require 'org-mode-common)
 
 (defvar org-footnote-definition-re)
 (defvar org-M-RET-may-split-line)
@@ -92,15 +93,11 @@
 (defvar org-clock-string)
 (defvar org-closed-string)
 (defvar org-deadline-string)
-(defvar org-done-keywords)
 (defvar org-drawer-regexp)
 (defvar org-element-all-objects)
-(defvar org-inhibit-startup)
-(defvar org-loop-over-headlines-in-active-region)
 (defvar org-odd-levels-only)
 (defvar org-outline-regexp-bol)
 (defvar org-scheduled-string)
-(defvar org-todo-line-regexp)
 (defvar org-ts-regexp)
 (defvar org-ts-regexp-both)
 

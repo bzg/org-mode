@@ -33,12 +33,7 @@
 
 (require 'cl-lib)
 (require 'org-property)
-(defvar org-loop-over-headlines-in-active-region)
-(defvar org-todo-keywords-1)
-(defvar org-todo-kwd-alist)
-(defvar org-done-keywords)
-(defvar org-todo-regexp)
-(defvar org-todo-line-regexp)
+(require 'org-mode-common)
 (require 'org-map)
 (require 'org-edit-structure)
 (require 'org-narrow)

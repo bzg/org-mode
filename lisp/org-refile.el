@@ -35,9 +35,9 @@
 (require 'org-edit-special)
 (require 'org-mark-ring)
 (require 'org-bookmark)
+(require 'org-mode-common)
 (defvar org-clock-hd-marker)
 (defvar org-clock-heading)
-(defvar org-loop-over-headlines-in-active-region)
 
 (declare-function org-inlinetask-remove-END-maybe "org-inlinetask" ())
 (defvar org-odd-levels-only)
