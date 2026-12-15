@@ -181,10 +181,11 @@ Returns the newly created buffer."
 (defvar org-effort-property) ; org-property.el
 (defun org-refresh-effort-properties ()
   "Refresh effort properties."
-  (org-refresh-properties
-   org-effort-property
-   '((effort . identity)
-     (effort-minutes . org-duration-to-minutes))))
+  (with-suppressed-warnings ((obsolete org-refresh-properties))
+    (org-refresh-properties
+     org-effort-property
+     '((effort . identity)
+       (effort-minutes . org-duration-to-minutes)))))
 (make-obsolete 'org-refresh-effort-properties "no longer used" "9.7")
 
 (defvar org-cached-props nil)

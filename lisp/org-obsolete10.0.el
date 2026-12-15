@@ -844,7 +844,8 @@ the value of the drawer property."
 	;; Set values based on property-drawers throughout the document.
 	(while (re-search-forward property-re nil t)
 	  (when (org-at-property-p)
-	    (org-refresh-property tprop (org-entry-get (point) dprop) inherit?))
+            (with-suppressed-warnings ((obsolete org-refresh-property))
+	      (org-refresh-property tprop (org-entry-get (point) dprop) inherit?)))
 	  (outline-next-heading))))))
 (make-obsolete 'org-refresh-properties "no longer used" "10.0")
 
