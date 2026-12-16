@@ -3447,8 +3447,6 @@ See also `test-org-table/copy-field'."
       (buffer-string))))
   (should
    (string-equal
-    ;; FIXME: doesn't insert horizontal seperator between "A" and "D"
-    ;; lines
     "+---+---+---+
 | A | B | C |
 +---+---+---+

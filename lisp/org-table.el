@@ -938,10 +938,10 @@ applies a recipe that works for simple tables."
 	  ;; insert a hline before first
 	  (goto-char beg)
 	  (org-table-insert-hline 'above)
-	  (forward-line -2)
 	  ;; insert a hline after each line
-	  (while (progn (forward-line 2) (< (point) end))
-	    (org-table-insert-hline))
+          (while (< (point) end)
+            (org-table-insert-hline)
+            (forward-line 2))
 	  (goto-char beg)
 	  (setq end (move-marker end (org-table-end)))
 	  ;; replace "+" at beginning and ending of hlines
