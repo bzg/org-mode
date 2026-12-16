@@ -3425,6 +3425,58 @@ See also `test-org-table/copy-field'."
 	    (org-table-recalculate)
 	    (overlay-get (car (overlays-at (point))) 'help-echo)))))
 
+
+;;; table.el-type table support
+
+(ert-deftest test-org-table/convert ()
+  "Test `org-table-convert'."
+  :expected-result :failed
+  (should
+   (string-equal
+    "\n+---+---+---+
+| A | B | C |
++---+---+---+
+| D | E | F |
++---+---+---+
+| H | I | J |
++---+---+---+\n"
+    (org-test-with-temp-text "\n<point>| A | B | C |
+| D | E | F |
+| H | I | J |\n"
+      (org-table-convert)
+      (buffer-string))))
+  (should
+   (string-equal
+    ;; FIXME: doesn't insert horizontal seperator between "A" and "D"
+    ;; lines
+    "+---+---+---+
+| A | B | C |
++---+---+---+
+| D | E | F |
++---+---+---+
+| H | I | J |
++---+---+---+\n"
+    (org-test-with-temp-text "| A | B | C |
+| D | E | F |
+| H | I | J |\n"
+      (org-table-convert)
+      (buffer-string))))
+  (should
+   (string-equal
+    ;; FIXME: Last line is
+    ;; "| H | I | J ||---+---+---+\n"
+    "+---+---+---+
+| A | B | C |
++---+---+---+
+| D | E | F |
++---+---+---+
+| H | I | J |
++---+---+---+\n"
+    (org-test-with-temp-text "| A | B | C |
+| D | E | F |
+| H | I | J |"
+      (org-table-convert)
+      (buffer-string)))))
 
 
 ;;; Miscellaneous
