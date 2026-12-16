@@ -3354,7 +3354,7 @@ See also `test-org-table/copy-field'."
 			  (overlays-in (point-min) (point-max)))
 		  #'string-lessp))))
   (should
-   (equal '("a1" "b1")
+   (equal '("" "a1" "b1")
 	  (org-test-with-temp-text "| a1 | a2 |\n| <point>b1 | b2 |"
 	    (org-table-toggle-column-width)
 	    (org-table-insert-hline)
@@ -3430,7 +3430,6 @@ See also `test-org-table/copy-field'."
 
 (ert-deftest test-org-table/convert ()
   "Test `org-table-convert'."
-  :expected-result :failed
   (should
    (string-equal
     "\n+---+---+---+
@@ -3461,8 +3460,6 @@ See also `test-org-table/copy-field'."
       (buffer-string))))
   (should
    (string-equal
-    ;; FIXME: Last line is
-    ;; "| H | I | J ||---+---+---+\n"
     "+---+---+---+
 | A | B | C |
 +---+---+---+

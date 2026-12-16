@@ -1633,7 +1633,8 @@ With prefix ARG, insert below the current line."
 With prefix ABOVE, insert above the current line."
   (interactive "P" org-mode)
   (unless (org-at-table-p) (user-error "Not at a table"))
-  (when (eobp) (save-excursion (insert "\n")))
+  (unless above
+    (save-excursion (end-of-line) (when (eobp) (insert "\n"))))
   (unless (string-match-p "|[ \t]*$" (org-current-line-string))
     (org-table-align))
   (org-table-with-shrunk-columns
