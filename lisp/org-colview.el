@@ -771,15 +771,21 @@ Saved value is restored by `org-columns--resume-line-wrapping'."
   "The header line format before column view was turned on.")
 (defvar header-line-format)
 (defvar-local org-columns-header-line-remap nil
-  "Store the relative remapping of column header-line.
-This is needed to later remove this relative remapping.")
+  "Store the relative remappings of column header-line faces.
+This is needed to later remove these relative remappings.")
 (defvar org-columns-previous-hscroll 0)
 
 (defun org-columns--remap-header-line ()
-  "Remap the header line to default face if not already done."
+  "Remap active and inactive header-line faces to default if not already done."
   (unless org-columns-header-line-remap
     (setq org-columns-header-line-remap
-	  (face-remap-add-relative 'header-line '(:inherit default)))))
+	  (mapcar (lambda (face)
+		    (face-remap-add-relative face '(:inherit default)))
+		  ;; `header-line-inactive' was added in Emacs 31; remove
+		  ;; this check once Org requires Emacs 31.
+		  (if (facep 'header-line-inactive)
+		      '(header-line header-line-inactive)
+		    '(header-line))))))
 
 (defun org-columns--display-header-line ()
   "Prepare the table heading with column titles for the window's header line."
@@ -832,7 +838,7 @@ This is needed to later remove this relative remapping.")
   "Remove all currently active column overlays."
   (interactive nil org-mode org-agenda-mode)
   (when org-columns-header-line-remap
-    (face-remap-remove-relative org-columns-header-line-remap)
+    (mapc #'face-remap-remove-relative org-columns-header-line-remap)
     (setq org-columns-header-line-remap nil))
   (org-columns--clear-markers)
   (when org-columns-overlays
