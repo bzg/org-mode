@@ -42,9 +42,7 @@
 (require 'org-comment)
 (require 'org-pcomplete)
 (require 'org-dnd)
-(require 'org-bookmark)
 (require 'thingatpt)
-(require 'org-imenu)
 
 (declare-function org-num-mode "org-num")
 (declare-function org-indent-mode "org-indent")
@@ -741,6 +739,11 @@ Respect keys that are already there."
   "Setup saveplace support."
   ;; Make sure saveplace shows the location if it was hidden
   (advice-add 'save-place-find-file-hook :after #'org-bookmark-jump-unhide))
+
+(defun org-setup-imenu ()
+  "Setup imenu integration."
+  (setq imenu-create-index-function #'org-imenu-get-tree)
+  (add-hook 'imenu-after-jump-hook #'org-imenu-reveal nil 'local))
 
 (defun org-add-log-current-headline ()
   "Return current headline or nil.
