@@ -158,7 +158,6 @@
 (require 'org-footnote)
 (require 'org-macro)
 (require 'ob)
-(require 'org-menu)
 (require 'org-move)
 (require 'org-link-preview)
 
