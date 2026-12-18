@@ -680,6 +680,7 @@ When INNER is non-nil, do not try to match as list of containers."
        (setq associated (cadr associated)))
      (let* ((rtn `(:file ,associated))
             (inode (and
+                    buffer-file-numbers-unique
                     ;; Do not store :inode for remote files - it may
                     ;; be time-consuming on slow connections or even
                     ;; fail completely when ssh connection is closed.
@@ -704,6 +705,7 @@ When INNER is non-nil, do not try to match as list of containers."
                      (or (buffer-base-buffer associated)
                          associated)))
          (setq inode (when (and file
+                                buffer-file-numbers-unique
                                 ;; Do not store :inode for remote files - it may
                                 ;; be time-consuming on slow connections or even
                                 ;; fail completely when ssh connection is closed.
