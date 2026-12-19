@@ -46,7 +46,6 @@
 (declare-function org-indent-mode "org-indent")
 (declare-function org-beamer-mode "ox-beamer")
 (declare-function org-latex-preview "org-latex-preview")
-(declare-function org-agenda-files "org-agenda-files" (&optional unrestricted archives))
 
 (defvar org-enforce-todo-dependencies)
 (defvar org-enforce-todo-checkbox-dependencies)
@@ -779,6 +778,9 @@ This function ignores inlinetasks.  It is meant to be used as
 
 (defun org-install-agenda-files-menu ()
   "Install agenda file menu."
+  (require 'org-agenda-files)
+  (declare-function org-agenda-files "org-agenda-files"
+                    (&optional unrestricted archives))
   (let ((bl (buffer-list)))
     (save-excursion
       (while bl
