@@ -33,13 +33,7 @@
 (require 'pcomplete)
 (require 'org-element)
 (require 'org-mode-common)
-(require 'ol)
-(require 'org-tags)
-(require 'org-property)
-(require 'org-table)
-(require 'org-priority)
 (require 'org-font-lock)
-(require 'org-macro)
 
 (defvar org-enforce-todo-dependencies)
 (defvar org-enforce-todo-checkbox-dependencies)
