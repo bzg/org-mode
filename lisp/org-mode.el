@@ -40,7 +40,6 @@
 (require 'org-priority)
 (require 'org-font-lock)
 (require 'org-macro)
-(require 'org-dnd)
 
 (defvar org-enforce-todo-dependencies)
 (defvar org-enforce-todo-checkbox-dependencies)
@@ -721,6 +720,28 @@ Respect keys that are already there."
   (setq-local adaptive-fill-function #'org-adaptive-fill-function)
   (setq-local normal-auto-fill-function #'org-auto-fill-function)
   (setq-local comment-line-break-function #'org-comment-line-break-function))
+
+(defun org-setup-yank-dnd-handlers ()
+  "Setup the `yank-media' and DND handlers for buffer."
+  (let ((handler (if (>= emacs-major-version 30)
+                     #'org--dnd-multi-local-file-handler
+                   #'org--dnd-local-file-handler)))
+    (setq-local dnd-protocol-alist
+                (append
+                 (list (cons "^file:///" handler)
+                       (cons "^file:/[^/]" handler)
+                       (cons "^file:[^/]" handler))
+                 dnd-protocol-alist)))
+  (when (fboundp 'yank-media-handler)
+    (yank-media-handler "image/.*" #'org--image-yank-media-handler)
+    ;; Looks like different DEs go for different handler names,
+    ;; https://larsee.com/blog/2019/05/clipboard-files/.
+    (yank-media-handler "x/special-\\(?:gnome\\|KDE\\|mate\\)-files"
+                        #'org--copied-files-yank-media-handler)
+    (yank-media-handler "application/x-libreoffice-tsvc"
+                        #'org--libreoffice-table-handler))
+  (when (boundp 'x-dnd-direct-save-function)
+    (setq-local x-dnd-direct-save-function #'org--dnd-xds-function)))
 
 (defun org-occur-reveal-occurrence ()
   "Reveal folded text found by Occur in Org mode."

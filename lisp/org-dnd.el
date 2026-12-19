@@ -88,28 +88,6 @@ When nil, use `org-attach-method'."
 
 ;;;; Functions
 
-(defun org-setup-yank-dnd-handlers ()
-  "Setup the `yank-media' and DND handlers for buffer."
-  (let ((handler (if (>= emacs-major-version 30)
-                     #'org--dnd-multi-local-file-handler
-                   #'org--dnd-local-file-handler)))
-    (setq-local dnd-protocol-alist
-                (append
-                 (list (cons "^file:///" handler)
-                       (cons "^file:/[^/]" handler)
-                       (cons "^file:[^/]" handler))
-                 dnd-protocol-alist)))
-  (when (fboundp 'yank-media-handler)
-    (yank-media-handler "image/.*" #'org--image-yank-media-handler)
-    ;; Looks like different DEs go for different handler names,
-    ;; https://larsee.com/blog/2019/05/clipboard-files/.
-    (yank-media-handler "x/special-\\(?:gnome\\|KDE\\|mate\\)-files"
-                        #'org--copied-files-yank-media-handler)
-    (yank-media-handler "application/x-libreoffice-tsvc"
-                        #'org--libreoffice-table-handler))
-  (when (boundp 'x-dnd-direct-save-function)
-    (setq-local x-dnd-direct-save-function #'org--dnd-xds-function)))
-
 (defun org-yank-image-autogen-filename ()
   "Autogenerate filename for image in clipboard."
   (format-time-string "clipboard-%Y%m%dT%H%M%S.%6N"))
@@ -120,6 +98,7 @@ When nil, use `org-attach-method'."
 
 (declare-function org-attach-attach "org-attach" (file &optional visit-dir method))
 
+;;;###autoload
 (defun org--image-yank-media-handler (mimetype data)
   "Save image DATA of mime-type MIMETYPE and insert link at point.
 It is saved as per `org-yank-image-save-method'.  The name for the
@@ -173,6 +152,7 @@ end."
 ;; I cannot find a spec for this but
 ;; https://indigo.re/posts/2021-12-21-clipboard-data.html and pcmanfm
 ;; suggests that this is the format.
+;;;###autoload
 (defun org--copied-files-yank-media-handler (_mimetype data)
   "Handle copied or cut files from file manager.
 They are handled as per `org-yank-dnd-method'.
@@ -192,6 +172,7 @@ concerned files."
         (message "File `%s' is not readable, skipping" f)))))
 
 (declare-function org-table-convert-region "org-table" (beg0 end0 &optional separator))
+;;;###autoload
 (defun org--libreoffice-table-handler (_mimetype data)
   "Insert LibreOffice Calc table DATA as an Org table.
 DATA is in the TSV format."
@@ -246,6 +227,7 @@ choice is returned."
            choices))
     (x-popup-menu t (list prompt (cons "" choices)))))
 
+;;;###autoload
 (defun org--dnd-multi-local-file-handler (urls action)
   "Handle file URLS as per ACTION.
 URLS is a list of file URL."
@@ -255,6 +237,7 @@ URLS is a list of file URL."
 
 (put 'org--dnd-multi-local-file-handler 'dnd-multiple-handler t)
 
+;;;###autoload
 (defun org--dnd-local-file-handler (url action &optional separator)
   "Handle file URL as per ACTION.
 SEPARATOR is the string to insert after each link.  It may be nil
@@ -330,6 +313,7 @@ SEPARATOR is the string to insert after each link."
 (declare-function org-attach-dir "org-attach" (&optional create-if-not-exists-p no-fs-check))
 (defvar-local org--dnd-xds-method nil
   "The method to use for dropped file.")
+;;;###autoload
 (defun org--dnd-xds-function (need-name filename)
   "Handle file with FILENAME dropped via XDS protocol.
 When NEED-NAME is t, FILENAME is the base name of the file to be
