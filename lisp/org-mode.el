@@ -42,11 +42,6 @@
 (require 'org-dnd)
 (require 'thingatpt)
 
-(declare-function org-num-mode "org-num")
-(declare-function org-indent-mode "org-indent")
-(declare-function org-beamer-mode "ox-beamer")
-(declare-function org-latex-preview "org-latex-preview")
-
 (defvar org-enforce-todo-dependencies)
 (defvar org-enforce-todo-checkbox-dependencies)
 
