@@ -33,10 +33,12 @@
 (require 'pcomplete)
 (require 'org-element)
 (require 'org-mode-common)
-(require 'org-font-lock)
-(require 'org-tags)
+(require 'org-tags-common)
 (require 'org-macro)
 (require 'org-property)
+(require 'org-table-align)
+(require 'org-faces)
+(require 'org-font-lock)
 
 (defvar org-enforce-todo-dependencies)
 (defvar org-enforce-todo-checkbox-dependencies)
@@ -120,6 +122,12 @@ timestamps as well."
   "Options concerning the general structure of Org files."
   :tag "Org Structure"
   :group 'org)
+
+(defcustom org-table-header-line-p nil
+  "Activate `org-table-header-line-mode' by default?"
+  :type 'boolean
+  :package-version '(Org . "9.4")
+  :group 'org-table)
 
 (defcustom org-startup-folded 'showeverything
   "Initial folding state of headings when entering Org mode.

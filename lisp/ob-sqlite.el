@@ -33,10 +33,6 @@
 (require 'ob)
 (require 'ob-sql)
 
-(declare-function org-table-convert-region "org-table"
-		  (beg0 end0 &optional separator))
-(declare-function org-table-to-lisp "org-table" (&optional txt))
-
 (defvar org-babel-default-header-args:sqlite '())
 
 (defvar org-babel-header-args:sqlite

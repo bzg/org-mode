@@ -27,14 +27,7 @@
 (org-assert-version)
 
 (require 'org-edit-structure)
-
-(defcustom org-self-insert-cluster-for-undo nil
-  "Non-nil means cluster self-insert commands for undo when possible.
-If this is set, then, like in the Emacs command loop, 20 consecutive
-characters will be undone together.
-This is configurable, because there is some impact on typing performance."
-  :group 'org-table
-  :type 'boolean)
+(require 'org-font-lock)
 
 (defcustom org-special-ctrl-k nil
   "Non-nil means that \\<org-mode-map>\\[org-kill-line] \
@@ -83,7 +76,6 @@ this function for details."
   :group 'org-edit-structure
   :type 'boolean)
 
-(defvar org-self-insert-command-undo-counter 0)
 (defvar org-speed-command nil)
 ;;;###autoload
 (defun org-force-self-insert (N)
@@ -125,14 +117,13 @@ overwritten, and the table is not marked as requiring realignment."
      (org-at-table-p)
      (progn
        ;; Check if we blank the field, and if that triggers align.
-       (and (featurep 'org-table)
-	    org-table-auto-blank-field
+       (and org-table-auto-blank-field
 	    (memq last-command
-		  '(org-cycle org-return org-shifttab org-ctrl-c-ctrl-c))
+	          '(org-cycle org-return org-shifttab org-ctrl-c-ctrl-c))
 	    (if (or (eq (char-after) ?\s) (looking-at "[^|\n]*  |"))
-		;; Got extra space, this field does not determine
-		;; column width.
-		(let (org-table-may-need-update) (org-table-blank-field))
+	        ;; Got extra space, this field does not determine
+	        ;; column width.
+	        (let (org-table-may-need-update) (org-table-blank-field))
 	      ;; No extra space, this field may determine column
 	      ;; width.
 	      (org-table-blank-field)))

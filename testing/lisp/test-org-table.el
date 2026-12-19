@@ -29,7 +29,7 @@
 
 (require 'org-test "../testing/org-test")
 
-(require 'org-table)  ; `org-table-make-reference'
+(require 'org-table-formula)  ; `org-table-make-reference'
 (require 'ox)
 
 (ert-deftest test-org-table/convert-region ()

@@ -30,11 +30,11 @@
 (require 'org-element)
 (require 'org-obsolete-helpers)
 (require 'org-element-context)
+(require 'org-font-lock)
 
 ;;; In-paragraph markup
 
 (defvar org-emphasis-regexp-components)
-(defvar org-emphasis-alist)
 ;;;###autoload
 (defun org-emphasize (&optional char)
   "Insert or change an emphasis, i.e. a font like bold or italic.

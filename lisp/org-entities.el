@@ -548,7 +548,6 @@ This first checks the user list, then the built-in list."
 (defun org-entities-create-table ()
   "Create an Org mode table with all entities."
   (interactive nil org-mode)
-  (declare-function org-table-align            "org-table" ())
   (let ((pos (point)))
     (insert "|Name|LaTeX code|LaTeX|HTML code |HTML|ASCII|Latin1|UTF-8\n|-\n")
     (dolist (e org-entities)
@@ -566,7 +565,8 @@ This first checks the user list, then the built-in list."
 		 "|" ascii "|" latin "|" utf8
 		 "|\n"))))
     (goto-char pos)
-    (require 'org-table)
+    (require 'org-table-align)
+    (declare-function org-table-align "org-table-align" ())
     (org-table-align)))
 
 (defun org-entities-help ()

@@ -408,8 +408,6 @@ at point."
 
 ;; FIXME: Using faces to detect context is wrong.
 ;; While potentially useful, this function is currently buggy.
-(declare-function org-table-begin "org-table" (&optional table-type))
-(declare-function org-table-end "org-table" (&optional table-type))
 (defun org-context ()
   "Return a list of contexts of the current cursor position.
 If several contexts apply, all are returned.
@@ -468,6 +466,9 @@ and :keyword."
 	   (push (org-point-in-group p 0 :checkbox) clist)))
 
      ((org-at-table-p)
+      (require 'org-table-core)
+      (declare-function org-table-begin "org-table-core" (&optional table-type))
+      (declare-function org-table-end "org-table-core" (&optional table-type))
       (push (list :table (org-table-begin) (org-table-end)) clist)
       (when (memq 'org-formula faces)
 	(push (list :table-special

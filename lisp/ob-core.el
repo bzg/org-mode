@@ -35,6 +35,11 @@
 (require 'org-fold)
 (require 'org-compat)
 (require 'org-cycle)
+(require 'org-table-align)
+
+(declare-function org-table-convert-region "org-table-export" (beg0 end0 &optional separator))
+(declare-function orgtbl-to-orgtbl "org-table-export" (table params))
+(declare-function orgtbl-to-generic "org-table-export" (table params))
 
 (defconst org-babel-exeext
   (if (memq system-type '(windows-nt cygwin))
@@ -48,7 +53,6 @@
 (defvar org-babel-tangle-uncomment-comments)
 
 (declare-function org-attach-dir "org-attach" (&optional create-if-not-exists-p no-fs-check))
-(declare-function org-at-table-p "org-table" (&optional table-type))
 (declare-function org-babel-lob-execute-maybe "ob-lob" ())
 (declare-function org-babel-ref-goto-headline-id "ob-ref" (id))
 (declare-function org-babel-ref-headline-body "ob-ref" ())
@@ -89,12 +93,6 @@
 (declare-function org-src-coderef-format "org-src" (&optional element))
 (declare-function org-src-coderef-regexp "org-src" (fmt &optional label))
 (declare-function org-src-get-lang-mode "org-src" (lang))
-(declare-function org-table-align "org-table" ())
-(declare-function org-table-convert-region "org-table" (beg0 end0 &optional separator))
-(declare-function org-table-end "org-table" (&optional table-type))
-(declare-function org-table-to-lisp "org-table" (&optional txt))
-(declare-function orgtbl-to-generic "org-table" (table params))
-(declare-function orgtbl-to-orgtbl "org-table" (table params))
 
 (defgroup org-babel nil
   "Code block evaluation and management in `org-mode' documents."

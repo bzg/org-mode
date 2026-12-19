@@ -45,7 +45,6 @@
 
 (require 'ob)
 (require 'org-macs)
-(require 'org-table)
 
 (declare-function gnuplot-mode "ext:gnuplot-mode" ())
 (declare-function gnuplot-send-string-to-gnuplot "ext:gnuplot-mode" (str txt))

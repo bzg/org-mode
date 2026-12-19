@@ -29,6 +29,7 @@
 (require 'org-agenda-global)
 (require 'org-agenda-files)
 (require 'org-agenda-line-format)
+(require 'org-faces)
 (defvar org-agenda-show-log-scoped) ;; FIXME: in future org-agenda-mode.el
 (defvar org-agenda-archives-mode)
 

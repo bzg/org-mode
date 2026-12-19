@@ -55,9 +55,9 @@
 (require 'org-clock)
 (require 'org-bookmark)
 (require 'org-edit-structure-common)
+(require 'org-table-align)
 
 (declare-function org-at-encrypted-entry-p "org-crypt" ())
-(declare-function org-at-table-p "org-table" (&optional table-type))
 (declare-function org-clock-update-mode-line "org-clock" (&optional refresh))
 (declare-function org-datetree-find-date-create "org-datetree" (date &optional keep-restriction))
 (declare-function org-datetree-find-month-create "org-datetree" (d &optional keep-restriction))
@@ -70,10 +70,6 @@
 (declare-function org-element-post-affiliated "org-element" (node))
 (declare-function org-encrypt-entry "org-crypt" ())
 (declare-function org-insert-link "ol" (&optional complete-file link-location default-description))
-(declare-function org-table-analyze "org-table" ())
-(declare-function org-table-current-dline "org-table" ())
-(declare-function org-table-fix-formulas "org-table" (key replace &optional limit delta remove))
-(declare-function org-table-goto-line "org-table" (N))
 
 (defvar dired-buffers)
 (defvar crm-separator)
@@ -1518,7 +1514,6 @@ may have been stored before."
 
 (defun org-capture-place-table-line ()
   "Place the template as a table line."
-  (require 'org-table)
   (let* ((template (org-trim (org-capture-get :template)))
          (text
 	  (pcase template

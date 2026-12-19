@@ -29,7 +29,6 @@
 
 (require 'org-map)
 
-(defvar org-inhibit-highlight-removal nil) ; dynamically scoped param
 (defvar org-ts-type nil)
 
 (defgroup org-sparse-trees nil

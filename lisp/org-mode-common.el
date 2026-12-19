@@ -87,6 +87,22 @@ but the stars and the body are.")
 (defvar org-window-configuration nil
   "Used in various places to store a window configuration.")
 
+(defvar org-table-may-need-update t
+  "Indicates that a table might need an update.
+This variable is set by `org-before-change-function'.
+`org-table-align' sets it back to nil.")
+
+(defcustom org-self-insert-cluster-for-undo nil
+  "Non-nil means cluster self-insert commands for undo when possible.
+If this is set, then, like in the Emacs command loop, 20 consecutive
+characters will be undone together.
+This is configurable, because there is some impact on typing performance."
+  :group 'org-table
+  :type 'boolean)
+(defvar org-self-insert-command-undo-counter 0)
+
+(defvar org-inhibit-highlight-removal nil) ; dynamically scoped param
+
 (defvar-local org-done-keywords nil)
 (defvar-local org-todo-heads nil)
 (defvar-local org-todo-sets nil)

@@ -35,6 +35,7 @@
 (require 'org-mark-ring)
 (require 'org-bookmark)
 (require 'org-mode-common)
+(require 'org-mode)
 (defvar org-clock-hd-marker)
 (defvar org-clock-heading)
 

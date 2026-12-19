@@ -40,6 +40,7 @@
 (require 'org-edit-structure)
 (require 'org-todo)
 (require 'org-planning)
+(require 'org-table-align)
 
 (declare-function org-agenda-redo "org-agenda" (&optional all))
 (declare-function org-agenda-do-context-action "org-agenda" ())

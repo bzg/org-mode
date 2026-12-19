@@ -171,7 +171,6 @@ concerned files."
           (org--dnd-local-file-handler f action sep)
         (message "File `%s' is not readable, skipping" f)))))
 
-(declare-function org-table-convert-region "org-table" (beg0 end0 &optional separator))
 ;;;###autoload
 (defun org--libreoffice-table-handler (_mimetype data)
   "Insert LibreOffice Calc table DATA as an Org table.

@@ -31,6 +31,7 @@
 (require 'org-macs)
 (org-assert-version)
 
+(require 'org-table-align)
 (require 'ox)
 
 (defcustom org-table-export-default-format "orgtbl-to-tsv"

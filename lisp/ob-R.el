@@ -37,7 +37,6 @@
 
 (require 'subr-x) ; For `string-trim-right', Emacs < 28
 
-(declare-function orgtbl-to-tsv "org-table" (table params))
 (declare-function run-ess-r "ext:ess-r-mode" (&optional start-args))
 (declare-function ess-make-buffer-current "ext:ess-inf" ())
 (declare-function ess-eval-buffer "ext:ess-inf" (vis))

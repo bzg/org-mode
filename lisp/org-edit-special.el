@@ -28,7 +28,6 @@
 (org-assert-version)
 
 (require 'org-mark)
-(require 'org-table)
 (require 'org-element)
 (require 'org-cycle)
 (defvar org-support-shift-select)
@@ -38,6 +37,7 @@
 (declare-function org-clocktable-shift "org-clock")
 (require 'org-todo)
 (require 'ol)
+(require 'orgtbl-mode)
 (declare-function org-clock-timestamps-up "org-clock")
 (declare-function org-clock-timestamps-down "org-clock")
 (declare-function org-columns-quit "org-colview")
