@@ -105,12 +105,6 @@ ELEMENT is the element at point."
 		  (org--flyspell-object-check-p element))))))))))
 (put 'org-mode 'flyspell-mode-predicate 'org-mode-flyspell-verify)
 
-(defun org-remove-flyspell-overlays-in (beg end)
-  "Remove flyspell overlays in region BEG..END."
-  (and (bound-and-true-p flyspell-mode)
-       (fboundp 'flyspell-delete-region-overlays)
-       (flyspell-delete-region-overlays beg end)))
-
 (defvar flyspell-delayed-commands)
 (eval-after-load 'flyspell
   '(add-to-list 'flyspell-delayed-commands 'org-self-insert-command))

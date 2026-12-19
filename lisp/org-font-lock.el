@@ -30,26 +30,13 @@
 
 (require 'org-keys)
 (require 'ol-core)
-(require 'org-fold)
-(require 'org-faces)
-(require 'org-element-timestamp)
+(require 'org-mode-common)
+(require 'org-tags-common)
 (require 'org-element-context)
+(require 'oc)
+(require 'org-faces)
 (require 'org-table)
 (require 'org-footnote)
-(require 'org-src)
-(require 'org-mode-common)
-(require 'org-flyspell)
-(require 'oc)
-(require 'org-mode-common)
-
-(defvar org-ellipsis)
-(defvar org-table-may-need-update)
-
-(defvar org-group-tags)
-
-(defvar org-heading-keyword-regexp-format)
-
-(declare-function outline-next-heading "outline")
 
 (defgroup org-appearance nil
   "Settings for Org mode appearance."
@@ -414,6 +401,12 @@ Currently supported types (symbols) are:
   `link': bracket links, with non-nil `org-link-descriptive'.
 
   `raise': sub/superscripts.")
+
+(defun org-remove-flyspell-overlays-in (beg end)
+  "Remove flyspell overlays in region BEG..END."
+  (and (bound-and-true-p flyspell-mode)
+       (fboundp 'flyspell-delete-region-overlays)
+       (flyspell-delete-region-overlays beg end)))
 
 (defun org-do-emphasis-faces (limit)
   "Run through the buffer and emphasize strings."
