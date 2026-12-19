@@ -29,6 +29,8 @@
 (require 'org-load)
 
 (require 'outline)
+(require 'thingatpt)
+(require 'pcomplete)
 (require 'org-element)
 (require 'org-mode-common)
 (require 'ol)
@@ -38,9 +40,7 @@
 (require 'org-priority)
 (require 'org-font-lock)
 (require 'org-macro)
-(require 'org-pcomplete)
 (require 'org-dnd)
-(require 'thingatpt)
 
 (defvar org-enforce-todo-dependencies)
 (defvar org-enforce-todo-checkbox-dependencies)
