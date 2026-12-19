@@ -234,47 +234,73 @@ Also, see `org-fold-catch-invisible-edits'."
 (defalias 'org-fold-add-folding-spec #'org-fold-core-add-folding-spec)
 (defalias 'org-fold-remove-folding-spec #'org-fold-core-remove-folding-spec)
 
-(defun org-fold-initialize (ellipsis)
-  "Setup folding in current Org buffer."
-  (setq-local org-fold-core-isearch-open-function #'org-fold--isearch-reveal)
-  (setq-local org-fold-core-extend-changed-region-functions (list #'org-fold--extend-changed-region))
-  ;; FIXME: Converting org-link + org-description to overlays when
-  ;; search matches hidden "[[" part of the link, reverses priority of
-  ;; link and description and hides the whole link.  Working around
-  ;; this until there will be no need to convert text properties to
-  ;; overlays for isearch.
-  (setq-local org-fold-core--isearch-special-specs '(org-link))
-  (org-fold-core-initialize
-   `((org-fold-outline
-      (:ellipsis . ,ellipsis)
-      (:fragile . ,#'org-fold--reveal-outline-maybe)
-      (:isearch-open . t)
-      (:font-lock . t)
-      ;; This is needed to make sure that inserting a
-      ;; new planning line in folded heading is not
-      ;; revealed.  Also, the below combination of :front-sticky and
-      ;; :rear-sticky conforms to the overlay properties in outline.el
-      ;; and the older Org versions as in `outline-flag-region'.
-      (:front-sticky . t)
-      (:rear-sticky . nil)
-      (:alias . (headline heading outline inlinetask plain-list)))
-     (,(if (eq org-fold-core-style 'text-properties) 'org-fold-block 'org-hide-block)
-      (:ellipsis . ,ellipsis)
-      (:fragile . ,#'org-fold--reveal-drawer-or-block-maybe)
-      (:isearch-open . t)
-      (:font-lock . t)
-      (:front-sticky . t)
-      (:alias . ( block center-block comment-block
-                  dynamic-block example-block export-block
-                  quote-block special-block src-block
-                  verse-block)))
-     (,(if (eq org-fold-core-style 'text-properties) 'org-fold-drawer 'org-hide-drawer)
-      (:ellipsis . ,ellipsis)
-      (:fragile . ,#'org-fold--reveal-drawer-or-block-maybe)
-      (:isearch-open . t)
-      (:font-lock . t)
-      (:front-sticky . t)
-      (:alias . (drawer property-drawer))))))
+(defcustom org-ellipsis nil
+  "The ellipsis to use in the Org mode outline.
+
+When nil, just use the standard three dots.  When a non-empty string,
+use that string instead.
+
+The change affects only Org mode (which will then use its own display table).
+Changing this requires executing `\\[org-mode]' in a buffer to become
+effective.  It cannot be set as a local variable."
+  :group 'org-startup
+  :type '(choice (const :tag "Default" nil)
+		 (string :tag "String" :value "...#")))
+
+(defun org-fold-initialize (&optional ellipsis)
+  "Setup folding in current Org buffer.
+
+ELLIPSIS is an optional string to be used to indicate the folded
+regions."
+  (let ((ellipsis (or ellipsis
+                      (and (stringp org-ellipsis)
+                           (not (equal "" org-ellipsis))
+                           org-ellipsis)
+                      "...")))
+    (when (and (stringp ellipsis) (not (equal "" ellipsis)))
+      (when (boundp 'org-display-table)
+        (set-display-table-slot
+         org-display-table 4
+         (vconcat (mapcar (lambda (c) (make-glyph-code c 'org-ellipsis)) ellipsis)))))
+    (setq-local org-fold-core-isearch-open-function #'org-fold--isearch-reveal)
+    (setq-local org-fold-core-extend-changed-region-functions (list #'org-fold--extend-changed-region))
+    ;; FIXME: Converting org-link + org-description to overlays when
+    ;; search matches hidden "[[" part of the link, reverses priority of
+    ;; link and description and hides the whole link.  Working around
+    ;; this until there will be no need to convert text properties to
+    ;; overlays for isearch.
+    (setq-local org-fold-core--isearch-special-specs '(org-link))
+    (org-fold-core-initialize
+     `((org-fold-outline
+        (:ellipsis . ,ellipsis)
+        (:fragile . ,#'org-fold--reveal-outline-maybe)
+        (:isearch-open . t)
+        (:font-lock . t)
+        ;; This is needed to make sure that inserting a
+        ;; new planning line in folded heading is not
+        ;; revealed.  Also, the below combination of :front-sticky and
+        ;; :rear-sticky conforms to the overlay properties in outline.el
+        ;; and the older Org versions as in `outline-flag-region'.
+        (:front-sticky . t)
+        (:rear-sticky . nil)
+        (:alias . (headline heading outline inlinetask plain-list)))
+       (,(if (eq org-fold-core-style 'text-properties) 'org-fold-block 'org-hide-block)
+        (:ellipsis . ,ellipsis)
+        (:fragile . ,#'org-fold--reveal-drawer-or-block-maybe)
+        (:isearch-open . t)
+        (:font-lock . t)
+        (:front-sticky . t)
+        (:alias . ( block center-block comment-block
+                    dynamic-block example-block export-block
+                    quote-block special-block src-block
+                    verse-block)))
+       (,(if (eq org-fold-core-style 'text-properties) 'org-fold-drawer 'org-hide-drawer)
+        (:ellipsis . ,ellipsis)
+        (:fragile . ,#'org-fold--reveal-drawer-or-block-maybe)
+        (:isearch-open . t)
+        (:font-lock . t)
+        (:front-sticky . t)
+        (:alias . (drawer property-drawer)))))))
 
 ;;;; Searching and examining folded text
 
