@@ -115,7 +115,7 @@
 (require 'cl-lib)
 (require 'org-compat)
 (require 'org-macs)
-(require 'ol)
+(require 'ol-core)
 (require 'org-indent-static)
 (require 'org-tags)
 (require 'org-edit-structure)

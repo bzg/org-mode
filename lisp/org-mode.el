@@ -34,6 +34,9 @@
 (require 'org-element)
 (require 'org-mode-common)
 (require 'org-font-lock)
+(require 'org-tags)
+(require 'org-macro)
+(require 'org-property)
 
 (defvar org-enforce-todo-dependencies)
 (defvar org-enforce-todo-checkbox-dependencies)

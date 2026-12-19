@@ -28,7 +28,6 @@
 
 (require 'org-fold)
 (require 'org-element)
-(require 'ol)
 (require 'org-property)
 
 (defgroup org-imenu-and-speedbar nil

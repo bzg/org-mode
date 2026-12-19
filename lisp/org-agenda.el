@@ -49,7 +49,7 @@
 (org-assert-version)
 
 (require 'cl-lib)
-(require 'ol)
+(require 'ol-core)
 (require 'org-fold-core)
 (require 'org-macs)
 (require 'org-refile)

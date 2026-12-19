@@ -39,6 +39,7 @@
 (require 'org-narrow)
 (require 'org-sparse-tree)
 (require 'org-dblock)
+(require 'ol)
 (require 'cal-iso)
 (declare-function org-add-archive-files "org-archive")
 

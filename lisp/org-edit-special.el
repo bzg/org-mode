@@ -37,6 +37,7 @@
 (require 'org-edit)
 (declare-function org-clocktable-shift "org-clock")
 (require 'org-todo)
+(require 'ol)
 (declare-function org-clock-timestamps-up "org-clock")
 (declare-function org-clock-timestamps-down "org-clock")
 (declare-function org-columns-quit "org-colview")

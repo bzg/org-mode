@@ -38,7 +38,7 @@
 (org-assert-version)
 
 (require 'cl-lib)
-(require 'ol)
+(require 'ol-core)
 (require 'org-id)
 
 (declare-function dired-dwim-target-directory "dired-aux")

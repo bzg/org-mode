@@ -27,7 +27,8 @@
 (org-assert-version)
 
 (require 'org-element)
-(require 'ol)
+(require 'org-property)
+(require 'ol-core)
 
 
 ;;; Customization

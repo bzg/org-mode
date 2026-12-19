@@ -114,7 +114,7 @@
 (eval-and-compile (require 'org-macs))
 (require 'org-compat)
 (require 'org-keys)
-(require 'ol)
+(require 'ol-core)
 (require 'oc)
 (require 'org-table)
 (require 'org-fold)
