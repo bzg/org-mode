@@ -19,7 +19,7 @@
 
 ;;; Commentary:
 
-;; This library contains Org major mode decalration.
+;; This library contains Org major mode declaration.
 
 ;;; Code:
 
