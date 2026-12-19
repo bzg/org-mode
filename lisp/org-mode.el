@@ -39,7 +39,6 @@
 (require 'org-font-lock)
 (require 'org-macro)
 (require 'org-fill)
-(require 'org-comment)
 (require 'org-pcomplete)
 (require 'org-dnd)
 (require 'thingatpt)
@@ -698,6 +697,15 @@ Respect keys that are already there."
   (if backward
       (org-backward-sentence)
     (org-forward-sentence)))
+
+(defun org-setup-comments-handling ()
+  "Setup comments in Org mode."
+  (setq-local comment-use-syntax nil)
+  (setq-local comment-start "# ")
+  (setq-local comment-start-skip "^\\s-*#\\(?: \\|$\\)")
+  (setq-local comment-insert-comment-function #'org-insert-comment)
+  (setq-local comment-region-function #'org-comment-or-uncomment-region)
+  (setq-local uncomment-region-function #'org-comment-or-uncomment-region))
 
 (defun org-occur-reveal-occurrence ()
   "Reveal folded text found by Occur in Org mode."
