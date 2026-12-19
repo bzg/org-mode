@@ -31,6 +31,7 @@
 (require 'org-move)
 (require 'org-element-context)
 (require 'org-mode-common)
+(require 'org-tags-common)
 
 (declare-function org-agenda-change-all-lines "org-agenda")
 (declare-function org-agenda-files "org-agenda" (&optional unrestricted archives))
@@ -50,78 +51,6 @@
   :tag "Org Tags"
   :group 'org)
 
-(defcustom org-tag-alist nil
-  "Default tags available in Org files.
-
-The value of this variable is an alist.  Associations either:
-
-  (TAG)
-  (TAG . SELECT)
-  (SPECIAL)
-
-where TAG is a tag as a string, SELECT is character, used to
-select that tag through the fast tag selection interface, and
-SPECIAL is one of the following keywords: `:startgroup',
-`:startgrouptag', `:grouptags', `:endgroup', `:endgrouptag' or
-`:newline'.  These keywords are used to define a hierarchy of
-tags.  See manual for details.
-
-When this variable is nil, Org mode bases tag input on what is
-already in the buffer.  The value can be overridden locally by
-using a TAGS keyword, e.g.,
-
-  #+TAGS: tag1 tag2
-
-See also `org-tag-persistent-alist' to sidestep this behavior."
-  :group 'org-tags
-  :type '(repeat
-	  (choice
-	   (cons :tag "Tag with key"
-		 (string    :tag "Tag name")
-		 (character :tag "Access char"))
-	   (list :tag "Tag" (string :tag "Tag name"))
-	   (const :tag "Start radio group" (:startgroup))
-	   (const :tag "Start tag group, non distinct" (:startgrouptag))
-	   (const :tag "Group tags delimiter" (:grouptags))
-	   (const :tag "End radio group" (:endgroup))
-	   (const :tag "End tag group, non distinct" (:endgrouptag))
-	   (const :tag "New line" (:newline)))))
-
-(defcustom org-tag-persistent-alist nil
-  "Tags always available in Org files.
-
-The value of this variable is an alist.  Associations either:
-
-  (TAG)
-  (TAG . SELECT)
-  (SPECIAL)
-
-where TAG is a tag as a string, SELECT is a character, used to
-select that tag through the fast tag selection interface, and
-SPECIAL is one of the following keywords: `:startgroup',
-`:startgrouptag', `:grouptags', `:endgroup', `:endgrouptag' or
-`:newline'.  These keywords are used to define a hierarchy of
-tags.  See manual for details.
-
-Unlike to `org-tag-alist', tags defined in this variable do not
-depend on a local TAGS keyword.  Instead, to disable these tags
-on a per-file basis, insert anywhere in the file:
-
-  #+STARTUP: noptag"
-  :group 'org-tags
-  :type '(repeat
-	  (choice
-	   (cons :tag "Tag with key"
-		 (string    :tag "Tag name")
-		 (character :tag "Access char"))
-	   (list :tag "Tag" (string :tag "Tag name"))
-	   (const :tag "Start radio group" (:startgroup))
-	   (const :tag "Start tag group, non distinct" (:startgrouptag))
-	   (const :tag "Group tags delimiter" (:grouptags))
-	   (const :tag "End radio group" (:endgroup))
-	   (const :tag "End tag group, non distinct" (:endgrouptag))
-	   (const :tag "New line" (:newline)))))
-
 (defvar org-file-tags nil
   "List of tags that can be inherited by all entries in the file.
 The tags will be inherited if the variable `org-use-tag-inheritance'
@@ -130,14 +59,6 @@ This variable is populated from #+FILETAGS lines.")
 (make-obsolete-variable
  'org-file-tags
  "Use (org-element-property :tags (org-element-org-data)) instead." "10.0")
-
-(defcustom org-group-tags t
-  "When non-nil (the default), use group tags.
-This can be turned on/off through `org-toggle-tags-groups'."
-  :group 'org-tags
-  :group 'org-startup
-  :type 'boolean)
-
 
 ;; Defined to provide a value for defcustom, since there is no
 ;; string-collate-greaterp in Emacs.
