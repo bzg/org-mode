@@ -37,6 +37,7 @@
 (require 'org-faces)
 (require 'org-table)
 (require 'org-footnote)
+(require 'org-src)
 
 (defgroup org-appearance nil
   "Settings for Org mode appearance."

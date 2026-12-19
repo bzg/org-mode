@@ -38,38 +38,29 @@
 (org-assert-version)
 
 (require 'cl-lib)
+(require 'org-loaddefs)
 (require 'org-macs)
-(require 'org-compat)
 (require 'org-keys)
 (require 'org-fold-core)
 (require 'org-element)
 (require 'org-element-context)
 (require 'org-element-timestamp)
-(require 'org-duration)
 (require 'org-mode-common)
-(require 'org-move)
+(require 'org-edit-structure-common)
 (require 'org-time)
-(require 'org-indent-static)
-(require 'org-timestamp)
 
 (declare-function calc-eval "calc" (str &optional separator &rest args))
-(declare-function org-export-create-backend "ox" (&rest rest) t)
-(declare-function org-export-data-with-backend "ox" (data backend info))
-(declare-function org-export-get-backend "ox" (name))
-(declare-function org-export-table-has-special-column-p "ox" (table))
-(declare-function org-id-find "org-id" (id &optional markerp))
-(declare-function org-restart-font-lock "org-font-lock" ())
-(declare-function org-sort-remove-invisible "org-edit-structure" (s))
-(declare-function org-delete-backward-char "org-edit" (N))
-(declare-function org-return "org-edit" (&optional indent arg interactive))
-(declare-function org-entry-get "org-property" (epom property &optional inherit literal-nil))
-
-(defvar org-inhibit-highlight-removal)
-(defvar org-M-RET-may-split-line)
-(defvar org-self-insert-cluster-for-undo)
-(defvar org-self-insert-command-undo-counter)
 (defvar constants-unit-system)
 (defvar sort-fold-case)
+
+(defvar org-inhibit-highlight-removal)
+(defvar org-self-insert-cluster-for-undo)
+(defvar org-self-insert-command-undo-counter)
+
+(declare-function org-sort-remove-invisible "org-edit-structure" (s))
+(declare-function org-restart-font-lock "org-font-lock" ())
+(declare-function org-export-table-has-special-column-p "ox" (table))
+(declare-function org-export-create-backend "ox")
 
 
 ;;; Customizables
@@ -1782,6 +1773,8 @@ The function assumes `org-table-copy-increment' is non-nil."
 	    ;; `default-step' days.
 	    (with-temp-buffer
 	      (insert t1)
+              (require 'org-timestamp)
+              (declare-function org-timestamp-up-day "org-timestamp" (&optional arg))
 	      (org-timestamp-up-day (if (not t2) default-step
 				      (- (org-time-string-to-absolute t1)
 					 (org-time-string-to-absolute t2))))
@@ -2144,6 +2137,8 @@ LOCATION instead."
 	    ;; store stuff.
 	    (goto-char (match-beginning 3))
 	    (delete-region (match-beginning 3) (match-end 0)))
+        (require 'org-indent-static)
+        (declare-function org-indent-line "org-indent-static" ())
 	(org-indent-line)
 	(insert "#+TBLFM:"))
       (insert " "
@@ -3239,7 +3234,10 @@ Parameters get priority."
       (cdr (assoc const org-table-formula-constants))
       (and (fboundp 'constants-get) (constants-get const))
       (and (string= (substring const 0 (min 5 (length const))) "PROP_")
-	   (org-entry-get nil (substring const 5) 'inherit))
+           (progn
+             (require 'org-property)
+             (declare-function org-entry-get "org-property" (epom property &optional inherit literal-nil))
+	     (org-entry-get nil (substring const 5) 'inherit)))
       "#UNDEFINED_NAME"))
 
 (defvar org-table-fedit-map
