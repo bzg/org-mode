@@ -38,7 +38,6 @@
 (require 'org-priority)
 (require 'org-font-lock)
 (require 'org-macro)
-(require 'org-fill)
 (require 'org-pcomplete)
 (require 'org-dnd)
 (require 'thingatpt)
@@ -706,6 +705,28 @@ Respect keys that are already there."
   (setq-local comment-insert-comment-function #'org-insert-comment)
   (setq-local comment-region-function #'org-comment-or-uncomment-region)
   (setq-local uncomment-region-function #'org-comment-or-uncomment-region))
+
+(defun org-setup-filling ()
+  "Setup filling in Org mode."
+  ;; Prevent auto-fill from inserting unwanted new items.
+  (setq-local fill-nobreak-predicate
+              (org-uniquify
+               (append fill-nobreak-predicate
+                       '(org-fill-line-break-nobreak-p
+                         org-fill-n-macro-as-item-nobreak-p
+                         org-fill-paragraph-with-timestamp-nobreak-p))))
+  (let ((paragraph-ending (substring org-element-paragraph-separate 1)))
+    (setq-local paragraph-start paragraph-ending)
+    (setq-local paragraph-separate paragraph-ending))
+  (setq-local fill-paragraph-function 'org-fill-paragraph)
+  (setq-local fill-forward-paragraph-function
+              (lambda (&optional arg)
+                (let ((org--single-lines-list-is-paragraph nil))
+                  (org-forward-paragraph arg))))
+  (setq-local auto-fill-inhibit-regexp nil)
+  (setq-local adaptive-fill-function #'org-adaptive-fill-function)
+  (setq-local normal-auto-fill-function #'org-auto-fill-function)
+  (setq-local comment-line-break-function #'org-comment-line-break-function))
 
 (defun org-occur-reveal-occurrence ()
   "Reveal folded text found by Occur in Org mode."
