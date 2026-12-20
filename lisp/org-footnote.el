@@ -33,46 +33,16 @@
 
 ;;;; Declarations
 
-(require 'cl-lib)
 (require 'org-macs)
-(require 'org-compat)
+(require 'org-mode-common)
 (require 'org-edit-structure-common)
-
-(declare-function org-at-comment-p "org" ())
-(declare-function org-at-heading-p "org" (&optional ignored))
-(declare-function org-end-of-meta-data "org" (&optional full))
-(declare-function org-edit-footnote-reference "org-src" ())
-(declare-function org-element-at-point "org-element" (&optional pom cached-only))
-(declare-function org-element-class "org-element" (datum &optional parent))
-(declare-function org-element-context "org-element" (&optional element))
-(declare-function org-element-lineage "org-element-ast" (blob &optional types with-self))
-(declare-function org-element-property "org-element-ast" (property node))
-(declare-function org-element-type "org-element-ast" (node &optional anonymous))
-(declare-function org-element-type-p "org-element-ast" (node types))
-(declare-function org-end-of-subtree "org"  (&optional invisible-ok to-heading element))
-(declare-function org-fill-paragraph "org" (&optional justify region))
-(declare-function org-in-block-p "org" (names))
-(declare-function org-in-verbatim-emphasis "org" ())
-(declare-function org-inside-LaTeX-fragment-p "org" (&optional element))
-(declare-function org-inside-latex-macro-p "org" ())
-(declare-function org-mark-ring-push "org" (&optional pos buffer))
-(declare-function org-fold-show-context "org-fold" (&optional key))
-(declare-function outline-next-heading "outline")
-
-(defvar electric-indent-mode)
-(defvar org-blank-before-new-entry)	; defined in org.el
-(defvar org-link-bracket-re)	; defined in org.el
-(defvar org-complex-heading-regexp)	; defined in org.el
-(defvar org-odd-levels-only)		; defined in org.el
-(defvar org-outline-regexp)		; defined in org.el
-(defvar org-outline-regexp-bol)		; defined in org.el
+(require 'org-element)
+(require 'org-element-context)
+(require 'org-move)
+(require 'org-fold)
 
 
 ;;;; Constants
-
-(defvar org-footnote-re)
-(defvar org-footnote-definition-re)
-(defvar org-footnote-section)
 
 (defconst org-footnote-forbidden-blocks '("comment" "example" "export" "src")
   "Names of blocks where footnotes are not allowed.")
@@ -525,6 +495,8 @@ value if point was successfully moved."
       (user-error "Cannot find definition of footnote %s" label))
      ((or (> def-start (point-max)) (< def-start (point-min)))
       (user-error "Definition is outside narrowed part of buffer")))
+    (require 'org-mark-ring)
+    (declare-function org-mark-ring-push "org-mark-ring" (&optional pos buffer))
     (org-mark-ring-push)
     (goto-char def-start)
     (looking-at (format "\\[fn:%s[]:]" (regexp-quote label)))
@@ -676,6 +648,8 @@ or new, let the user edit the definition of the footnote."
 	       ;; Definition was created outside current scope: edit
 	       ;; it remotely.
 	       (org-footnote-auto-adjust-maybe)
+               (require 'org-src)
+               (declare-function org-edit-footnote-reference "org-src" ())
 	       (org-edit-footnote-reference)))))))
 
 (defun org-footnote-create-definition (label)
@@ -878,11 +852,13 @@ to `org-footnote-section'.  Inline definitions are ignored."
 			    1)))))
 		(push (cons (if anonymous new label) def) definitions)
 		(when org-footnote-fill-after-inline-note-extraction
+                  (require 'org-fill)
+                  (declare-function org-fill-paragraph "org-fill" (&optional justify region))
 		  (org-fill-paragraph)))))))
       ;; Collect definitions.  Update labels according to ALIST.
       (let ((definitions
-	      (nconc definitions
-		     (org-footnote--collect-definitions 'delete)))
+	     (nconc definitions
+		    (org-footnote--collect-definitions 'delete)))
 	    (inserted))
 	(org-footnote--clear-footnote-section)
 	(dolist (cell references)
