@@ -37,7 +37,6 @@
 (require 'oc)
 (require 'org-faces)
 (require 'org-footnote)
-(require 'org-src)
 (require 'org-table-core)
 (require 'org-time)
 
@@ -637,6 +636,8 @@ See also the `org-block' face."
                    ;; for user convenience.
                    (member block-type '("src" "export" "example")))
 	      (save-match-data
+                (require 'org-src)
+                (declare-function org-src-font-lock-fontify-block "org-src" (lang start end))
                 (org-src-font-lock-fontify-block (or lang "") bol-after-beginline beg-of-endline))
 	      (add-text-properties bol-after-beginline beg-of-endline '(src-block t)))
 	     (quoting

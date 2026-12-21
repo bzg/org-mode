@@ -35,35 +35,11 @@
 (org-assert-version)
 
 (require 'cl-lib)
-(require 'ob-comint)
 (require 'org-macs)
-(require 'org-compat)
 (require 'org-keys)
 (require 'sh-script)
 
-(declare-function org--get-expected-indentation "org-indent-static" (element contentsp))
-(declare-function org-element-at-point "org-element" (&optional pom cached-only))
-(declare-function org-element-class "org-element" (datum &optional parent))
-(declare-function org-element-context "org-element" (&optional element))
-(declare-function org-element-lineage "org-element-ast"
-		  (blob &optional types with-self))
-(declare-function org-src-preserve-indentation-p "org-element" (&optional node))
-(declare-function org-element--parse-paired-brackets "org-element" (char))
-(declare-function org-element-property "org-element-ast" (property node))
-(declare-function org-element-begin "org-element" (node))
-(declare-function org-element-end "org-element" (node))
-(declare-function org-unescape-code-in-string "org-element" (s))
-(declare-function org-element-contents-begin "org-element" (node))
-(declare-function org-element-contents-end "org-element" (node))
-(declare-function org-element-post-affiliated "org-element" (node))
-(declare-function org-element-post-blank "org-element" (node))
-(declare-function org-element-parent "org-element-ast" (node))
-(declare-function org-element-type "org-element-ast" (node &optional anonymous))
-(declare-function org-element-type-p "org-element-ast" (node types))
-(declare-function org-footnote-goto-definition "org-footnote"
-		  (label &optional location))
-
-(defvar org-inhibit-startup)
+(declare-function org--get-expected-indentation "org-src" (element contentsp))
 
 (defcustom org-edit-src-turn-on-auto-save nil
   "Non-nil means turn `auto-save-mode' on when editing a source block.
@@ -1075,6 +1051,8 @@ A coderef format regexp can only match at the end of a line."
       (user-error "Not on a footnote reference"))
     (unless label (user-error "Cannot edit remotely anonymous footnotes"))
     (let* ((definition (org-with-wide-buffer
+                        (require 'org-footnote)
+                        (declare-function org-footnote-goto-definition "org-footnote" (label &optional location))
 			(org-footnote-goto-definition label)
 			(backward-char)
 			(org-element-context)))
@@ -1298,7 +1276,12 @@ name of the sub-editing buffer."
                         (org-src-get-lang-mode-if-bound
                          lang #'fundamental-mode lang)))
 	   (babel-info (and (eq type 'src-block)
-			    (org-babel-get-src-block-info 'no-eval)))
+                            (progn
+                              (require 'ob-core)
+                              (declare-function
+                               org-babel-get-src-block-info "ob-core"
+                               (&optional no-eval datum))
+			      (org-babel-get-src-block-info 'no-eval))))
 	   deactivate-mark)
       (org-src--edit-element
        element

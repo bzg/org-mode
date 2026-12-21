@@ -952,7 +952,9 @@ drawer is immediately hidden."
 	   (inhibit-read-only t))
        (unless (bobp) (insert "\n"))
        (insert ":PROPERTIES:\n:END:")
-       (org-fold-region (line-end-position 0) (point) t 'drawer)
+       (require 'org-fold-core)
+       (declare-function org-fold-core-region "org-fold-core" (from to flag &optional spec-or-alias))
+       (org-fold-core-region (line-end-position 0) (point) t 'drawer)
        (when (or (eobp) (= begin (point-min))) (insert "\n"))
        (org-indent-region begin (point))))))
 

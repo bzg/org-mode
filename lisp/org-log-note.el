@@ -24,6 +24,7 @@
 ;;; Code:
 
 (require 'org-property)
+(require 'org-fold-core)
 
 (defvar org-log-post-message)
 (defvar org-log-note-purpose)
@@ -279,7 +280,7 @@ narrowing."
                      (insert "\n")
                      (backward-char)))
 	           (org-indent-region beg (point))
-	           (org-fold-region cbeg (point) t 'drawer)
+	           (org-fold-core-region cbeg (point) t 'drawer)
                    (move-marker cbeg nil)))))
 	   (end-of-line 0))))
       (t

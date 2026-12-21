@@ -35,7 +35,6 @@
 (org-assert-version)
 
 (require 'ob-core)
-(require 'org-compat)
 (require 'org-element-ast)
 
 (require 'comint)
