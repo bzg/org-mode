@@ -411,6 +411,31 @@ The agenda files are the files processed by
 The agenda files are the files processed by
 `org-agenda-prepare-buffers'.")
 
+(defun org-file-menu-entry (file)
+  (vector file (list 'find-file file) t))
+
+(defun org-install-agenda-files-menu ()
+  "Install agenda file menu."
+  (let ((bl (buffer-list)))
+    (save-excursion
+      (while bl
+	(set-buffer (pop bl))
+	(when (derived-mode-p 'org-mode) (setq bl nil)))
+      (when (derived-mode-p 'org-mode)
+	(easy-menu-change
+	 '("Org") "File List for Agenda"
+	 (append
+	  (list
+	   ["Edit File List" (org-edit-agenda-file-list) t]
+	   ["Add/Move Current File to Front" org-agenda-file-to-front t]
+	   ["Remove Current File" org-remove-file t]
+	   ["Cycle Through Files" org-cycle-agenda-files t]
+	   ["Occur in Files" org-occur-in-agenda-files t]
+	   "--")
+	  (mapcar #'org-file-menu-entry
+		  ;; Prevent initialization from failing.
+		  (ignore-errors (org-agenda-files t)))))))))
+
 (defun org-agenda-prepare-buffers (files)
   "Create buffers for all agenda files, protect archived trees and comments."
   (interactive)

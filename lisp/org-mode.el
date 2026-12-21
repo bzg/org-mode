@@ -767,34 +767,6 @@ This function ignores inlinetasks.  It is meant to be used as
 (defvar org-agenda-file-menu-enabled t
   "When non-nil, refresh Agenda files in Org menu when loading Org.")
 
-(defun org-file-menu-entry (file)
-  (vector file (list 'find-file file) t))
-
-(defun org-install-agenda-files-menu ()
-  "Install agenda file menu."
-  (require 'org-agenda-files)
-  (declare-function org-agenda-files "org-agenda-files"
-                    (&optional unrestricted archives))
-  (let ((bl (buffer-list)))
-    (save-excursion
-      (while bl
-	(set-buffer (pop bl))
-	(when (derived-mode-p 'org-mode) (setq bl nil)))
-      (when (derived-mode-p 'org-mode)
-	(easy-menu-change
-	 '("Org") "File List for Agenda"
-	 (append
-	  (list
-	   ["Edit File List" (org-edit-agenda-file-list) t]
-	   ["Add/Move Current File to Front" org-agenda-file-to-front t]
-	   ["Remove Current File" org-remove-file t]
-	   ["Cycle Through Files" org-cycle-agenda-files t]
-	   ["Occur in Files" org-occur-in-agenda-files t]
-	   "--")
-	  (mapcar #'org-file-menu-entry
-		  ;; Prevent initialization from failing.
-		  (ignore-errors (org-agenda-files t)))))))))
-
 
 ;;; Define Org major mode
 
@@ -843,6 +815,8 @@ The following commands are available:
             #'org--set-tab-width 90 'local)
   (org-load-modules-maybe)
   (when org-agenda-file-menu-enabled
+    (require 'org-agenda-files)
+    (declare-function org-install-agenda-files-menu "org-agenda-files" ())
     (org-install-agenda-files-menu))
   (setq-local outline-regexp org-outline-regexp)
   (setq-local outline-level 'org-outline-level)
