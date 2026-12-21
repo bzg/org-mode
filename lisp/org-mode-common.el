@@ -165,6 +165,16 @@ is used instead.")
 This variable takes into consideration `org-tag-alist',
 `org-tag-persistent-alist' and TAGS keywords in the buffer.")
 
+(defvar-local org-keyword-properties nil
+  "List of property/value pairs inherited by any entry.
+
+Valid for the current buffer.  This variable is populated from
+PROPERTY keywords.
+
+Note that properties are defined also in property drawers.
+Properties defined there take precedence over properties defined
+as keywords.")
+
 (defvar-local org-not-done-keywords nil)
 (defvar-local org-tag-groups-alist nil)
 
@@ -210,6 +220,16 @@ or end of the headline title), or COMMENT keyword.")
 (defvar-local org-todo-line-tags-regexp nil
   "Matches a headline and puts TODO state into group 2 if present.
 Also put tags into group 4 if tags are present.")
+
+(defun org--update-property-plist (key val props)
+  "Associate KEY to VAL in alist PROPS.
+Modifications are made by side-effect.  Return new alist."
+  (let* ((appending (string= (substring key -1) "+"))
+	 (key (if appending (substring key 0 -1) key))
+	 (old (assoc-string key props t)))
+    (if (not old) (cons (cons key val) props)
+      (setcdr old (if appending (concat (cdr old) " " val) val))
+      props)))
 
 (provide 'org-mode-common)
 ;;; org-mode-common.el ends here

@@ -190,16 +190,6 @@ or by adding lines like
 	  (cons (string :tag "Property")
 		(string :tag "Value"))))
 
-(defvar-local org-keyword-properties nil
-  "List of property/value pairs inherited by any entry.
-
-Valid for the current buffer.  This variable is populated from
-PROPERTY keywords.
-
-Note that properties are defined also in property drawers.
-Properties defined there take precedence over properties defined
-as keywords.")
-
 (defconst org-special-properties
   '("ALLTAGS" "BLOCKED" "CLOCKSUM" "CLOCKSUM_T" "CLOSED" "DEADLINE" "FILE"
     "ITEM" "PRIORITY" "SCHEDULED" "TAGS" "TIMESTAMP" "TIMESTAMP_IA" "TODO")
@@ -224,16 +214,6 @@ Being in this list makes sure that they are offered for completion.")
   (not
    (or (equal property "")
        (string-match-p "\\s-" property))))
-
-(defun org--update-property-plist (key val props)
-  "Associate KEY to VAL in alist PROPS.
-Modifications are made by side-effect.  Return new alist."
-  (let* ((appending (string= (substring key -1) "+"))
-	 (key (if appending (substring key 0 -1) key))
-	 (old (assoc-string key props t)))
-    (if (not old) (cons (cons key val) props)
-      (setcdr old (if appending (concat (cdr old) " " val) val))
-      props)))
 
 (defun org-get-property-block (&optional beg force)
   "Return the (beg . end) range of the body of the property drawer.
@@ -1384,6 +1364,13 @@ nil."
   (let ((time (org-entry-get pom "DEADLINE" inherit)))
     (when time
       (org-time-string-to-time time))))
+
+;;;###autoload
+(defun org-add-log-current-headline ()
+  "Return current headline or nil.
+This function ignores inlinetasks.  It is meant to be used as
+`add-log-current-defun-function' value."
+  (org-with-limited-levels (org-get-heading t t t t)))
 
 (defun org-get-heading (&optional no-tags no-todo no-priority no-comment)
   "Return the heading of the current entry, without the stars.

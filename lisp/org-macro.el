@@ -53,7 +53,6 @@
 
 (require 'cl-lib)
 (require 'org-macs)
-(require 'org-compat)
 (require 'org-element)
 (require 'org-element-context)
 

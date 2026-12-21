@@ -28,16 +28,11 @@
 
 (require 'org-load)
 
-(require 'outline)
-(require 'thingatpt)
 (require 'pcomplete)
 (require 'org-element)
 (require 'org-mode-common)
 (require 'org-tags-common)
 (require 'org-macro)
-(require 'org-property)
-(require 'org-table-align)
-(require 'org-faces)
 (require 'org-font-lock)
 
 (defvar org-enforce-todo-dependencies)
@@ -403,12 +398,18 @@ related expressions."
 	     org-tag-persistent-alist
 	     (let ((tags (org-element-property :TAGS org-data)))
 	       (if tags
-		   (org-tag-string-to-alist
-		    (mapconcat #'identity tags "\n"))
+                   (progn
+                     (require 'org-tags)
+                     (declare-function org-tag-string-to-alist "org-tags" (s))
+		     (org-tag-string-to-alist
+		      (mapconcat #'identity tags "\n")))
 		 org-tag-alist))))
       ;; Used for tag completion.
-      (setq org-tag-groups-alist
-	    (org-tag-alist-to-groups org-current-tag-alist))
+      (when org-current-tag-alist
+        (require 'org-tags)
+        (declare-function org-tag-alist-to-groups "org-tags" (alist))
+        (setq org-tag-groups-alist
+	      (org-tag-alist-to-groups org-current-tag-alist)))
       (unless tags-only
         ;; FIXME: `org-keyword-properties' is set for backwards
         ;; compatibility.  org-data element properties should be used
@@ -744,12 +745,6 @@ Respect keys that are already there."
   "Setup imenu integration."
   (setq imenu-create-index-function #'org-imenu-get-tree)
   (add-hook 'imenu-after-jump-hook #'org-imenu-reveal nil 'local))
-
-(defun org-add-log-current-headline ()
-  "Return current headline or nil.
-This function ignores inlinetasks.  It is meant to be used as
-`add-log-current-defun-function' value."
-  (org-with-limited-levels (org-get-heading t t t t)))
 
 ;; Reveal point upon jumping to mark.
 ;; FIXME: This ought to be configurable by the means of major mode

@@ -243,6 +243,7 @@ Alignment is done according to `org-property-format', which see."
         (insert-and-inherit newtext)))))
 
 (defvar org-src-content-indentation) ; org-element.el
+;;;###autoload
 (defun org-indent-line ()
   "Indent line depending on context.
 
@@ -349,6 +350,7 @@ Also align node properties according to `org-property-format'."
 		 (org--align-node-property)
 		 (org-move-to-column column))))))))
 
+;;;###autoload
 (defun org-indent-region (start end)
   "Indent each non-blank line in the region.
 Called from a program, START and END specify the region to
