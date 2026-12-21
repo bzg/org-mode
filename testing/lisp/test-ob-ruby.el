@@ -31,6 +31,15 @@
   (signal 'missing-test-dependency '("inf-ruby")))
 
 (ert-deftest test-ob-ruby/session-output-1 ()
+  :expected-result
+  (if (and (executable-find "irb")
+           (let ((ver (car (process-lines "irb" "-v"))))
+             ;; These two versions insert extra newline
+             ;; after assignment.  Fixed in 1.14.2
+             (or (string-match-p (regexp-quote "irb 1.13.1") ver)
+                 (string-match-p (regexp-quote "irb 1.14.1") ver))))
+      :failed
+    :passed)
     (should (equal (org-test-with-temp-text "#+begin_src ruby :session org-test-ruby :results output
 s = \"1\"
 s = \"2\"
