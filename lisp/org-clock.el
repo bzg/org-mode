@@ -32,7 +32,6 @@
 (org-assert-version)
 
 (require 'cl-lib)
-(require 'org-property)
 (require 'org-log-note)
 (require 'org-edit-structure)
 (require 'org-todo)

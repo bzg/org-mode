@@ -37,9 +37,9 @@
 (require 'org-element-context)
 (require 'org-element-timestamp)
 (require 'org-mode-common)
-(require 'org-property)
 (require 'org-mark-ring)
 (require 'org-src)
+(require 'org-property)
 
 (require 'calendar)
 (require 'map)

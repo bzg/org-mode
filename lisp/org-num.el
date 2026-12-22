@@ -68,7 +68,6 @@
 (require 'org-macs)
 (require 'org-element)
 (require 'org-move)
-(require 'org-property)
 
 (defvar org-cycle-level-faces)
 (defvar org-n-level-faces)
@@ -268,7 +267,10 @@ otherwise."
                       tags)
              t)
         (and org-num-skip-unnumbered
-             (org-entry-get (point) "UNNUMBERED" 'selective)
+             (progn
+               (require 'org-property)
+               (declare-function org-entry-get "org-property" (epom property &optional inherit literal-nil))
+               (org-entry-get (point) "UNNUMBERED" 'selective))
              t))))
 
 (defun org-num--current-numbering (level skip)

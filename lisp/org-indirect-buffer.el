@@ -29,8 +29,8 @@
 
 (require 'org-fold)
 (require 'org-move)
-(require 'org-property)
 (require 'org-element-context)
+(require 'org-outline)
 
 (defcustom org-indirect-buffer-display 'other-window
   "How should indirect tree buffers be displayed?

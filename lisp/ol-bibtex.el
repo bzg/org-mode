@@ -121,6 +121,7 @@
 (require 'org-edit-structure)
 (require 'org-id)
 (require 'org-open-at-point)
+(require 'org-property)
 
 (defvar org-bibtex-description nil)
 

@@ -38,6 +38,7 @@
 (require 'org-compat)
 (require 'pcomplete)
 (require 'org-element)
+(require 'org-element-timestamp)
 (require 'org-mode-common)
 (require 'org-property)
 

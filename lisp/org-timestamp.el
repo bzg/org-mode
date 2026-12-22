@@ -456,8 +456,8 @@ When SUPPRESS-TMP-DELAY is non-nil, suppress delays like
 		    (goto-char (match-beginning 1))
 		    (let (org-clock-adjust-closest)
 		      (org-timestamp-change n timestamp? updown))
-                    (require 'org-property)
-                    (declare-function org-get-heading "org-property" (&optional no-tags no-todo no-priority no-comment))
+                    (require 'org-outline)
+                    (declare-function org-get-heading "org-outline" (&optional no-tags no-todo no-priority no-comment))
 		    (message "Clock adjusted in %s for heading: %s"
 			     (file-name-nondirectory (buffer-file-name))
 			     (org-get-heading t t)))))))))

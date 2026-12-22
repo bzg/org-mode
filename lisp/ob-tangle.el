@@ -34,6 +34,7 @@
 (require 'org-src)
 (require 'org-macs)
 (require 'ol)
+(require 'ob-core)
 
 (declare-function make-directory "files" (dir &optional parents))
 (declare-function org-at-heading-p "org" (&optional ignored))

@@ -27,8 +27,8 @@
 (org-assert-version)
 
 (require 'org-element)
-(require 'org-property)
 (require 'ol-core)
+(require 'org-outline)
 
 
 ;;; Customization
@@ -287,6 +287,8 @@ according to the value of `org-display-remote-inline-images'."
   ;; Apply `org-image-actual-width' specifications.
   ;; Support subtree-level property "ORG-IMAGE-ACTUAL-WIDTH" specified
   ;; width.
+  (require 'org-property)
+  (declare-function org-property-or-variable-value "org-property" (var &optional inherit))
   (let ((org-image-actual-width (org-property-or-variable-value 'org-image-actual-width)))
     (cond
      ((eq org-image-actual-width t) nil)

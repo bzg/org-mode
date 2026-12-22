@@ -26,9 +26,9 @@
 
 (require 'org-priority)
 (require 'org-agenda-global)
-(require 'org-property)
 (require 'org-duration)
 (require 'org-read-date)
+(require 'org-outline)
 
 ;;; Customizations
 

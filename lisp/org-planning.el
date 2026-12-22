@@ -28,7 +28,6 @@
 (org-assert-version)
 
 (require 'org-move)
-(require 'org-property)
 (require 'org-log-note)
 (require 'org-map)
 (require 'org-mode-common)

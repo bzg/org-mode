@@ -23,16 +23,16 @@
 
 ;;; Code:
 
-(require 'org-property)
 (require 'org-fold-core)
+(require 'org-element)
+(require 'org-element-timestamp)
+(require 'org-move)
+(require 'org-indent-static)
+(require 'org-time)
+(require 'org-property)
 
-(defvar org-log-post-message)
-(defvar org-log-note-purpose)
 (defvar org-log-note-how nil)
-(defvar org-log-note-extra)
 (defvar org-log-setup nil)
-
-(defvar org-inhibit-startup)
 
 (defcustom org-log-buffer-setup-hook nil
   "Hook that is run after an Org log buffer is created."

@@ -43,8 +43,9 @@
 (require 'org-macs)
 (org-assert-version)
 
-(require 'ob)
 (require 'org-macs)
+(require 'ob)
+(require 'org-time)
 
 (declare-function gnuplot-mode "ext:gnuplot-mode" ())
 (declare-function gnuplot-send-string-to-gnuplot "ext:gnuplot-mode" (str txt))

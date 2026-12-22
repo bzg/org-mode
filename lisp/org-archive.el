@@ -32,7 +32,6 @@
 (org-assert-version)
 
 (require 'cl-lib)
-(require 'org-property)
 (require 'org-mode-common)
 (require 'org-map)
 (require 'org-edit-structure)
