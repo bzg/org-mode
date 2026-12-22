@@ -998,14 +998,6 @@ This regular expression matches these groups:
 1 : the priority cookie, e.g. \"[#A]\"
 2 : the value of the priority cookie, e.g. \"A\".")
 
-(defun org-priority-valid-cookie-string-p (priority)
-  "Return t if the PRIORITY is a valid priority cookie, nil otherwise."
-  (cond
-   ((stringp priority)
-    (let ((case-fold-search nil)) ;; Force case-sensitive match
-      ;; (and ... t) to force explicit t/nil
-      (and (string-match-p org-priority-regexp priority) t)))))
-
 (defun org-priority-valid-value-p (priority &optional ignore-user-bounds)
   "Return t if the PRIORITY is a valid priority value (0-64, A-Z), nil otherwise.
 Also validate that the priority value is within the current bounds of
