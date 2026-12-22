@@ -1256,6 +1256,7 @@ Return t if a code block was found at point, nil otherwise."
 	 (when outside-position (goto-char outside-position)))
        t)))
 
+;;;###autoload
 (defun org-babel-do-key-sequence-in-edit-buffer (key)
   "Read key sequence KEY and execute the command in edit buffer.
 Enter a key sequence to be executed in the language major-mode
@@ -2145,6 +2146,7 @@ With optional prefix argument ARG, jump backward ARG many source blocks."
       (push-mark (match-end 5) nil t)
       (goto-char (match-beginning 5)))))
 
+;;;###autoload
 (defun org-babel-demarcate-block (&optional arg)
   "Wrap or split the code in an active region or at point.
 
@@ -2898,6 +2900,7 @@ Leading white space is trimmed."
 		   (skip-chars-backward " \t\n")
 		   (point)))))))))
 
+;;;###autoload
 (defun org-babel-remove-result-one-or-many (arg)
   "Remove the result of the current source block.
 If called with prefix argument ARG, remove all result blocks in the

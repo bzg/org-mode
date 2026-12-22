@@ -51,6 +51,7 @@ block being called.  Header arguments defined in this variable
 take precedence over these.  It is useful for properties that
 should not be inherited from a source block.")
 
+;;;###autoload
 (defun org-babel-lob-ingest (&optional file)
   "Add all named source blocks defined in FILE to `org-babel-library-of-babel'."
   (interactive "fFile: ")
