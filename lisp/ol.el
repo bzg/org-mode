@@ -40,6 +40,8 @@
 (require 'org-mark-ring)
 (require 'org-src)
 (require 'org-property)
+(require 'org-fold)
+(require 'org-cycle)
 
 (require 'calendar)
 (require 'map)
