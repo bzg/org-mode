@@ -908,7 +908,19 @@ Unlike to `use-region-p', this function also checks
   "Is ARG a member of `buffer-invisibility-spec'?"
   (when (consp buffer-invisibility-spec)
     (member arg buffer-invisibility-spec)))
-(make-obsolete-variable 'org-in-invisibility-spec-p "no longer used" "10.0")
+(make-obsolete 'org-in-invisibility-spec-p "no longer used" "10.0")
+
+(defun org-export-get-parent-headline (blob)
+  "Return BLOB parent headline or nil.
+BLOB is the element or object being considered."
+  (org-element-lineage blob 'headline))
+(make-obsolete 'org-export-get-parent-headline "no longer used" "10.0")
+
+(defun org-export-get-parent-table (object)
+  "Return OBJECT parent table or nil.
+OBJECT is either a `table-cell' or `table-element' type object."
+  (org-element-lineage object 'table))
+(make-obsolete 'org-export-get-parent-table "no longer used" "10.0")
 
 ;;;; Obsolete advices
 
