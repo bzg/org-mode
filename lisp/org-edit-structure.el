@@ -30,7 +30,6 @@
 (require 'org-fold)
 (require 'org-element)
 (require 'org-move)
-(require 'org-tags)
 (require 'org-map)
 
 (require 'org-edit-structure-common)

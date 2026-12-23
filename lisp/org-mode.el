@@ -32,6 +32,7 @@
 (require 'org-element)
 (require 'org-mode-common)
 (require 'org-tags-common)
+(require 'org-tags-core)
 (require 'org-macro)
 (require 'org-font-lock)
 
@@ -398,16 +399,11 @@ related expressions."
 	     org-tag-persistent-alist
 	     (let ((tags (org-element-property :TAGS org-data)))
 	       (if tags
-                   (progn
-                     (require 'org-tags)
-                     (declare-function org-tag-string-to-alist "org-tags" (s))
-		     (org-tag-string-to-alist
-		      (mapconcat #'identity tags "\n")))
+		   (org-tag-string-to-alist
+		    (mapconcat #'identity tags "\n"))
 		 org-tag-alist))))
       ;; Used for tag completion.
       (when org-current-tag-alist
-        (require 'org-tags)
-        (declare-function org-tag-alist-to-groups "org-tags" (alist))
         (setq org-tag-groups-alist
 	      (org-tag-alist-to-groups org-current-tag-alist)))
       (unless tags-only

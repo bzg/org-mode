@@ -39,6 +39,7 @@
 (require 'org-todo)
 (require 'org-element)
 (require 'org-mode-common)
+(require 'org-tags)
 
 (declare-function org-datetree-find-date-create "org-datetree" (date &optional keep-restriction))
 (declare-function org-inlinetask-remove-END-maybe "org-inlinetask" ())

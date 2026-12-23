@@ -41,6 +41,7 @@
 (require 'org-element-timestamp)
 (require 'org-mode-common)
 (require 'org-property)
+(require 'org-tags-core)
 
 (declare-function org-babel-combine-header-arg-lists "ob-core" (original &rest others))
 (declare-function org-babel-get-src-block-info "ob-core" (&optional no-eval datum))

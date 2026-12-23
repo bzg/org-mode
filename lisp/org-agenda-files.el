@@ -30,7 +30,6 @@
 (require 'org-macs)
 (require 'org-element-context)
 (require 'org-mode-common)
-(require 'org-tags)
 (require 'org-mode)
 
 ;;; Customizing files managed by Org mode

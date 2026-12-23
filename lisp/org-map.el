@@ -30,7 +30,6 @@
 (require 'org-macs)
 (require 'org-move)
 (require 'org-element)
-(require 'org-tags)
 (require 'org-agenda-files)
 (require 'org-agenda-search)
 (require 'org-narrow)
