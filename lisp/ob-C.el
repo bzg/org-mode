@@ -39,7 +39,7 @@
 (require 'cc-mode)
 (require 'ob)
 (require 'org-macs)
-(require 'org-property)
+(require 'org-property-core)
 
 
 (defvar org-babel-tangle-lang-exts)
@@ -146,7 +146,7 @@ This function should only be called by `org-babel-execute:C' or
 			   (if (listp flags) flags (list flags)) " "))
 	 (libs (org-babel-read
 		(or (cdr (assq :libs params))
-		    (org-entry-get nil "libs" t))
+		    (org-entry-get-with-inheritance "libs"))
 		nil))
 	 (libs (mapconcat #'identity
 			  (if (listp libs) libs (list libs))
@@ -282,7 +282,7 @@ This function should only be called by `org-babel-execute:C' or
 	(colnames (cdr (assq :colname-names params)))
 	(main-p (not (string= (cdr (assq :main params)) "no")))
 	(imports (or (cdr (assq :imports params))
-		     (org-babel-read (org-entry-get nil "imports" t)))))
+		     (org-babel-read (org-entry-get-with-inheritance "imports")))))
     (when (stringp imports)
       (setq imports (split-string imports)))
     (setq imports (append imports '("std.stdio" "std.conv")))

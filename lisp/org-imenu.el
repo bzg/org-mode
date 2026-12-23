@@ -28,7 +28,7 @@
 
 (require 'org-fold)
 (require 'org-element)
-(require 'org-property)
+(require 'org-outline)
 
 (defgroup org-imenu-and-speedbar nil
   "Options concerning imenu and speedbar in Org mode."

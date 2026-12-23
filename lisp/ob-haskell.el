@@ -45,7 +45,7 @@
 (require 'org-macs)
 (require 'org-element)
 (require 'ob)
-(require 'org-property)
+(require 'org-property-core)
 (require 'comint)
 
 (declare-function haskell-mode "ext:haskell-mode" ())
@@ -120,7 +120,7 @@ This function should only be called by `org-babel-execute:haskell'."
 			   " "))
          (libs (org-babel-read
 	        (or (cdr (assq :libs params))
-	            (org-entry-get nil "libs" t))
+	            (org-entry-get-with-inheritance "libs"))
 	        nil))
          (libs (mapconcat #'identity
 		          (if (listp libs) libs (list libs))

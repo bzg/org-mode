@@ -32,10 +32,10 @@
 (org-assert-version)
 
 (require 'ob)
-(require 'org-property)
 (require 'org-macs)
 (require 'cc-mode)
 (require 'cl-lib)
+(require 'org-property-core)
 
 (defvar org-babel-tangle-lang-exts)
 (add-to-list 'org-babel-tangle-lang-exts '("fortran" . "F90"))
@@ -87,10 +87,10 @@ This function is called by `org-babel-execute-src-block'."
         (epilogue (cdr (assq :epilogue params)))
         (main-p (not (string= (cdr (assq :main params)) "no")))
         (includes (or (cdr (assq :includes params))
-                      (org-babel-read (org-entry-get nil "includes" t))))
+                      (org-babel-read (org-entry-get-with-inheritance "includes"))))
         (defines (org-babel-read
                   (or (cdr (assq :defines params))
-                      (org-babel-read (org-entry-get nil "defines" t))))))
+                      (org-babel-read (org-entry-get-with-inheritance "defines"))))))
     (mapconcat #'identity
 	       (delq nil
 		(list

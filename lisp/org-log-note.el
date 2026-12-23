@@ -29,7 +29,7 @@
 (require 'org-move)
 (require 'org-indent-static)
 (require 'org-time)
-(require 'org-property)
+(require 'org-property-core)
 
 (defvar org-log-note-how nil)
 (defvar org-log-setup nil)
@@ -168,7 +168,7 @@ are matched against file names, and values."
 This is the value of `org-log-into-drawer'.  However, if the
 current entry has or inherits a LOG_INTO_DRAWER property, it will
 be used instead of the default value."
-  (let ((p (org-entry-get nil "LOG_INTO_DRAWER" 'inherit t)))
+  (let ((p (org-entry-get-with-inheritance "LOG_INTO_DRAWER" t)))
     (cond ((equal p "nil") nil)
 	  ((equal p "t") "LOGBOOK")
 	  ((stringp p) p)
