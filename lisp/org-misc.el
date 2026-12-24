@@ -303,6 +303,7 @@ days in order to avoid rounding problems."
 	   (insert " " (format fh h m))))
        (when align
          (require 'org-table-align)
+         (declare-function org-table-align "org-table-align" ())
          (org-table-align))
        (message "Time difference inserted")))))
 
@@ -369,8 +370,10 @@ this numeric value."
       (insert (calc-eval (concat (number-to-string inc) "+" nap))))
     (when (org-at-table-p)
       (require 'org-table-align)
+      (declare-function org-table-align "org-table-align" ())
       (org-table-align)
       (require 'org-table-move)
+      (declare-function org-table-end-of-field "org-table-move" (n))
       (org-table-end-of-field 1))))
 
 ;;;###autoload
@@ -420,6 +423,7 @@ numbers are added as such.
 If NLAST is a number, only the NLAST fields will actually be summed."
   (interactive nil org-mode)
   (require 'org-table-core)
+  (declare-function org-table-current-column "org-table-core" ())
   (require 'org-table-edit)
   (defvar org-table-clip)
   (save-excursion
