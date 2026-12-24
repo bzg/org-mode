@@ -74,12 +74,10 @@
 (org-assert-version)
 
 (require 'org-element-ast)
-(require 'org-refile)
 (require 'ol)
 (require 'org-narrow)
 
 (declare-function message-make-fqdn "message" ())
-(declare-function org-goto-location "org-goto" (&optional _buf help))
 
 ;;; Customization
 
@@ -369,6 +367,10 @@ TARGETS may be a setting for `org-refile-targets' to define
 eligible headlines.  When omitted, all headlines in the current
 file are eligible.  This function returns the ID of the entry.
 If necessary, the ID is created."
+  (require 'org-refile)
+  (defvar org-refile-use-outline-path)
+  (defvar org-refile-target-verify-function)
+  (declare-function org-refile-get-location "org-refile" (&optional prompt default-buffer new-nodes))
   (let* ((org-refile-targets (or targets '((nil . t))))
 	 (org-refile-use-outline-path
 	  (if (caar org-refile-targets) 'file t))

@@ -86,6 +86,7 @@
 (require 'tabulated-list)
 (require 'org-src)
 (require 'ox-backend)
+(require 'org-map)
 
 
 ;;; Internal Variables
