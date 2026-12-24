@@ -32,7 +32,7 @@
 (org-assert-version)
 
 (require 'org-element-context)
-(require 'org-edit-structure)
+(require 'org-edit-structure-common)
 (require 'org-time)
 (require 'org-table-move)
 (require 'org-table-fold)
