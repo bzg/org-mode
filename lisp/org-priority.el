@@ -30,8 +30,6 @@
 (require 'org-element)
 (require 'org-move)
 
-(defvar org-todo-line-regexp)
-
 (defgroup org-priorities nil
   "Priorities in Org mode."
   :tag "Org Priorities"
@@ -183,7 +181,7 @@ interactive prompt, it will automatically be converted to uppercase."
 	      (insert org-priority-prefix new-value-string org-priority-suffix " "))))
         ;; In org-tags.el
 	(when (bound-and-true-p org-auto-align-tags)
-          (declare-function org-align-tags "org-tags.el" (&optional all))
+          (declare-function org-align-tags "org-tags" (&optional all))
           (org-align-tags)))
       (if remove
 	  (message "Priority removed")
