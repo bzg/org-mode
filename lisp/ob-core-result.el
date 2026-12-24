@@ -836,6 +836,18 @@ will remain visible."
         (overlay-put ov2 'invisible 'org-babel-hide-hash)
         (overlay-put ov1 'babel-hash hash)))))
 
+;;;###autoload
+(defun org-babel-hash-at-point (&optional point)
+  "Return the value of the hash at POINT.
+\\<org-mode-map>\
+The hash is also added as the last element of the kill ring.
+This can be called with `\\[org-ctrl-c-ctrl-c]'."
+  (interactive nil org-mode)
+  (let ((hash (car (delq nil (mapcar
+			    (lambda (ol) (overlay-get ol 'babel-hash))
+                            (overlays-at (or point (point))))))))
+    (when hash (kill-new hash) (message hash))))
+
 (defun org-babel-hide-all-hashes ()
   "Hide the hash in the current buffer.
 Only the initial `org-babel-hash-show' characters of each hash
