@@ -117,6 +117,9 @@ With optional prefix argument ARG, jump backward ARG many source blocks."
   (interactive "p" org-mode)
   (org-previous-block arg org-babel-src-block-regexp))
 
+(defvar org-babel-results-buffer-name "*Org Babel Results*"
+  "The buffer name of Org Babel evaluate results.")
+
 ;;;###autoload
 (defun org-babel-open-src-block-result (&optional re-run)
   "Open results of source block at point.
