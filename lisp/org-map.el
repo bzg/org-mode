@@ -30,6 +30,7 @@
 (require 'org-macs)
 (require 'org-element)
 (require 'org-agenda-search)
+(require 'org-tags)
 
 (defun org-map-tree (fun)
   "Call FUN for every heading underneath the current one."

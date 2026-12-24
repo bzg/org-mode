@@ -107,6 +107,7 @@ FULL is given."
 
 ;;; Pre-load selected Org modules
 
+;;;###autoload
 (defun org-require-autoloaded-modules ()
   (interactive)
   (mapc #'require

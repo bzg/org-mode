@@ -26,8 +26,6 @@
 (require 'org-macs)
 (org-assert-version)
 
-(require 'org-load)
-
 (require 'pcomplete)
 (require 'org-element)
 (require 'org-mode-common)
@@ -35,6 +33,7 @@
 (require 'org-tags-core)
 (require 'org-macro)
 (require 'org-font-lock)
+(require 'org-cycle)
 
 (defvar org-enforce-todo-dependencies)
 (defvar org-enforce-todo-checkbox-dependencies)
@@ -791,6 +790,7 @@ can be exported as a structured ASCII or HTML file.
 The following commands are available:
 
 \\{org-mode-map}"
+  (require 'org-load)
   (setq-local org-mode-loading t)
   ;; Force tab width - indentation is significant in lists, so we need
   ;; to make sure that it is consistent across configurations.

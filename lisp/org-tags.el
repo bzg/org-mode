@@ -238,6 +238,8 @@ Support for group tags is controlled by the option
   (setq org-group-tags (not org-group-tags))
   (cond ((and (derived-mode-p 'org-agenda-mode)
 	      org-group-tags)
+         (require 'org-agenda)
+         (declare-function org-agenda-redo "org-agenda" (&optional all))
 	 (org-agenda-redo))
 	((derived-mode-p 'org-mode)
 	 (let ((org-inhibit-startup t)) (org-mode))))
@@ -444,6 +446,8 @@ in Lisp code use `org-set-tags' instead."
       (let ((cl (if (eq org-loop-over-headlines-in-active-region 'start-level)
 		    'region-start-level 'region))
             org-loop-over-headlines-in-active-region) ;  hint: infinite recursion.
+        (require 'org-map)
+        (declare-function org-map-entries "org-map" (func &optional match scope &rest skip))
 	(org-map-entries
 	 #'org-set-tags-command
 	 nil cl
@@ -597,7 +601,13 @@ This works in the agenda, and also in an Org buffer."
 		     (setq cnt (1+ cnt))
 		     (org-toggle-tag tag (if off 'off 'on))
 		     (setq newhead (org-get-heading)))))
-	       (and agendap (org-agenda-change-all-lines newhead m))))
+	       (and agendap
+                    (progn
+                      (require 'org-agenda)
+                      (declare-function
+                       org-agenda-change-all-lines "org-agenda"
+                       (newhead hdmarker &optional fixface just-this))
+                      (org-agenda-change-all-lines newhead m)))))
     (message "Tag :%s: %s in %d headings" tag (if off "removed" "set") cnt)))
 
 (defun org-tags-completion-function (string _predicate &optional flag)

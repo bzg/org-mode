@@ -116,6 +116,8 @@ overwritten, and the table is not marked as requiring realignment."
      (not (use-region-p))
      (org-at-table-p)
      (progn
+       (require 'org-table-edit)
+       (defvar org-table-auto-blank-field)
        ;; Check if we blank the field, and if that triggers align.
        (and org-table-auto-blank-field
 	    (memq last-command

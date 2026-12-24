@@ -69,6 +69,7 @@
 (require 'org-macs)
 (org-assert-version)
 
+(require 'org-load)
 (require 'org-mode)
 
 (defgroup org nil

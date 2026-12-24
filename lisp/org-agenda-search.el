@@ -32,8 +32,11 @@
 (require 'org-faces)
 (require 'org-property-core)
 (require 'org-tags-core)
+(require 'org-property)
+
 (defvar org-agenda-show-log-scoped) ;; FIXME: in future org-agenda-mode.el
 (defvar org-agenda-archives-mode)
+
 
 ;;; FIXME:
 ;;; Customization that really belongs to org-agenda-line-format, but

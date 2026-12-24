@@ -31,8 +31,8 @@
 (require 'org-element)
 (require 'org-move)
 (require 'org-map)
-
 (require 'org-edit-structure-common)
+(require 'org-tags)
 
 (declare-function org-clock-sum "org-clock")
 (declare-function org-clocking-buffer "org-clock" ())

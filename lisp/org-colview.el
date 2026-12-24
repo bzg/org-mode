@@ -41,6 +41,8 @@
 (require 'org-todo)
 (require 'org-planning)
 (require 'org-table-align)
+(require 'org-tags)
+(require 'ol)
 
 (declare-function org-agenda-redo "org-agenda" (&optional all))
 (declare-function org-agenda-do-context-action "org-agenda" ())
