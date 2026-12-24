@@ -39,6 +39,7 @@
 (require 'org-footnote)
 (require 'org-table-core)
 (require 'org-time)
+(require 'org-fold-core)
 
 (defgroup org-appearance nil
   "Settings for Org mode appearance."
@@ -1137,18 +1138,18 @@ highlighting was done, nil otherwise."
 (defun org-activate-folds (limit)
   "Arrange trailing newlines after folds to inherit face before the fold."
   (let ((next-unfolded-newline (search-forward "\n" limit 'move)))
-    (while (and next-unfolded-newline (org-fold-folded-p) (not (eobp)))
+    (while (and next-unfolded-newline (org-fold-core-folded-p) (not (eobp)))
       (goto-char (org-fold-core-next-visibility-change nil limit))
       (setq next-unfolded-newline (search-forward "\n" limit 'move)))
     (when next-unfolded-newline
       (org-with-wide-buffer
        (when (and (> (match-beginning 0) (point-min))
-                  (org-fold-folded-p (1- (match-beginning 0))))
+                  (org-fold-core-folded-p (1- (match-beginning 0))))
          (put-text-property
           (match-beginning 0) (match-end 0)
           'face
           (get-text-property
-           (org-fold-previous-visibility-change
+           (org-fold-core-previous-visibility-change
             (1- (match-beginning 0)))
            'face)))
        t))))

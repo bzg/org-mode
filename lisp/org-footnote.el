@@ -39,7 +39,6 @@
 (require 'org-element)
 (require 'org-element-context)
 (require 'org-move)
-(require 'org-fold)
 
 
 ;;;; Constants
@@ -501,6 +500,8 @@ value if point was successfully moved."
     (goto-char def-start)
     (looking-at (format "\\[fn:%s[]:]" (regexp-quote label)))
     (goto-char (match-end 0))
+    (require 'org-fold)
+    (declare-function org-fold-show-context "org-fold" (&optional key))
     (org-fold-show-context 'link-search)
     (when (derived-mode-p 'org-mode)
       (message "%s" (substitute-command-keys
