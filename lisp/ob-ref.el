@@ -56,19 +56,7 @@
 (require 'ob-core)
 (require 'org-macs)
 (require 'cl-lib)
-
-(declare-function org-babel-lob-get-info "ob-lob" (&optional datum no-eval))
-(declare-function org-element-at-point "org-element" (&optional pom cached-only))
-(declare-function org-element-property "org-element-ast" (property node))
-(declare-function org-element-post-affiliated "org-element" (node))
-(declare-function org-element-type "org-element-ast" (node &optional anonymous))
-(declare-function org-end-of-meta-data "org" (&optional full))
-(declare-function org-find-property "org" (property &optional value))
-(declare-function org-id-find-id-file "org-id" (id))
-(declare-function org-id-find-id-in-file "org-id" (id file &optional markerp))
-(declare-function org-in-commented-heading-p "org" (&optional no-inheritance element))
-(declare-function org-narrow-to-subtree "org" (&optional element))
-(declare-function org-fold-show-context "org-fold" (&optional key))
+(require 'org-id-search)
 
 (defun org-babel-ref-parse (assignment)
   "Parse a variable ASSIGNMENT in a header argument.
