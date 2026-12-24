@@ -115,11 +115,11 @@
 (require 'cl-lib)
 (require 'org-compat)
 (require 'org-macs)
-(require 'ol-core)
+(require 'ol)
 (require 'org-indent-static)
 (require 'org-tags)
 (require 'org-edit-structure)
-(require 'org-id)
+(require 'org-id-search)
 (require 'org-open-at-point)
 (require 'org-property)
 
