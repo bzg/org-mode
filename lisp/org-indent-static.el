@@ -104,7 +104,6 @@ Optional argument ELEMENT contains element at BEG."
         (or (org-at-heading-p)
             (org--at-headline-data-p)))))))
 
-(defvar org-element-greater-elements)
 (defun org--get-expected-indentation (element contentsp)
   "Expected indentation column for current line, according to ELEMENT.
 ELEMENT is an element containing point.  CONTENTSP is non-nil
@@ -242,7 +241,6 @@ Alignment is done according to `org-property-format', which see."
         (delete-region (match-beginning 0) (match-end 0))
         (insert-and-inherit newtext)))))
 
-(defvar org-src-content-indentation) ; org-element.el
 ;;;###autoload
 (defun org-indent-line ()
   "Indent line depending on context.

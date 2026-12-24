@@ -869,6 +869,8 @@ Otherwise, return a user error."
     (pcase (org-element-type element)
       (`src-block
        (if (not arg) (org-edit-src-code)
+         (require 'ob-core)
+         (declare-function org-babel-get-src-block-info "ob-core" (&optional no-eval datum))
 	 (let* ((info (org-babel-get-src-block-info))
 		(lang (nth 0 info))
 		(params (nth 2 info))
@@ -1017,6 +1019,9 @@ This command does many different things, depending on context:
       ;; a block and then if it is at a blank line.
       (pcase type
 	((or `inline-src-block `src-block)
+         (require 'ob-core)
+         (defvar org-babel-no-eval-on-ctrl-c-ctrl-c)
+         (declare-function org-babel-eval-wipe-error-buffer "ob-core" ())
 	 (unless org-babel-no-eval-on-ctrl-c-ctrl-c
 	   (org-babel-eval-wipe-error-buffer)
 	   (org-babel-execute-src-block

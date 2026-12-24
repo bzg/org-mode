@@ -36,6 +36,7 @@
 (require 'org-compat)
 (require 'org-cycle)
 (require 'org-table-align)
+(require 'org-property-core)
 (require 'ob-core-read)
 (require 'ob-core-result)
 

@@ -38,7 +38,6 @@
 (require 'org-macs)
 (require 'org-keys)
 (require 'sh-script)
-(require 'ob-core)
 
 (declare-function org--get-expected-indentation "org-indent-static" (element contentsp))
 
@@ -689,7 +688,7 @@ Return t if a code block was found at point, nil otherwise."
 		   (org-element-post-affiliated element))
 		(point-marker)))
 	  (org-src-window-setup 'switch-invisibly))
-     (when (and (org-babel-where-is-src-block-head element)
+     (when (and (org-element-type-p element 'src-block)
 		(condition-case nil
                     (org-edit-src-code)
                   (t
