@@ -32,7 +32,7 @@
 (require 'org-element-context)
 (require 'org-tags-common)
 (require 'org-tags-core)
-(require 'org-agenda-global)
+(require 'org-agenda-common)
 (require 'org-agenda-files)
 (require 'org-mode)
 (require 'org-outline)

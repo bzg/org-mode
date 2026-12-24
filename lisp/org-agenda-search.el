@@ -26,7 +26,7 @@
 
 (require 'org-element-context)
 (require 'org-mode-common)
-(require 'org-agenda-global)
+(require 'org-agenda-common)
 (require 'org-agenda-files)
 (require 'org-agenda-line-format)
 (require 'org-faces)

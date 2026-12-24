@@ -25,7 +25,7 @@
 ;;; Code:
 
 (require 'org-priority)
-(require 'org-agenda-global)
+(require 'org-agenda-common)
 (require 'org-duration)
 (require 'org-read-date)
 (require 'org-outline)
