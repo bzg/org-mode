@@ -39,60 +39,19 @@
 (require 'ob-core-read)
 (require 'ob-core-result)
 
-(declare-function org-table-convert-region "org-table-export" (beg0 end0 &optional separator))
-(declare-function orgtbl-to-orgtbl "org-table-export" (table params))
-(declare-function orgtbl-to-generic "org-table-export" (table params))
-
 (defconst org-babel-exeext
   (if (memq system-type '(windows-nt cygwin))
       ".exe"
     nil))
 
 (defvar org-babel-library-of-babel)
-(defvar org-src-content-indentation)
-(defvar org-link-file-path-type)
-(defvar org-src-lang-modes)
 (defvar org-babel-tangle-uncomment-comments)
-(defvar org-src-window-setup)
 
-(declare-function org-attach-dir "org-attach" (&optional create-if-not-exists-p no-fs-check))
-(declare-function org-babel-lob-execute-maybe "ob-lob" ())
 (declare-function org-babel-ref-goto-headline-id "ob-ref" (id))
 (declare-function org-babel-ref-headline-body "ob-ref" ())
 (declare-function org-babel-ref-parse "ob-ref" (assignment))
 (declare-function org-babel-ref-resolve "ob-ref" (ref))
 (declare-function org-babel-tangle-comment-links "ob-tangle" (&optional info))
-(declare-function org-current-level "org" ())
-(declare-function org-edit-src-code "org-src" (&optional code edit-buffer-name))
-(declare-function org-edit-src-exit "org-src"  ())
-(declare-function org-src-preserve-indentation-p "org-src" (&optional node))
-(declare-function org-element-at-point "org-element" (&optional pom cached-only))
-(declare-function org-element-context "org-element" (&optional element))
-(declare-function org-element-normalize-string "org-element" (s &optional keep-newlines))
-(declare-function org-element-property "org-element-ast" (property node))
-(declare-function org-element-begin "org-element" (node))
-(declare-function org-element-end "org-element" (node))
-(declare-function org-element-post-affiliated "org-element" (node))
-(declare-function org-element-contents-begin "org-element" (node))
-(declare-function org-element-contents-end "org-element" (node))
-(declare-function org-element-parent "org-element-ast" (node))
-(declare-function org-element-type "org-element-ast" (node &optional anonymous))
-(declare-function org-element-type-p "org-element-ast" (node &optional types))
-(declare-function org-element-interpret-data "org-element" (data))
-(declare-function org-entry-get "org" (pom property &optional inherit literal-nil))
-(declare-function org-escape-code-in-region "org-src" (beg end))
-(declare-function org-forward-heading-same-level "org" (arg &optional invisible-ok))
-(declare-function org-in-commented-heading-p "org" (&optional no-inheritance element))
-(declare-function org-indent-block "org" ())
-(declare-function org-indent-line "org" ())
-(declare-function org-list-to-lisp "org-list" (&optional delete))
-(declare-function org-list-to-org "org-list" (list &optional params))
-(declare-function org-macro-escape-arguments "org-macro" (&rest args))
-(declare-function org-mark-ring-push "org" (&optional pos buffer))
-(declare-function org-narrow-to-subtree "org" (&optional element))
-(declare-function org-next-block "org" (arg &optional backward block-regexp))
-(declare-function org-open-at-point "org" (&optional arg))
-(declare-function org-previous-block "org" (arg &optional block-regexp))
 (declare-function org-src-coderef-format "org-src" (&optional element))
 (declare-function org-src-coderef-regexp "org-src" (fmt &optional label))
 (declare-function org-src-get-lang-mode "org-src" (lang))
@@ -1072,12 +1031,12 @@ specified in the properties of the current outline entry."
      ;; Header arguments specified with the header-args property at
      ;; point of call.
      (org-babel-parse-header-arguments
-      (org-entry-get (point) "header-args" 'inherit)
+      (org-entry-get-with-inheritance "header-args")
       no-eval)
      ;; Language-specific header arguments at point of call.
      (and lang
 	  (org-babel-parse-header-arguments
-	   (org-entry-get (point) (concat "header-args:" lang) 'inherit)
+	   (org-entry-get-with-inheritance (concat "header-args:" lang))
 	   no-eval)))))
 
 (defun org-babel-balanced-split (string alts)
