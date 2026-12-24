@@ -41,21 +41,15 @@
 (require 'org-table-move)
 (require 'ol)
 (require 'cal-iso)
-(declare-function org-add-archive-files "org-archive")
 
 
-(declare-function notifications-notify "notifications" (&rest params))
 (declare-function org-inlinetask-at-task-p "org-inlinetask" ())
 (declare-function org-inlinetask-goto-beginning "org-inlinetask" ())
 (declare-function org-inlinetask-goto-end "org-inlinetask" ())
 (declare-function org-inlinetask-in-task-p "org-inlinetask" ())
-(declare-function w32-notification-notify "w32fns.c" (&rest params))
-(declare-function w32-notification-close "w32fns.c" (&rest params))
 (declare-function dbus-list-activatable-names "dbus" (&optional bus))
 (declare-function dbus-call-method "dbus" (bus service path interface method &rest args))
 (declare-function dbus-get-property "dbus" (bus service path interface property))
-(declare-function haiku-notifications-notify "haikuselect.c")
-(declare-function android-notifications-notify "androidselect.c")
 
 (defvar org-frame-title-format-backup nil)
 
@@ -995,7 +989,8 @@ use libnotify if available, or fall back on a message."
                                        ;; Low urgency notifications
                                        ;; are by default hidden.
                                        :urgency 'normal))
-	((fboundp 'w32-notification-notify)
+	((and (fboundp 'w32-notification-notify)
+              (fboundp 'w32-notification-close))
 	 (let ((id (w32-notification-notify
 		    :title "Org mode message"
 		    :body notification
