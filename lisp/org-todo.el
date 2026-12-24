@@ -27,14 +27,11 @@
 (require 'org-macs)
 (org-assert-version)
 
-(declare-function org-agenda-todo-yesterday "org-agenda")
 (require 'org-time)
 (require 'org-compat)
 (require 'org-mode-common)
 (require 'org-map)
 (require 'org-log-note)
-(declare-function org-clock-out-if-current "org-clock")
-(require 'org-time)
 (require 'org-planning)
 
 (defvar org-inhibit-logging nil)        ; Dynamically-scoped param.
@@ -306,7 +303,10 @@ nil or a string to be used for the todo mark." )
   "Like `org-todo' but the time of change will be 23:59 of yesterday."
   (interactive "P" org-mode org-agenda-mode)
   (if (eq major-mode 'org-agenda-mode)
-      (org-agenda-todo-yesterday arg)
+      (progn
+        (require 'org-agenda)
+        (declare-function org-agenda-todo-yesterday "org-agenda")
+        (org-agenda-todo-yesterday arg))
     (let* ((org-use-effective-time t)
 	   (hour (decoded-time-hour (decode-time (org-current-time))))
 	   (org-extend-today-until (1+ hour)))
@@ -710,6 +710,8 @@ When called through Elisp, arg is also interpreted in the following way:
 	    (when org-provide-todo-statistics
 	      (org-update-parent-todo-statistics))
 	    (when (bound-and-true-p org-clock-out-when-done)
+              (require 'org-clock)
+              (declare-function org-clock-out-if-current "org-clock")
 	      (org-clock-out-if-current))
             (save-excursion
 	      (run-hooks 'org-after-todo-state-change-hook))
