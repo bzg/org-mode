@@ -183,6 +183,18 @@ no match, the marker will point nowhere.
 Note that also `org-entry-get' calls this function, if the INHERIT flag
 is set.")
 
+(defun org-entry-get--local (property &optional literal-nil epom)
+  "Get local value of PROPERTY of entry or content at EPOM.
+EPOM can be a point, marker, or syntax node.
+If the value found is \"nil\", return nil to show that the property
+should be considered as undefined (this is the meaning of nil here).
+However, if LITERAL-NIL is set, return the string value \"nil\" instead."
+  (let* ((local (org--property-local-values property literal-nil epom))
+	 (value (and local (mapconcat #'identity
+                                      (delq nil local)
+                                      (org--property-get-separator property)))))
+    (if literal-nil value (org-not-nil value))))
+
 (defun org-entry-get-with-inheritance (property &optional literal-nil epom)
   "Get PROPERTY of entry or content at EPOM, search higher levels if needed.
 EPOM can be a point, marker, or syntax node.
