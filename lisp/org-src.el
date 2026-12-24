@@ -38,6 +38,7 @@
 (require 'org-macs)
 (require 'org-keys)
 (require 'sh-script)
+(require 'ob-core)
 
 (declare-function org--get-expected-indentation "org-indent-static" (element contentsp))
 
@@ -584,32 +585,6 @@ Leave point in edit buffer."
 	   point-coordinates (point-min) (point-max)))))))
 
 
-;;; Escape contents
-
-(defvar org-element--context-free-escaped-re)
-(defvar org-element--context-free-re)
-
-(defun org-escape-code-in-region (beg end)
-  "Escape lines between BEG and END.
-Escaping happens when a line starts with \"*\", \"#+\", \",*\" or
-\",#+\" by appending a comma to it."
-  (interactive "r")
-  (save-excursion
-    (goto-char end)
-    (while (re-search-backward org-element--context-free-re beg t)
-      (save-excursion (replace-match ",\\1" nil nil nil 1)))))
-
-(defun org-unescape-code-in-region (beg end)
-  "Un-escape lines between BEG and END.
-Un-escaping happens by removing the first comma on lines starting
-with \",*\", \",#+\", \",,*\" and \",,#+\"."
-  (interactive "r")
-  (save-excursion
-    (goto-char end)
-    (while (re-search-backward org-element--context-free-escaped-re beg t)
-      (save-excursion (replace-match "" nil nil nil 1)))))
-
-
 ;;; Org src minor mode
 
 (defvar org-src-mode-map
@@ -697,6 +672,49 @@ INFO should be a list similar in format to the return value of
 
 
 ;;; Public API
+
+;;;###autoload
+(defmacro org-babel-do-in-edit-buffer (&rest body)
+  "Evaluate BODY in edit buffer if there is a code block at point.
+Return t if a code block was found at point, nil otherwise."
+  (declare (debug (body)))
+  `(let* ((element (org-element-at-point))
+	  ;; This function is not supposed to move point.  However,
+	  ;; `org-edit-src-code' always moves point back into the
+	  ;; source block.  It is problematic if the point was before
+	  ;; the code, e.g., on block's opening line.  In this case,
+	  ;; we want to restore this location after executing BODY.
+	  (outside-position
+	   (and (<= (line-beginning-position)
+		   (org-element-post-affiliated element))
+		(point-marker)))
+	  (org-src-window-setup 'switch-invisibly))
+     (when (and (org-babel-where-is-src-block-head element)
+		(condition-case nil
+                    (org-edit-src-code)
+                  (t
+                   (org-edit-src-exit)
+                   (when outside-position (goto-char outside-position))
+                   nil)))
+       (unwind-protect (progn ,@body)
+	 (org-edit-src-exit)
+	 (when outside-position (goto-char outside-position)))
+       t)))
+
+;;;###autoload
+(defun org-babel-do-key-sequence-in-edit-buffer (key)
+  "Read key sequence KEY and execute the command in edit buffer.
+Enter a key sequence to be executed in the language major-mode
+edit buffer.  For example, TAB will alter the contents of the
+Org code block according to the effect of TAB in the language
+major mode buffer.  For languages that support interactive
+sessions, this can be used to send code from the Org buffer
+to the session for evaluation using the native major mode
+evaluation mechanisms."
+  (interactive "kEnter key-sequence to execute in edit buffer: " org-mode)
+  (org-babel-do-in-edit-buffer
+   (call-interactively
+    (key-binding (or key (read-key-sequence nil))))))
 
 (defmacro org-src-do-at-code-block (&rest body)
   "Execute BODY from an edit buffer in the Org mode buffer."

@@ -1072,6 +1072,26 @@ with \",*\", \",#+\", \",,*\" and \",,#+\"."
   (replace-regexp-in-string
    org-element--context-free-escaped-re "" s nil nil 1))
 
+(defun org-escape-code-in-region (beg end)
+  "Escape lines between BEG and END.
+Escaping happens when a line starts with \"*\", \"#+\", \",*\" or
+\",#+\" by appending a comma to it."
+  (interactive "r")
+  (save-excursion
+    (goto-char end)
+    (while (re-search-backward org-element--context-free-re beg t)
+      (save-excursion (replace-match ",\\1" nil nil nil 1)))))
+
+(defun org-unescape-code-in-region (beg end)
+  "Un-escape lines between BEG and END.
+Un-escaping happens by removing the first comma on lines starting
+with \",*\", \",#+\", \",,*\" and \",,#+\"."
+  (interactive "r")
+  (save-excursion
+    (goto-char end)
+    (while (re-search-backward org-element--context-free-escaped-re beg t)
+      (save-excursion (replace-match "" nil nil nil 1)))))
+
 (defvar org-element-paragraph-separate nil
   "Regexp to separate paragraphs in an Org buffer.
 In the case of lines starting with \"#\" and \":\", this regexp
