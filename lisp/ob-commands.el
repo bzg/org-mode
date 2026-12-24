@@ -43,7 +43,7 @@
 (defun org-babel-goto-src-block-head ()
   "Go to the beginning of the current code block."
   (interactive nil org-mode)
-  (let ((head (org-babel-where-is-src-block-head)))
+  (let ((head (org-src-block-head)))
     (if head (goto-char head) (error "Not currently in a code block"))))
 
 ;;;###autoload
@@ -438,7 +438,7 @@ block of the same language as the previous."
   (require 'org-load)
   (defvar org-babel-load-languages)
   (let* ((info (org-babel-get-src-block-info 'no-eval))
-	 (start (org-babel-where-is-src-block-head))
+	 (start (org-src-block-head))
          ;; `start' will be nil when within space lines after src block.
 	 (block (and start (match-string 0)))
          (body-beg (and start (match-beginning 5)))
@@ -678,7 +678,7 @@ a window into the `org-babel-get-src-block-info' function."
   (let ((too-close 2) ;; <- control closeness to report potential match
 	(names (mapcar #'symbol-name org-babel-header-arg-names)))
     (dolist (header (mapcar (lambda (arg) (substring (symbol-name (car arg)) 1))
-			    (and (org-babel-where-is-src-block-head)
+			    (and (org-src-block-head)
 				 (org-babel-parse-header-arguments
 				  (org-no-properties
 				   (match-string 4))))))
@@ -694,7 +694,7 @@ a window into the `org-babel-get-src-block-info' function."
 (defun org-babel-mark-block ()
   "Mark current source block."
   (interactive nil org-mode)
-  (let ((head (org-babel-where-is-src-block-head)))
+  (let ((head (org-src-block-head)))
     (when head
       (save-excursion
         (goto-char head)
