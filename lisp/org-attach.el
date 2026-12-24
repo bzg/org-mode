@@ -40,15 +40,11 @@
 (require 'cl-lib)
 (require 'ol-core)
 (require 'org-id)
+(require 'org-tags)
+(require 'org-property)
 
 (declare-function dired-dwim-target-directory "dired-aux")
 (declare-function dired-get-marked-files "dired" (&optional localp arg filter distinguish-one-marked error))
-(declare-function org-element-property "org-element-ast" (property node))
-(declare-function org-element-begin "org-element" (node))
-(declare-function org-element-end "org-element" (node))
-(declare-function org-element-contents-begin "org-element" (node))
-(declare-function org-element-contents-end "org-element" (node))
-(declare-function org-element-type-p "org-element-ast" (node types))
 (declare-function org-inlinetask-goto-beginning "org-inlinetask" ())
 (declare-function org-inlinetask-in-task-p "org-inlinetask" ())
 

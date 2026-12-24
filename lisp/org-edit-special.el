@@ -38,7 +38,6 @@
 (require 'org-todo)
 (require 'ol)
 (require 'orgtbl-mode)
-(require 'ob-core)
 (declare-function org-clock-timestamps-up "org-clock")
 (declare-function org-clock-timestamps-down "org-clock")
 (declare-function org-columns-quit "org-colview")

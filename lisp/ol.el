@@ -39,19 +39,17 @@
 (require 'org-mode-common)
 (require 'org-mark-ring)
 (require 'org-src)
-(require 'org-property)
 (require 'org-fold)
 (require 'org-cycle)
+(require 'org-property-search)
 
 (require 'calendar)
 (require 'map)
 (require 'seq)
 
-(defvar clean-buffer-list-kill-buffer-names) ; midnight.el
-(defvar org-highlight-links) ; org-font-lock.el
+(declare-function org-entry-get "org-property" (epom property &optional inherit literal-nil))
 
-(declare-function image-flush "image" (spec &optional frame))
-(declare-function org-restart-font-lock "org-font-lock" ())
+(defvar org-highlight-links) ; org-font-lock.el
 
 
 ;;; Customization
@@ -1386,6 +1384,7 @@ PATH is the command to execute, as a string."
 	(message "Executing %s" path)
 	(shell-command path buf)
 	(when (featurep 'midnight)
+          (defvar clean-buffer-list-kill-buffer-names) ; midnight.el
 	  (setq clean-buffer-list-kill-buffer-names
 		(cons (buffer-name buf)
 		      clean-buffer-list-kill-buffer-names))))

@@ -36,7 +36,6 @@
 (require 'cl-lib)
 (require 'org-element)
 (require 'org-element-context)
-(require 'ob-core)
 (require 'org-time)
 (require 'org-table-align)
 (require 'org-table-export)

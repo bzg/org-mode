@@ -77,6 +77,7 @@
 (require 'ol)
 (require 'org-narrow)
 (require 'org-id-search)
+(require 'org-property)
 
 (declare-function message-make-fqdn "message" ())
 
