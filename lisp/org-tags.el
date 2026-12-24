@@ -30,20 +30,12 @@
 
 (require 'org-move)
 (require 'org-element-context)
-(require 'org-mode-common)
 (require 'org-tags-common)
 (require 'org-tags-core)
-
-(declare-function org-agenda-change-all-lines "org-agenda")
-(declare-function org-agenda-files "org-agenda" (&optional unrestricted archives))
-(declare-function org-map-entries "org-map" (func &optional match scope &rest skip))
-(declare-function org--tag-add-to-alist "org-mode" (alist1 alist2))
-(declare-function org-get-heading "org-property" (&optional no-tags no-todo no-priority no-comment))
-(declare-function org-todo "org-todo" (&optional arg))
-(declare-function org-get-todo-face "org-font-lock" (kwd))
-(defvar org-tag-groups-alist-for-agenda)
-(defvar org-trust-scanner-tags)
-(defvar org-scanner-tags)
+(require 'org-agenda-global)
+(require 'org-agenda-files)
+(require 'org-mode)
+(require 'org-outline)
 
 ;;;; Customizations
 
@@ -237,8 +229,6 @@ either not currently on a tagged headline or on a tag."
 
 ;;;; Tag groups
 
-(defvar org-inhibit-startup)
-(declare-function org-agenda-redo "org-agenda")
 ;;;###autoload
 (defun org-toggle-tags-groups ()
   "Toggle support for group tags.
