@@ -60,7 +60,8 @@
 (require 'org-macs)
 (require 'org-compat)
 (require 'org-edit-structure-common)
-(require 'org-map)
+(require 'org-property)
+(require 'org-agenda-search)
 
 (declare-function epg-decrypt-string "epg" (context cipher))
 (declare-function epg-list-keys "epg" (context &optional name mode))
