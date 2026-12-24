@@ -30,7 +30,6 @@
 
 (require 'org-element)
 (require 'org-element-context)
-(declare-function org-inlinetask-in-task-p "org-inlinetask")
 (require 'org-move)
 (require 'org-duration)
 (require 'org-timestamp)
@@ -42,15 +41,12 @@
 (require 'org-tags-core)
 (require 'org-property-core)
 
+(declare-function org-inlinetask-in-task-p "org-inlinetask")
 (declare-function org-deadline "org-planning" (arg &optional time))
 (declare-function org-schedule "org-planning" (arg &optional time))
 (declare-function org-todo "org-todo" (&optional arg))
 (declare-function org-entry-blocked-p "org-todo" ())
 (declare-function org-clock-update-mode-line "org-clock")
-(declare-function org-columns-compute "org-colview")
-(declare-function org-columns-get-format-and-top-level "org-colview")
-(declare-function org-macro-initialize-templates "org-macro")
-(declare-function org-link-display-format "ol")
 
 (defgroup org-properties nil
   "Options concerning properties in Org mode."
@@ -990,21 +986,6 @@ This function ignores narrowing, if any."
      (while (re-search-forward re nil t)
        (when (org-entry-delete (point) property) (cl-incf count)))
      (message "Property \"%s\" removed from %d entries" property count))))
-
-(defvar org-columns-current-fmt-compiled) ; defined in org-colview.el
-
-(defun org-compute-property-at-point ()
-  "Compute the property at point.
-This looks for an enclosing column format, extracts the operator and
-then applies it to the property in the column format's scope."
-  (interactive nil org-mode)
-  (unless (org-at-property-p)
-    (user-error "Not at a property"))
-  (let ((prop (match-string-no-properties 2)))
-    (org-columns-get-format-and-top-level)
-    (unless (nth 3 (assoc-string prop org-columns-current-fmt-compiled t))
-      (user-error "No operator defined for property %s" prop))
-    (org-columns-compute prop)))
 
 (defvar org-property-allowed-value-functions nil
   "Hook for functions supplying allowed values for a specific property.
