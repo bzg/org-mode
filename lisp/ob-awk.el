@@ -39,8 +39,6 @@
 (require 'ob)
 (require 'org-compat)
 
-(declare-function org-babel-ref-resolve "ob-ref" (ref))
-
 (defvar org-babel-tangle-lang-exts)
 (add-to-list 'org-babel-tangle-lang-exts '("awk" . "awk"))
 

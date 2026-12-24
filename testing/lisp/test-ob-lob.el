@@ -26,7 +26,7 @@
 (require 'org-test "../testing/org-test")
 
 (eval-when-compile (require 'cl-lib))
-(require 'ob-lob)
+(require 'ob-core)
 
 
 ;;; Tests

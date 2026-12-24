@@ -27,7 +27,6 @@
 
 (require 'ob-core)
 (require 'org-src)
-(require 'ob-ref)
 (require 'org-table-create)
 (eval-when-compile (require 'cl-lib))
 
