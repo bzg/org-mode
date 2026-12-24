@@ -40,6 +40,7 @@
 (require 'org-element)
 (require 'org-mode-common)
 (require 'org-tags)
+(require 'org-archive-core)
 
 (declare-function org-datetree-find-date-create "org-datetree" (date &optional keep-restriction))
 (declare-function org-inlinetask-remove-END-maybe "org-inlinetask" ())
@@ -48,69 +49,6 @@
 (defvar org-element--cache-avoid-synchronous-headline-re-parsing)
 (defvar org-odd-levels-only)
 (defvar org-ts-regexp)
-
-(defgroup org-archive nil
-  "Options concerning archiving in Org mode."
-  :tag "Org Archive"
-  :group 'org-structure)
-
-(defcustom org-archive-location "%s_archive::"
-  "The location where subtrees should be archived.
-
-The value of this variable is a string, consisting of two parts,
-separated by a double-colon.  The first part is a filename and
-the second part is a headline.
-
-When the filename is omitted, archiving happens in the same file.
-%s in the filename will be replaced by the current file
-name (without the directory part).  Archiving to a different file
-is useful to keep archived entries from contributing to the
-Org Agenda.
-
-The archived entries will be filed as subtrees of the specified
-headline.  When the headline is omitted, the subtrees are simply
-filed away at the end of the file, as top-level entries.  Also in
-the heading you can use %s to represent the file name, this can be
-useful when using the same archive for a number of different files.
-
-Here are a few examples:
-\"%s_archive::\"
-	If the current file is Projects.org, archive in file
-	Projects.org_archive, as top-level trees.  This is the default.
-
-\"::* Archived Tasks\"
-	Archive in the current file, under the top-level headline
-	\"* Archived Tasks\".
-
-\"~/org/archive.org::\"
-	Archive in file ~/org/archive.org (absolute path), as top-level trees.
-
-\"~/org/archive.org::* From %s\"
-	Archive in file ~/org/archive.org (absolute path), under headlines
-        \"From FILENAME\" where file name is the current file name.
-
-\"~/org/datetree.org::datetree/* Finished Tasks\"
-        The \"datetree/\" string is special, signifying to archive
-        items to the datetree.  Items are placed in either the CLOSED
-        date of the item, or the current date if there is no CLOSED date.
-        The heading will be a subentry to the current date.  There doesn't
-        need to be a heading, but there always needs to be a slash after
-        datetree.  For example, to store archived items directly in the
-        datetree, use \"~/org/datetree.org::datetree/\".
-
-\"basement::** Finished Tasks\"
-	Archive in file ./basement (relative path), as level 3 trees
-	below the level 2 heading \"** Finished Tasks\".
-
-You may define it locally by setting an ARCHIVE property.  If
-such a property is found in the file or in an entry, and anywhere
-up the hierarchy, it will be used.
-
-You can also set it for the whole file using the keyword-syntax:
-
-#+ARCHIVE: basement::** Finished Tasks"
-  :group 'org-archive
-  :type 'string)
 
 (defcustom org-archive-default-command 'org-archive-subtree
   "The default archiving command."
@@ -241,63 +179,6 @@ original file."
   :type 'hook
   :risky t)
 
-(defun org-get-archive-location (&optional epom)
-  "Get archive location applying to EPOM or point.
-EPOM is an element, marker, or buffer position."
-  (or (org-entry-get epom "ARCHIVE" 'inherit)
-      org-archive-location))
-
-;;;###autoload
-(defun org-add-archive-files (files)
-  "Splice the archive FILES into the list of files.
-This implies visiting all these files and finding out what the
-archive file is."
-  (seq-uniq
-   (apply
-    #'append
-    (mapcar
-     (lambda (f)
-       (if (not (file-exists-p f))
-	   nil
-	 (with-current-buffer (org-get-agenda-file-buffer f)
-	   (cons f (org-all-archive-files)))))
-     files))
-   #'file-equal-p
-   ))
-
-(defun org-all-archive-files ()
-  "List of all archive files used in the current buffer."
-  (let* ((case-fold-search t)
-	 (files `(,(car (org-archive--compute-location
-                         (org-get-archive-location (org-element-org-data)))))))
-    (org-with-point-at 1
-      (while (re-search-forward "^[ \t]*:ARCHIVE:" nil t)
-	(when (org-at-property-p)
-	  (pcase (org-archive--compute-location (match-string 3))
-	    (`(,file . ,_)
-	     (when (org-string-nw-p file)
-	       (cl-pushnew file files :test #'file-equal-p))))))
-      (cl-remove-if-not #'file-exists-p (nreverse files)))))
-
-(defun org-archive--compute-location (location)
-  "Extract and expand the location from archive LOCATION.
-Return a pair (FILE . HEADING) where FILE is the file name and
-HEADING the heading of the archive location, as strings.  Raise
-an error if LOCATION is not a valid archive location."
-  (unless (string-match "::" location)
-    (error "Invalid archive location: %S" location))
-  (let ((current-file (buffer-file-name (buffer-base-buffer)))
-	(file-fmt (substring location 0 (match-beginning 0)))
-	(heading-fmt (substring location (match-end 0))))
-    (cons
-     ;; File part.
-     (if (org-string-nw-p file-fmt)
-	 (expand-file-name
-	  (format file-fmt (file-name-nondirectory current-file)))
-       current-file)
-     ;; Heading part.
-     (format heading-fmt (file-name-nondirectory current-file)))))
-
 ;;;###autoload
 (defun org-archive-subtree (&optional find-done)
   "Move the current subtree to the archive.
@@ -406,102 +287,102 @@ direct children of this heading."
 	    (let (this-command) (org-copy-subtree 1 nil t))
 	    (set-buffer buffer)
             (org-with-wide-buffer
-	      ;; Enforce Org mode for the archive buffer
-	      (if (not (derived-mode-p 'org-mode))
-		  ;; Force the mode for future visits.
-		  (let ((org-insert-mode-line-in-empty-file t)
-		        (org-inhibit-startup t))
-		    (call-interactively #'org-mode)))
-	      (when (and newfile-p org-archive-file-header-format)
-	        (goto-char (point-max))
-	        (insert (format org-archive-file-header-format
-			        (buffer-file-name this-buffer))))
-	      (when datetree-date
-	        (require 'org-datetree)
-	        (org-datetree-find-date-create datetree-date)
-	        (org-narrow-to-subtree))
-	      ;; Force the TODO keywords of the original buffer
-	      (let ((org-todo-line-regexp tr-org-todo-line-regexp)
-		    (org-todo-keywords-1 tr-org-todo-keywords-1)
-		    (org-todo-kwd-alist tr-org-todo-kwd-alist)
-		    (org-done-keywords tr-org-done-keywords)
-		    (org-todo-regexp tr-org-todo-regexp)
-		    (org-todo-line-regexp tr-org-todo-line-regexp))
-	        (goto-char (point-min))
-	        (if (and heading (not (and datetree-date (not datetree-subheading-p))))
-		    (progn
-		      (if (re-search-forward
-			   (concat "^" (regexp-quote heading)
-				   "\\([ \t]+:\\(" org-tag-re ":\\)+\\)?[ \t]*$")
-			   nil t)
-			  (goto-char (match-end 0))
-		        ;; Heading not found, just insert it at the end
-		        (goto-char (point-max))
-		        (or (bolp) (insert "\n"))
-		        ;; datetrees don't need too much spacing
-		        (insert (if datetree-date "" "\n") heading "\n")
-		        (end-of-line 0))
-		      ;; Make the subtree visible
-		      (org-fold-show-subtree)
-		      (if org-archive-reversed-order
-			  (progn
-			    (org-back-to-heading t)
-			    (outline-next-heading))
-		        (org-end-of-subtree t))
-		      (skip-chars-backward " \t\r\n")
-		      (and (looking-at "[ \t\r\n]*")
-			   ;; datetree archives don't need so much spacing.
-			   (replace-match (if datetree-date "\n" "\n\n"))))
-		  ;; No specific heading, just go to end of file, or to the
-		  ;; beginning, depending on `org-archive-reversed-order'.
-		  (if org-archive-reversed-order
-		      (progn
-		        (goto-char (point-min))
-		        (unless (org-at-heading-p) (outline-next-heading)))
-		    (goto-char (point-max))
-		    ;; Subtree narrowing can let the buffer end on
-		    ;; a headline.  `org-paste-subtree' then deletes it.
-		    ;; To prevent this, make sure visible part of buffer
-		    ;; always terminates on a new line, while limiting
-		    ;; number of blank lines in a date tree.
-		    (unless (and datetree-date (bolp)) (insert "\n"))))
-	        ;; Paste
-	        (org-paste-subtree (org-get-valid-level level (and heading 1)))
-	        ;; Shall we append inherited tags?
-	        (and inherited-tags
-		     (or (and (eq org-archive-subtree-add-inherited-tags 'infile)
-			      infile-p)
-		         (eq org-archive-subtree-add-inherited-tags t))
-		     (org-set-tags all-tags))
-	        ;; Mark the entry as done
-	        (when (and org-archive-mark-done
-			   (let ((case-fold-search nil))
-			     (looking-at org-todo-line-regexp))
-			   (or (not (match-end 2))
-			       (not (member (match-string 2) org-done-keywords))))
-		  (let (org-log-done org-todo-log-states)
-		    (org-todo
-		     (car (or (member org-archive-mark-done org-done-keywords)
-			      org-done-keywords)))))
+	     ;; Enforce Org mode for the archive buffer
+	     (if (not (derived-mode-p 'org-mode))
+		 ;; Force the mode for future visits.
+		 (let ((org-insert-mode-line-in-empty-file t)
+		       (org-inhibit-startup t))
+		   (call-interactively #'org-mode)))
+	     (when (and newfile-p org-archive-file-header-format)
+	       (goto-char (point-max))
+	       (insert (format org-archive-file-header-format
+			       (buffer-file-name this-buffer))))
+	     (when datetree-date
+	       (require 'org-datetree)
+	       (org-datetree-find-date-create datetree-date)
+	       (org-narrow-to-subtree))
+	     ;; Force the TODO keywords of the original buffer
+	     (let ((org-todo-line-regexp tr-org-todo-line-regexp)
+		   (org-todo-keywords-1 tr-org-todo-keywords-1)
+		   (org-todo-kwd-alist tr-org-todo-kwd-alist)
+		   (org-done-keywords tr-org-done-keywords)
+		   (org-todo-regexp tr-org-todo-regexp)
+		   (org-todo-line-regexp tr-org-todo-line-regexp))
+	       (goto-char (point-min))
+	       (if (and heading (not (and datetree-date (not datetree-subheading-p))))
+		   (progn
+		     (if (re-search-forward
+			  (concat "^" (regexp-quote heading)
+				  "\\([ \t]+:\\(" org-tag-re ":\\)+\\)?[ \t]*$")
+			  nil t)
+			 (goto-char (match-end 0))
+		       ;; Heading not found, just insert it at the end
+		       (goto-char (point-max))
+		       (or (bolp) (insert "\n"))
+		       ;; datetrees don't need too much spacing
+		       (insert (if datetree-date "" "\n") heading "\n")
+		       (end-of-line 0))
+		     ;; Make the subtree visible
+		     (org-fold-show-subtree)
+		     (if org-archive-reversed-order
+			 (progn
+			   (org-back-to-heading t)
+			   (outline-next-heading))
+		       (org-end-of-subtree t))
+		     (skip-chars-backward " \t\r\n")
+		     (and (looking-at "[ \t\r\n]*")
+			  ;; datetree archives don't need so much spacing.
+			  (replace-match (if datetree-date "\n" "\n\n"))))
+		 ;; No specific heading, just go to end of file, or to the
+		 ;; beginning, depending on `org-archive-reversed-order'.
+		 (if org-archive-reversed-order
+		     (progn
+		       (goto-char (point-min))
+		       (unless (org-at-heading-p) (outline-next-heading)))
+		   (goto-char (point-max))
+		   ;; Subtree narrowing can let the buffer end on
+		   ;; a headline.  `org-paste-subtree' then deletes it.
+		   ;; To prevent this, make sure visible part of buffer
+		   ;; always terminates on a new line, while limiting
+		   ;; number of blank lines in a date tree.
+		   (unless (and datetree-date (bolp)) (insert "\n"))))
+	       ;; Paste
+	       (org-paste-subtree (org-get-valid-level level (and heading 1)))
+	       ;; Shall we append inherited tags?
+	       (and inherited-tags
+		    (or (and (eq org-archive-subtree-add-inherited-tags 'infile)
+			     infile-p)
+		        (eq org-archive-subtree-add-inherited-tags t))
+		    (org-set-tags all-tags))
+	       ;; Mark the entry as done
+	       (when (and org-archive-mark-done
+			  (let ((case-fold-search nil))
+			    (looking-at org-todo-line-regexp))
+			  (or (not (match-end 2))
+			      (not (member (match-string 2) org-done-keywords))))
+		 (let (org-log-done org-todo-log-states)
+		   (org-todo
+		    (car (or (member org-archive-mark-done org-done-keywords)
+			     org-done-keywords)))))
 
-	        ;; Add the context info.
-	        (dolist (item org-archive-save-context-info)
-		  (let ((value (cdr (assq item context))))
-		    (when (org-string-nw-p value)
-		      (org-entry-put
-		       (point)
-		       (concat "ARCHIVE_" (upcase (symbol-name item)))
-		       value))))
-                (run-hooks 'org-archive-finalize-hook)
-	        ;; Save the buffer, if it is not the same buffer and
-	        ;; depending on `org-archive-subtree-save-file-p'.
-	        (unless (eq this-buffer buffer)
-		  (when (or (eq org-archive-subtree-save-file-p t)
-			    (eq org-archive-subtree-save-file-p
-			        (if (boundp 'org-archive-from-agenda)
-				    'from-agenda
-				  'from-org)))
-		    (save-buffer)))))))
+	       ;; Add the context info.
+	       (dolist (item org-archive-save-context-info)
+		 (let ((value (cdr (assq item context))))
+		   (when (org-string-nw-p value)
+		     (org-entry-put
+		      (point)
+		      (concat "ARCHIVE_" (upcase (symbol-name item)))
+		      value))))
+               (run-hooks 'org-archive-finalize-hook)
+	       ;; Save the buffer, if it is not the same buffer and
+	       ;; depending on `org-archive-subtree-save-file-p'.
+	       (unless (eq this-buffer buffer)
+		 (when (or (eq org-archive-subtree-save-file-p t)
+			   (eq org-archive-subtree-save-file-p
+			       (if (boundp 'org-archive-from-agenda)
+				   'from-agenda
+				 'from-org)))
+		   (save-buffer)))))))
 	;; Here we are back in the original buffer.  Everything seems
 	;; to have worked.  So now run hooks, cut the tree and finish
 	;; up.

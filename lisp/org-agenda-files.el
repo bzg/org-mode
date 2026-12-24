@@ -133,7 +133,6 @@ un-expanded file names."
        (org-split-string (buffer-string) "[ \t\r\n]*?[\r\n][ \t\r\n]*")))))
 
 (defvar org-agenda-archives-mode)
-(declare-function org-add-archive-files "org-archive")
 (defun org-agenda-files (&optional unrestricted archives)
   "Get the list of agenda files.
 Optional UNRESTRICTED means return the full list even if a restriction
@@ -163,7 +162,6 @@ used by the agenda files.  If ARCHIVE is `ifmode', do this only if
 	      (and (eq archives 'ifmode)
                    (derived-mode-p 'org-agenda-mode)
                    (eq org-agenda-archives-mode t)))
-      (require 'org-archive)
       (setq files (org-add-archive-files files)))
     (delete-dups files)))
 

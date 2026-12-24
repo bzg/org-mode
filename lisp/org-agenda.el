@@ -55,7 +55,6 @@
 (require 'org-refile)
 (require 'org-element)
 (require 'org-clock)
-(require 'org-archive)
 (require 'org-diary-lib)
 (require 'org-agenda-files)
 (require 'org-agenda-common)
@@ -96,7 +95,6 @@
 (declare-function org-habit-parse-todo "org-habit" (&optional pom))
 (declare-function org-habit-get-urgency "org-habit" (habit &optional moment))
 (declare-function org-agenda-columns "org-colview" ())
-(declare-function org-add-archive-files "org-archive" (files))
 (declare-function org-capture "org-capture" (&optional goto keys))
 (declare-function org-clock-modify-effort-estimate "org-clock" (&optional value))
 (declare-function org-info-find-node "org-misc")
@@ -6208,14 +6206,12 @@ Pass ARG, FORCE-ARG, DELETE and BODY to `org-agenda-do-in-region'."
 (defun org-agenda-archive-default ()
   "Archive the entry or subtree belonging to the current agenda entry."
   (interactive nil org-agenda-mode)
-  (require 'org-archive)
   (funcall-interactively
    #'org-agenda-archive-with org-archive-default-command))
 
 (defun org-agenda-archive-default-with-confirmation ()
   "Archive the entry or subtree belonging to the current agenda entry."
   (interactive nil org-agenda-mode)
-  (require 'org-archive)
   (funcall-interactively
    #'org-agenda-archive-with org-archive-default-command 'confirm))
 

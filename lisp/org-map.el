@@ -202,7 +202,6 @@ a *different* entry, you cannot use these techniques."
 	      (setq scope (org-agenda-files t)))
 	     ((eq scope 'agenda-with-archives)
 	      (setq scope (org-agenda-files t))
-              (require 'org-archive)
 	      (setq scope (org-add-archive-files scope)))
 	     ((eq scope 'file)
 	      (setq scope (and buffer-file-name (list buffer-file-name))))

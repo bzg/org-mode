@@ -27,7 +27,6 @@
 (org-assert-version)
 
 (require 'org-agenda-files)
-(require 'org-archive)
 (defvar org-agenda-text-search-extra-files)
 
 ;; Defined in org-agenda.el

@@ -38,6 +38,7 @@
 (require 'org-agenda)
 (require 'ol-core)
 (require 'org-edit-structure-common)
+(require 'org-archive)
 
 ;;; Code:
 
@@ -800,7 +801,6 @@ If nothing new has been added, return nil."
   "Apply all change requests in the current buffer.
 If BEG and END are given, only do this in that region."
   (interactive nil org-mode)
-  (require 'org-archive)
   (setq org-mobile-last-flagged-files nil)
   (setq beg (or beg (point-min)) end (or end (point-max)))
 
