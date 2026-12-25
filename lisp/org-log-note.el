@@ -30,6 +30,7 @@
 (require 'org-indent-static)
 (require 'org-time)
 (require 'org-property-core)
+(require 'org-list)
 
 (defvar org-log-note-how nil)
 (defvar org-log-setup nil)

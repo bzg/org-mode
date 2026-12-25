@@ -41,6 +41,7 @@
 (require 'org-time)
 (require 'org-fold-core)
 (require 'org-font-lock-common)
+(require 'org-list)
 
 (defgroup org-appearance nil
   "Settings for Org mode appearance."

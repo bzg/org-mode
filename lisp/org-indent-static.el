@@ -125,7 +125,10 @@ ELEMENT."
 	  (if (not org-adapt-indentation) 0
 	    (let ((level (org-current-level)))
 	      (if level (1+ level) 0))))
-	 ((item plain-list) (org-list-item-body-column post-affiliated))
+	 ((item plain-list)
+          (require 'org-list)
+          (declare-function org-list-item-body-column "org-list" (item))
+          (org-list-item-body-column post-affiliated))
 	 (t
 	  (when start (goto-char start))
 	  (current-indentation))))
