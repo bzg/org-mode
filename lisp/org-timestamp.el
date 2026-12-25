@@ -37,7 +37,7 @@
 (require 'org-move)
 (require 'org-timestamp-common)
 
-(declare-function org-clock-update-time-maybe "org-clock")
+(declare-function org-clock-update-time-maybe "org-clock-core")
 
 (defgroup org-time nil
   "Options concerning time stamps and deadlines in Org mode."

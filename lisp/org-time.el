@@ -125,8 +125,8 @@ the rounding returns a past time."
 	 (ct1
 	  (cond
 	   (org-use-last-clock-out-time-as-effective-time
-            (require 'org-clock)
-            (declare-function org-clock-get-last-clock-out-time "org-clock" ())
+            (require 'org-clock-core)
+            (declare-function org-clock-get-last-clock-out-time "org-clock-core" ())
 	    (or (org-clock-get-last-clock-out-time) ct))
 	   ((and org-use-effective-time (< (decoded-time-hour dct) org-extend-today-until))
 	    (org-encode-time 0 59 23 (1- (decoded-time-day dct)) (decoded-time-month dct) (decoded-time-year dct)))

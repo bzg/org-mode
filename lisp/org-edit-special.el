@@ -30,25 +30,17 @@
 (require 'org-mark)
 (require 'org-element)
 (require 'org-cycle)
-(defvar org-support-shift-select)
-(defvar org-clock-adjust-closest)
-(declare-function org-inlinetask-in-task-p "org-inlinetask")
 (require 'org-edit)
-(declare-function org-clocktable-shift "org-clock")
 (require 'org-todo)
 (require 'ol)
 (require 'orgtbl-mode)
 (require 'org-mode)
-(declare-function org-clock-timestamps-up "org-clock")
-(declare-function org-clock-timestamps-down "org-clock")
-(declare-function org-columns-quit "org-colview")
+
 (defvar org-occur-highlights)
-(declare-function org-clock-remove-overlays "org-clock")
+
+(declare-function org-columns-quit "org-colview")
 (declare-function org-remove-occur-highlights "org-sparse-tree")
-(declare-function org-clock-update-time-maybe "org-clock")
-(declare-function org-update-dblock "org-dblock")
-(declare-function org-plot/gnuplot "org-plot")
-(declare-function org-indent-mode "org-indent")
+(declare-function org-inlinetask-in-task-p "org-inlinetask")
 (declare-function org-inlinetask-demote "org-inlinetask")
 (declare-function org-inlinetask-promote "org-inlinetask")
 
@@ -819,6 +811,8 @@ Optional argument N tells to change by that many units."
              (if (eq org-support-shift-select 'everywhere)
                  org-support-shift-select
                nil)))
+        (require 'org-clock-core)
+        (declare-function org-clock-timestamps-up "org-clock-core" (&optional n))
 	(org-clock-timestamps-up n))
     (user-error "Not at a clock log")))
 
@@ -832,6 +826,8 @@ Optional argument N tells to change by that many units."
              (if (eq org-support-shift-select 'everywhere)
                  org-support-shift-select
                nil)))
+        (require 'org-clock-core)
+        (declare-function org-clock-timestamps-down "org-clock-core" (&optional n))
 	(org-clock-timestamps-down n))
     (user-error "Not at a clock log")))
 

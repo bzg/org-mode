@@ -28,9 +28,9 @@
 
 (require 'org-property)
 (require 'org-timestamp)
+(require 'org-clock-core)
 
 (declare-function org-inlinetask-in-task-p "org-inlinetask")
-(declare-function org-clock-update-mode-line "org-clock")
 
 (defun org--valid-property-p (property)
   "Non-nil when string PROPERTY is a valid property name."

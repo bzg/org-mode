@@ -54,7 +54,6 @@
 (require 'org-macs)
 (require 'org-refile)
 (require 'org-element)
-(require 'org-clock)
 (require 'org-diary-lib)
 (require 'org-agenda-files)
 (require 'org-agenda-common)
@@ -96,7 +95,6 @@
 (declare-function org-habit-get-urgency "org-habit" (habit &optional moment))
 (declare-function org-agenda-columns "org-colview" ())
 (declare-function org-capture "org-capture" (&optional goto keys))
-(declare-function org-clock-modify-effort-estimate "org-clock" (&optional value))
 (declare-function org-info-find-node "org-misc")
 
 (defvar calendar-mode-map)
@@ -2134,6 +2132,8 @@ Pressing `<' twice means to restrict to the current subtree or region
 		   (org-match-sparse-tree arg org-match))
 		  (`todo-tree
 		   (org-check-for-org-mode)
+                   (require 'org-sparse-tree)
+                   (declare-function org-occur "org-sparse-tree" (regexp &optional keep-previous callback))
 		   (org-occur (concat "^" org-outline-regexp "[ \t]*"
 				      (regexp-quote org-match) "\\(?:[\t ]\\|$\\)")))
 		  (`occur-tree
@@ -3183,6 +3183,8 @@ agenda display, configure `org-agenda-finalize-hook'."
     (save-restriction
       (widen)
       (org-agenda-unmark-clocking-task)
+      (require 'org-clock-core)
+      (defvar org-clock-hd-marker)
       (when (marker-buffer org-clock-hd-marker)
 	(save-excursion
 	  (goto-char (point-min))
@@ -7105,6 +7107,8 @@ ARG is passed through to `org-deadline'."
 (defun org-agenda-clock-out ()
   "Stop the currently running clock."
   (interactive nil org-agenda-mode)
+  (require 'org-clock-core)
+  (defvar org-clock-marker)
   (unless (marker-buffer org-clock-marker)
     (user-error "No running clock"))
   (let ((marker (make-marker)) (col (current-column)) newhead)
@@ -7124,6 +7128,8 @@ ARG is passed through to `org-deadline'."
 (defun org-agenda-clock-cancel (&optional _arg)
   "Cancel the currently running clock."
   (interactive nil org-agenda-mode) ;; "P"
+  (require 'org-clock-core)
+  (defvar org-clock-marker)
   (unless (marker-buffer org-clock-marker)
     (user-error "No running clock"))
   (org-with-remote-undo (marker-buffer org-clock-marker)

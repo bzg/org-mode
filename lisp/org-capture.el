@@ -52,7 +52,7 @@
 
 (require 'cl-lib)
 (require 'org-refile)
-(require 'org-clock)
+(require 'org-clock-core)
 (require 'org-bookmark)
 (require 'org-edit-structure-common)
 (require 'org-table-align)

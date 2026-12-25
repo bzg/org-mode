@@ -39,7 +39,7 @@
 (org-assert-version)
 
 (require 'cl-lib)
-(require 'org-clock)
+(require 'org-clock-core)
 (require 'org-list-edit)
 
 (defvar org-timer-start-time nil

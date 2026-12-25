@@ -713,8 +713,8 @@ When called through Elisp, arg is also interpreted in the following way:
 	    (when org-provide-todo-statistics
 	      (org-update-parent-todo-statistics))
 	    (when (bound-and-true-p org-clock-out-when-done)
-              (require 'org-clock)
-              (declare-function org-clock-out-if-current "org-clock")
+              (require 'org-clock-core)
+              (declare-function org-clock-out-if-current "org-clock-core")
 	      (org-clock-out-if-current))
             (save-excursion
 	      (run-hooks 'org-after-todo-state-change-hook))

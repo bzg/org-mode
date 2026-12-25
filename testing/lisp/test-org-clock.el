@@ -518,7 +518,7 @@ CLOCK: [2025-10-18 Sat 14:00]--[2025-10-18 Sat 15:00] =>  1:00
     (org-test-with-temp-text "* H1\n<point>"
       (insert (org-test-clock-create-clock ". 1:00" ". 2:00")
               "CLOCK: => 1:00\n")
-      (require 'org-clock)
+      (require 'org-clocktable)
       (org-dynamic-block-insert-dblock "clocktable")
 
       (goto-line 1)
