@@ -32,7 +32,6 @@
 (require 'org-tags-common)
 (require 'org-tags-core)
 (require 'org-macro)
-(require 'org-font-lock)
 (require 'org-cycle)
 
 (defvar org-enforce-todo-dependencies)
@@ -483,8 +482,7 @@ related expressions."
 	      (concat "^\\(\\*+\\)"
 		      "\\(?: +" org-todo-regexp "\\)?"
 		      "\\(?: +\\(.*?\\)\\)??"
-                      org-tag--group-optional-re))
-	(org-compute-latex-and-related-regexp)))))
+                      org-tag--group-optional-re))))))
 
 (defun org-assign-fast-keys (alist)
   "Assign fast keys to a keyword-key ALIST.
@@ -505,20 +503,6 @@ Respect keys that are already there."
 	      (cl-incf alt)))
 	  (push (cons (car e) (or (car clist) alt)) new))))
     (nreverse new)))
-
-(defun org-find-invisible-foreground ()
-  (let ((candidates (remove
-		     "unspecified-bg"
-		     (nconc
-		      (list (face-background 'default)
-			    (face-background 'org-default))
-		      (mapcar
-		       (lambda (alist)
-			 (when (boundp alist)
-			   (cdr (assq 'background-color (symbol-value alist)))))
-		       '(default-frame-alist initial-frame-alist window-system-default-frame-alist))
-		      (list (face-foreground 'org-hide))))))
-    (car (remove nil candidates))))
 
 (defun org--link-at-point ()
   "`thing-at-point' provider function."
@@ -701,10 +685,9 @@ The following commands are available:
   (setq buffer-display-table org-display-table)
   (make-local-variable 'org-link-descriptive)
   (when (eq org-fold-core-style 'overlays) (add-to-invisibility-spec '(org-hide-block . t)))
+  (require 'org-font-lock)
+  (declare-function org-set-font-lock-defaults "org-font-lock" ())
   (org-set-font-lock-defaults)
-  (when (and org-tag-faces (not org-tags-special-faces-re))
-    ;; tag faces set outside customize.... force initialization.
-    (org-set-tag-faces 'org-tag-faces org-tag-faces))
   ;; Calc embedded
   (setq-local calc-embedded-open-mode "# ")
   ;; Set syntax table.  Ensure that buffer-local changes to the syntax
@@ -844,14 +827,6 @@ The following commands are available:
   ;; Activate `org-table-header-line-mode'
   (when org-table-header-line-p
     (org-table-header-line-mode 1))
-  ;; Try to set `org-hide' face correctly.
-  (let ((foreground (org-find-invisible-foreground)))
-    (when foreground
-      (set-face-foreground 'org-hide foreground)))
-  ;; Set face extension as requested.
-  (org--set-faces-extend '(org-block-begin-line org-block-end-line)
-                         org-fontify-whole-block-delimiter-line)
-  (org--set-faces-extend org-level-faces org-fontify-whole-heading-line)
   (setq-local org-mode-loading nil)
 
   ;; `yank-media' handler and DND support.
