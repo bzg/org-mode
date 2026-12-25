@@ -308,8 +308,8 @@ result:
 		   ((null result))
 		   ;; Insert a list if preferred.
 		   ((member "list" result-params)
-                    (require 'org-list)
-                    (declare-function org-list-to-org "org-list" (list &optional params))
+                    (require 'org-list-export)
+                    (declare-function org-list-to-org "org-list-export" (list &optional params))
 		    (insert
 		     (org-trim
 		      (org-list-to-org

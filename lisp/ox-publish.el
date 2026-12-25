@@ -907,6 +907,8 @@ PROJECT is the current project."
 TITLE is the title of the site map.  LIST is an internal
 representation for the files to include, as returned by
 `org-list-to-lisp'.  PROJECT is the current project."
+  (require 'org-list-export)
+  (declare-function org-list-to-org "org-list-export" (list &optional params))
   (concat "#+TITLE: " title "\n\n"
 	  (org-list-to-org list)))
 

@@ -1330,6 +1330,10 @@ number of stars to add."
 		     (min (org-list-get-bottom-point struct) (1+ end))))
 	       (save-restriction
 		 (narrow-to-region (point) list-end)
+                 (require 'org-list-export)
+                 (declare-function org-list-to-subtree "org-list-export"
+                                   (list &optional start-level params))
+                 (declare-function org-list-to-lisp "org-list-export" (&optional delete))
 		 (insert (org-list-to-subtree
 			  (org-list-to-lisp t)
 			  (pcase (org-current-level)

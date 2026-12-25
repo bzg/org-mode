@@ -40,6 +40,7 @@
 
 (require 'cl-lib)
 (require 'org-clock)
+(require 'org-list-edit)
 
 (defvar org-timer-start-time nil
   "Start time for the running timer.")

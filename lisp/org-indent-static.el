@@ -126,8 +126,8 @@ ELEMENT."
 	    (let ((level (org-current-level)))
 	      (if level (1+ level) 0))))
 	 ((item plain-list)
-          (require 'org-list)
-          (declare-function org-list-item-body-column "org-list" (item))
+          (require 'org-list-core)
+          (declare-function org-list-item-body-column "org-list-core" (item))
           (org-list-item-body-column post-affiliated))
 	 (t
 	  (when start (goto-char start))

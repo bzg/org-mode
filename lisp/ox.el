@@ -90,6 +90,7 @@
 (require 'org-timestamp)
 (require 'org-footnote)
 (require 'org-mode)
+(require 'org-list-core)
 
 
 ;;; Internal Variables

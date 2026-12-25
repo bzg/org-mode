@@ -102,8 +102,8 @@ matches in paragraphs or comments, use it."
 	      (concat (match-string 0) "# ")))
 	   (footnote-definition "")
 	   ((item plain-list)
-            (require 'org-list)
-            (declare-function org-list-item-body-column "org-list" (item))
+            (require 'org-list-core)
+            (declare-function org-list-item-body-column "org-list-core" (item))
 	    (make-string (org-list-item-body-column post-affiliated) ?\s))
 	   (paragraph
 	    ;; Fill prefix is usually the same as the current line,

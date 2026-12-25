@@ -275,8 +275,8 @@ Return the list of strings representing top level items:
 
 Only consider top level items.  See Info node
 `(org)Environment of a Code Block'."
-  (require 'org-list)
-  (declare-function org-list-to-lisp "org-list" (&optional delete))
+  (require 'org-list-export)
+  (declare-function org-list-to-lisp "org-list-export" (&optional delete))
   (mapcar (lambda (el) (org-babel-read (car el) 'inhibit-lisp-eval))
 	  (cdr (org-list-to-lisp))))
 

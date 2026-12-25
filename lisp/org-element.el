@@ -3575,8 +3575,8 @@ CONTENTS is the contents of the element."
    ;; into a read-only state.  Make sure we can insert CONTENTS.
    (let ((inhibit-read-only t)) (erase-buffer) (insert contents))
    (goto-char (point-min))
-   (require 'org-list)
-   (declare-function org-list-repair "org-list" ())
+   (require 'org-list-core)
+   (declare-function org-list-repair "org-list-core" ())
    (org-list-repair)
    ;; Prevent "Buffer *temp* modified; kill anyway?".
    (restore-buffer-modified-p nil)

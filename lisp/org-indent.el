@@ -47,7 +47,6 @@
 
 (require 'cl-lib)
 
-(declare-function org-list-item-body-column "org-list" (item))
 (defvar org-inlinetask-show-first-star)
 
 (defgroup org-indent nil
@@ -356,6 +355,8 @@ stopped."
 	       (unless (eq type 'inlinetask) (setq level nstars))))
 	    ;; List item: `wrap-prefix' is set where body starts.
 	    ((org-at-item-p)
+             (require 'org-list-core)
+             (declare-function org-list-item-body-column "org-list-core" (item))
 	     (org-indent-set-line-properties
 	      level (org-list-item-body-column (point))))
 	    ;; Regular line.

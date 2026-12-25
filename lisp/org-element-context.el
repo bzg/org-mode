@@ -505,9 +505,10 @@ and :keyword."
 	(push (org-point-in-group p 0 :priority) clist)))
 
      ((org-at-item-p)
-      (require 'org-list)
-      (declare-function org-end-of-item "org-list" ())
-      (declare-function org-at-item-checkbox-p "org-list" ())
+      (require 'org-list-commands)
+      (declare-function org-end-of-item "org-list-commands" ())
+      (require 'org-list-core)
+      (declare-function org-at-item-checkbox-p "org-list-core" ())
       (push (org-point-in-group p 2 :item-bullet) clist)
       (push (list :item (line-beginning-position)
 		  (save-excursion (org-end-of-item) (point)))
