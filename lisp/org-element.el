@@ -67,18 +67,13 @@
 (require 'cl-lib)
 (require 'org-compat)
 (require 'org-fold-core)
+(require 'org-mode-common)
 
 (require 'avl-tree) ; Used by org-element-cache
 (require 'ring) ; User for logging org-element-cache
 (require 'org-persist) ; Used to store cache between Emacs sessions
 
 (require 'org-entities) ; Defines what constitutes an entity object
-;; FIXME: List parsing is currently implemented outside, in
-;; org-list.el.  Should ideally put everything parser-related into
-;; org-element.el.
-(require 'org-list)
-
-(defvar org-inhibit-startup) ; defined in org.el
 
 
 ;;; Customization
@@ -256,6 +251,52 @@ according to this format, mainly to make sure that the values are
 lined-up with respect to each other."
   :group 'org-properties
   :type 'string)
+
+(defcustom org-plain-list-ordered-item-terminator t
+  "The character that makes a line with leading number an ordered list item.
+Valid values are ?. and ?\\).  To get both terminators, use t.
+
+This variable needs to be set before org.el is loaded.  If you
+need to make a change while Emacs is running, use the customize
+interface or run the following code after updating it:
+
+  `\\[org-element-update-syntax]'"
+  :group 'org-plain-lists
+  :type '(choice (const :tag "dot like in \"2.\"" ?.)
+		 (const :tag "paren like in \"2)\"" ?\))
+		 (const :tag "both" t))
+  :set (lambda (var val) (set-default-toplevel-value var val)
+	 (when (featurep 'org-element) (org-element-update-syntax))))
+
+(defcustom org-list-allow-alphabetical nil
+  "Non-nil means single character alphabetical bullets are allowed.
+
+Both uppercase and lowercase are handled.  Lists with more than
+26 items will fallback to standard numbering.  Alphabetical
+counters like \"[@c]\" will be recognized.
+
+This variable needs to be set before org.el is loaded.  If you
+need to make a change while Emacs is running, use the customize
+interface or run the following code after updating it:
+
+  `\\[org-element-update-syntax]'"
+  :group 'org-plain-lists
+  :version "24.1"
+  :type 'boolean
+  :set (lambda (var val) (set-default-toplevel-value var val)
+	 (when (featurep 'org-element) (org-element-update-syntax))))
+
+(defcustom org-list-two-spaces-after-bullet-regexp nil
+  "A regular expression matching bullets that should have 2 spaces after them.
+When nil, no bullet will have two spaces after them.  When
+a string, it will be used as a regular expression.  When the
+bullet type of a list is changed, the new bullet type will be
+matched against this regexp.  If it matches, there will be two
+spaces instead of one after the bullet in each item of the list."
+  :group 'org-plain-lists
+  :type '(choice
+	  (const :tag "never" nil)
+	  (regexp)))
 
 (defvaralias 'org-highest-priority 'org-priority-highest)
 (defcustom org-priority-highest ?A
@@ -559,6 +600,47 @@ The number of levels is controlled by `org-inlinetask-min-level'."
 		    (1- (* org-inlinetask-min-level 2))
 		  org-inlinetask-min-level)))
     (rx-to-string `(seq bol (>= ,nstars ?*) (1+ (any " \t"))))))
+
+(defconst org-list-end-re "^[ \t]*\n[ \t]*\n"
+  "Regex matching the end of a plain list.")
+
+(defconst org-list-full-item-re
+  (concat "^[ \t]*\\(\\(?:[-+*]\\|\\(?:[0-9]+\\|[A-Za-z]\\)[.)]\\)\\(?:[ \t]+\\|$\\)\\)"
+	  "\\(?:\\[@\\(?:start:\\)?\\([0-9]+\\|[A-Za-z]\\)\\][ \t]*\\)?"
+	  "\\(?:\\(\\[[ X-]\\]\\)\\(?:[ \t]+\\|$\\)\\)?"
+	  "\\(?:\\(.*\\)[ \t]+::\\(?:[ \t]+\\|$\\)\\)?")
+  "Matches a list item and puts everything into groups:
+group 1: bullet
+group 2: counter
+group 3: checkbox
+group 4: description tag")
+
+(defvar org--item-re-cache nil
+  "Results cache for `org-item-re'.")
+(defsubst org-item-re ()
+  "Return the correct regular expression for plain lists."
+  (or (plist-get
+       (plist-get org--item-re-cache
+                  org-list-allow-alphabetical)
+       org-plain-list-ordered-item-terminator)
+      (let* ((term (cond
+	            ((eq org-plain-list-ordered-item-terminator t) "[.)]")
+	            ((= org-plain-list-ordered-item-terminator ?\)) ")")
+	            ((= org-plain-list-ordered-item-terminator ?.) "\\.")
+	            (t "[.)]")))
+	     (alpha (if org-list-allow-alphabetical "\\|[A-Za-z]" ""))
+             (re (concat "\\([ \t]*\\([-+]\\|\\(\\([0-9]+" alpha "\\)" term
+	                 "\\)\\)\\|[ \t]+\\*\\)\\([ \t]+\\|$\\)")))
+        (setq org--item-re-cache
+              (plist-put
+               org--item-re-cache
+               org-list-allow-alphabetical
+               (plist-put
+                (plist-get org--item-re-cache
+                           org-list-allow-alphabetical)
+                org-plain-list-ordered-item-terminator
+                re)))
+        re)))
 
 (defconst org-element-citation-key-re
   (rx "@" (group (one-or-more (any word "-.:?!`'/*@+|(){}<>&_^$#%~"))))
@@ -3133,6 +3215,54 @@ CONTENTS is the contents of inlinetask."
 
 ;;;; Item
 
+(defsubst org-list-get-nth (n key struct)
+  "Return the Nth value of KEY in STRUCT."
+  (nth n (assq key struct)))
+
+(defun org-list-set-nth (n key struct new)
+  "Set the Nth value of KEY in STRUCT to NEW.
+\nThis function modifies STRUCT."
+  (setcar (nthcdr n (assq key struct)) new))
+
+(defsubst org-list-get-ind (item struct)
+  "Return indentation of ITEM in STRUCT."
+  (org-list-get-nth 1 item struct))
+
+(defun org-list-set-ind (item struct ind)
+  "Set indentation of ITEM in STRUCT to IND.
+\nThis function modifies STRUCT."
+  (org-list-set-nth 1 item struct ind))
+
+(defsubst org-list-get-bullet (item struct)
+  "Return bullet of ITEM in STRUCT."
+  (org-list-get-nth 2 item struct))
+
+(defun org-list-set-bullet (item struct bullet)
+  "Set bullet of ITEM in STRUCT to BULLET.
+\nThis function modifies STRUCT."
+  (org-list-set-nth 2 item struct bullet))
+
+(defsubst org-list-get-counter (item struct)
+  "Return counter of ITEM in STRUCT."
+  (org-list-get-nth 3 item struct))
+
+(defsubst org-list-get-checkbox (item struct)
+  "Return checkbox of ITEM in STRUCT or nil."
+  (org-list-get-nth 4 item struct))
+
+(defun org-list-set-checkbox (item struct checkbox)
+  "Set checkbox of ITEM in STRUCT to CHECKBOX.
+\nThis function modifies STRUCT."
+  (org-list-set-nth 4 item struct checkbox))
+
+(defsubst org-list-get-tag (item struct)
+  "Return end position of ITEM in STRUCT."
+  (org-list-get-nth 5 item struct))
+
+(defun org-list-get-item-end (item struct)
+  "Return end position of ITEM in STRUCT."
+  (org-list-get-nth 6 item struct))
+
 (defun org-element-item-parser (limit struct &optional raw-secondary-p)
   "Parse an item up to LIMIT.
 
@@ -3228,6 +3358,20 @@ Assume point is at the beginning of the item."
 	      (org-element-restriction 'item)
 	      item))))))))
 
+(defsubst org-list-bullet-string (bullet)
+  "Return BULLET with the correct number of whitespaces.
+It determines the number of whitespaces to append by looking at
+`org-list-two-spaces-after-bullet-regexp'."
+  (save-match-data
+    (let ((spaces (if (and org-list-two-spaces-after-bullet-regexp
+			   (string-match
+			    org-list-two-spaces-after-bullet-regexp bullet))
+		      "  "
+		    " ")))
+      (if (string-match "\\S-+\\([ \t]*\\)" bullet)
+	  (replace-match spaces nil nil bullet 1)
+	bullet))))
+
 (defun org-element-item-interpreter (item contents)
   "Interpret ITEM element as Org syntax.
 CONTENTS is the contents of the element."
@@ -3238,7 +3382,7 @@ CONTENTS is the contents of the element."
 	 (org-list-bullet-string
 	  (cond
 	   ((not (string-match-p "[0-9a-zA-Z]"
-				 (org-element-property :bullet item))) "- ")
+			       (org-element-property :bullet item))) "- ")
 	   ((eq org-plain-list-ordered-item-terminator ?\)) "1)")
 	   (t "1.")))))
     (concat
@@ -3431,6 +3575,8 @@ CONTENTS is the contents of the element."
    ;; into a read-only state.  Make sure we can insert CONTENTS.
    (let ((inhibit-read-only t)) (erase-buffer) (insert contents))
    (goto-char (point-min))
+   (require 'org-list)
+   (declare-function org-list-repair "org-list" ())
    (org-list-repair)
    ;; Prevent "Buffer *temp* modified; kill anyway?".
    (restore-buffer-modified-p nil)

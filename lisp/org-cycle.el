@@ -39,6 +39,7 @@
 (require 'org-table-move)
 (require 'org-move)
 (require 'org-narrow)
+(require 'org-list)
 
 (declare-function org-get-tags "org-tags" (&optional epom local))
 (declare-function org-link-preview-clear "org-link-preview" (&optional beg end))

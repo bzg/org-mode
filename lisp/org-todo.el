@@ -33,6 +33,7 @@
 (require 'org-map)
 (require 'org-log-note)
 (require 'org-planning)
+(require 'org-list)
 
 (defvar org-inhibit-logging nil)        ; Dynamically-scoped param.
 (defvar org-inhibit-blocking nil)       ; Dynamically-scoped param.

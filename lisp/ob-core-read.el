@@ -35,6 +35,7 @@
 
 (require 'org-element)
 (require 'org-table-create)
+(require 'org-list)
 
 ;;; Reading plain text
 

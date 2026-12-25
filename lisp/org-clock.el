@@ -44,6 +44,7 @@
 (require 'org-timestamp)
 (require 'org-property)
 (require 'org-font-lock-common)
+(require 'org-list)
 
 
 (declare-function org-inlinetask-at-task-p "org-inlinetask" ())
