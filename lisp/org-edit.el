@@ -27,7 +27,7 @@
 (org-assert-version)
 
 (require 'org-edit-structure)
-(require 'org-font-lock)
+(require 'org-font-lock-common)
 
 (defcustom org-special-ctrl-k nil
   "Non-nil means that \\<org-mode-map>\\[org-kill-line] \

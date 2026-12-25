@@ -43,6 +43,7 @@
 (require 'ol)
 (require 'org-timestamp)
 (require 'org-property)
+(require 'org-font-lock-common)
 
 
 (declare-function org-inlinetask-at-task-p "org-inlinetask" ())

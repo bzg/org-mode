@@ -30,7 +30,7 @@
 (require 'org-element)
 (require 'org-obsolete-helpers)
 (require 'org-element-context)
-(require 'org-font-lock)
+(require 'org-font-lock-common)
 
 ;;; In-paragraph markup
 
