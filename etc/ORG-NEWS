@@ -737,6 +737,12 @@ information]] for more information.
 
 ** Miscellaneous
 
+*** New library ~org-notify~
+
+The library provides tools to send system notifications.  The
+functions are simply existing functions previously residing in
+~org-clock~.
+
 *** New library ~org-idle~
 
 The library provides tools to measure idle time in Emacs.  The

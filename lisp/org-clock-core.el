@@ -39,6 +39,7 @@
 (require 'org-clock-common)
 (require 'org-clock-sum)
 (require 'org-idle)
+(require 'org-notify)
 
 (defvar org-frame-title-format-backup nil)
 (defvar org-state) ; dynamically scoped in org-todo.el
@@ -210,19 +211,6 @@ the clock can be resumed from that point."
   :group 'org-clock
   :type 'boolean)
 
-(defcustom org-clock-sound nil
-  "Sound to use for notifications.
-Possible values are:
-
-nil        No sound played
-t          Standard Emacs beep
-file name  Play this sound file, fall back to beep"
-  :group 'org-clock
-  :type '(choice
-	  (const :tag "No sound" nil)
-	  (const :tag "Standard beep" t)
-	  (file  :tag "Play sound file")))
-
 (defcustom org-clock-mode-line-total 'auto
   "Default setting for the time included for the mode line clock.
 This can be overruled locally using the CLOCK_MODELINE_TOTAL property.
@@ -253,25 +241,6 @@ also using the face `org-mode-line-clock-overrun'."
   :type '(choice
 	  (const :tag "Just mark the time string" nil)
 	  (string :tag "Text to prepend")))
-
-(defcustom org-show-notification-timeout 3
-  "Number of seconds to wait before closing Org notifications.
-This is applied to notifications sent with `notifications-notify'
-and `w32-notification-notify' only, not other mechanisms possibly
-set through `org-show-notification-handler'."
-  :group 'org-clock
-  :package-version '(Org . "9.4")
-  :type 'integer)
-
-(defcustom org-show-notification-handler nil
-  "Function or program to send notification with.
-The function or program will be called with the notification
-string as argument."
-  :group 'org-clock
-  :type '(choice
-	  (const nil)
-	  (string :tag "Program")
-	  (function :tag "Function")))
 
 (defcustom org-clock-idle-time nil
   "When non-nil, resolve open clocks if the user is idle more than X minutes."
@@ -794,81 +763,6 @@ Notification is shown only once."
                              org-clock-heading org-clock-effort)
              org-clock-sound))
 	(setq org-clock-notification-was-shown nil)))))
-
-(defun org-notify (notification &optional play-sound)
-  "Send a NOTIFICATION and maybe PLAY-SOUND.
-If PLAY-SOUND is non-nil, it overrides `org-clock-sound'."
-  (org-show-notification notification)
-  (if play-sound (org-clock-play-sound play-sound)))
-
-(defun org-show-notification (notification)
-  "Show NOTIFICATION.
-Use `org-show-notification-handler' if defined,
-use libnotify if available, or fall back on a message."
-  (ignore-errors (require 'notifications))
-  (cond ((functionp org-show-notification-handler)
-	 (funcall org-show-notification-handler notification))
-	((stringp org-show-notification-handler)
-	 (start-process "emacs-timer-notification" nil
-			org-show-notification-handler notification))
-        ((fboundp 'haiku-notifications-notify)
-         ;; N.B. timeouts are not available under Haiku.
-         (haiku-notifications-notify :title "Org mode message"
-                                     :body notification
-                                     :urgency 'low))
-        ((fboundp 'android-notifications-notify)
-         ;; N.B. timeouts are not available under Haiku or Android.
-         (android-notifications-notify :title "Org mode message"
-                                       :body notification
-                                       ;; Low urgency notifications
-                                       ;; are by default hidden.
-                                       :urgency 'normal))
-	((and (fboundp 'w32-notification-notify)
-              (fboundp 'w32-notification-close))
-	 (let ((id (w32-notification-notify
-		    :title "Org mode message"
-		    :body notification
-		    :urgency 'low)))
-	   (run-with-timer
-	    org-show-notification-timeout
-	    nil
-	    (lambda () (w32-notification-close id)))))
-        ((fboundp 'ns-do-applescript)
-         (ns-do-applescript
-          (format "display notification \"%s\" with title \"Org mode notification\""
-                  (replace-regexp-in-string "\"" "#" notification))))
-	((fboundp 'notifications-notify)
-	 (notifications-notify
-	  :title "Org mode message"
-	  :body notification
-	  :timeout (* org-show-notification-timeout 1000)
-	  ;; FIXME how to link to the Org icon?
-	  ;; :app-icon "~/.emacs.d/icons/mail.png"
-	  :urgency 'low))
-	((executable-find "notify-send")
-	 (start-process "emacs-timer-notification" nil
-			"notify-send" notification))
-	;; Maybe the handler will send a message, so only use message as
-	;; a fall back option
-	(t (message "%s" notification))))
-
-(defun org-clock-play-sound (&optional clock-sound)
-  "Play sound as configured by `org-clock-sound'.
-Use alsa's aplay tool if available.
-If CLOCK-SOUND is non-nil, it overrides `org-clock-sound'."
-  (let ((org-clock-sound (or clock-sound org-clock-sound)))
-    (cond
-     ((not org-clock-sound))
-     ((eq org-clock-sound t) (beep t) (beep t))
-     ((stringp org-clock-sound)
-      (let ((file (expand-file-name org-clock-sound)))
-	(if (file-exists-p file)
-	    (if (executable-find "aplay")
-		(start-process "org-clock-play-notification" nil
-			       "aplay" file)
-	      (condition-case-unless-debug nil
-		  (play-sound-file file)
-		(error (beep t) (beep t))))))))))
 
 (defvar org-clock-mode-line-entry nil
   "Information for the mode line about the running clock.")
