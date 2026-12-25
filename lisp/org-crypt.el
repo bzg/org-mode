@@ -62,6 +62,7 @@
 (require 'org-edit-structure-common)
 (require 'org-property)
 (require 'org-agenda-search)
+(require 'org-cycle)
 
 (declare-function epg-decrypt-string "epg" (context cipher))
 (declare-function epg-list-keys "epg" (context &optional name mode))

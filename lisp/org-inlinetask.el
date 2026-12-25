@@ -82,7 +82,6 @@
 (org-assert-version)
 
 (require 'org-element)
-(require 'org-mode)
 (require 'org-edit-structure)
 
 (defgroup org-inlinetask nil

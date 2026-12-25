@@ -30,7 +30,8 @@
 (require 'org-macs)
 (require 'org-element-context)
 (require 'org-mode-common)
-(require 'org-mode)
+(require 'org-tags-common)
+(require 'org-move)
 
 ;;; Customizing files managed by Org mode
 
@@ -162,6 +163,8 @@ used by the agenda files.  If ARCHIVE is `ifmode', do this only if
 	      (and (eq archives 'ifmode)
                    (derived-mode-p 'org-agenda-mode)
                    (eq org-agenda-archives-mode t)))
+      (require 'org-archive-core)
+      (declare-function org-add-archive-files "org-archive-core" (files))
       (setq files (org-add-archive-files files)))
     (delete-dups files)))
 
@@ -451,6 +454,7 @@ The agenda files are the files processed by
               (org-check-agenda-file file)
               (org-get-agenda-file-buffer file))
           (org-with-wide-buffer
+           (declare-function org-set-regexps-and-options "org-mode" (&optional tags-only))
 	   (org-set-regexps-and-options 'tags-only)
 	   (or (memq 'stats org-agenda-ignore-properties)
 	       (org-refresh-stats-properties))
@@ -497,10 +501,8 @@ The agenda files are the files processed by
 		f))
 	    list "\n")
 	   "\n")))
-    (let ((org-mode-hook nil) (org-inhibit-startup t)
-	  (org-insert-mode-line-in-empty-file nil))
-      (setq org-agenda-files list)
-      (customize-save-variable 'org-agenda-files org-agenda-files))))
+    (setq org-agenda-files list)
+    (customize-save-variable 'org-agenda-files org-agenda-files)))
 
 ;;;###autoload
 (defun org-edit-agenda-file-list ()

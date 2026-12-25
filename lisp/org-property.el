@@ -33,6 +33,7 @@
 (require 'org-property-core)
 (require 'org-priority-common)
 (require 'org-tags)
+(require 'org-duration)
 
 (declare-function org-inlinetask-in-task-p "org-inlinetask")
 (declare-function org-entry-blocked-p "org-todo" ())
@@ -86,6 +87,8 @@ FORCE is non-nil, or return nil."
 				 (line-beginning-position))))
 	   (force
 	    (goto-char beg)
+            (require 'org-edit-structure-common)
+            (declare-function org-insert-property-drawer "org-edit-structure-common" ())
 	    (org-insert-property-drawer)
 	    (let ((pos (save-excursion (re-search-forward org-property-drawer-re)
 				       (line-beginning-position))))

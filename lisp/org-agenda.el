@@ -64,7 +64,7 @@
 (require 'org-edit-structure-common)
 (require 'org-indirect-buffer)
 (require 'org-mode-common)
-
+(require 'org-font-lock)
 
 (declare-function diary-add-to-list "diary-lib"
                   (date string specifier &optional marker globcolor literal))

@@ -39,6 +39,7 @@
 (require 'org-edit-structure)
 (require 'org-property-set)
 (require 'org-agenda-search)
+(require 'org-cycle)
 
 
 ;;;; Customizable variables

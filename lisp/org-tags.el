@@ -34,8 +34,8 @@
 (require 'org-tags-core)
 (require 'org-agenda-common)
 (require 'org-agenda-files)
-(require 'org-mode)
 (require 'org-outline)
+(require 'org-font-lock)
 
 ;;;; Customizations
 

@@ -31,6 +31,7 @@
 (require 'org-property)
 (require 'org-read-date)
 (require 'org-agenda-search)
+(require 'org-cycle)
 
 (defvar org-ts-type nil)
 

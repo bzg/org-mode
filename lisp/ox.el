@@ -88,6 +88,8 @@
 (require 'ox-backend)
 (require 'org-agenda-search)
 (require 'org-timestamp)
+(require 'org-footnote)
+(require 'org-mode)
 
 
 ;;; Internal Variables

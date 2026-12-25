@@ -44,6 +44,8 @@
     (when (and (eq (car extra) 'agenda-archives)
                (not org-agenda-restrict))
       (setq extra (cdr extra))
+      (require 'org-archive-core)
+      (declare-function org-add-archive-files "org-archive-core" (files))
       (setq files (org-add-archive-files files)))
     (unless org-agenda-restrict
       (dolist (f extra)
@@ -74,12 +76,16 @@
         (widen)
         (narrow-to-region (nth 1 narrow) (nth 2 narrow))))))
 
+;; FIXME: This is not well-known, but fits into common feature
+;; of third-party packages - backlinks.
 ;;;###autoload
 (defun org-occur-link-in-agenda-files ()
   "Create a link and search for it in the agendas.
 The link is not stored in `org-stored-links', it is just created
 for the search purpose."
   (interactive)
+  (require 'ol)
+  (declare-function org-store-link "ol" (arg &optional interactive?))
   (let ((link (condition-case nil
 		  (org-store-link nil)
 		(error "Unable to create a link to here"))))

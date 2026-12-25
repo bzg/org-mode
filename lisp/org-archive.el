@@ -42,6 +42,7 @@
 (require 'org-tags)
 (require 'org-archive-core)
 (require 'org-property)
+(require 'org-cycle)
 
 (declare-function org-inlinetask-remove-END-maybe "org-inlinetask" ())
 
@@ -285,6 +286,8 @@ direct children of this heading."
 	    (set-buffer buffer)
             (org-with-wide-buffer
 	     ;; Enforce Org mode for the archive buffer
+             (require 'org-mode)
+             (defvar org-insert-mode-line-in-empty-file)
 	     (if (not (derived-mode-p 'org-mode))
 		 ;; Force the mode for future visits.
 		 (let ((org-insert-mode-line-in-empty-file t)

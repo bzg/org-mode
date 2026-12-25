@@ -36,6 +36,7 @@
 (require 'org-timestamp)
 (require 'org-priority-common)
 (require 'org-property)
+(require 'org-cycle)
 
 (declare-function org-clock-sum "org-clock")
 (declare-function org-clocking-buffer "org-clock" ())
@@ -754,6 +755,16 @@ case."
 	      (org-fold-heading nil))))
 	(org-cycle-hide-drawers 'all)
 	(org-cycle-show-empty-lines 'overview)))))
+
+;; FIXME: Is it really needed? Looks like a workaround for some bug.
+(defun org-remove-empty-overlays-at (pos)
+  "Remove outline overlays that do not contain non-white stuff."
+  (dolist (o (overlays-at pos))
+    (and (eq 'outline (overlay-get o 'invisible))
+	 (not (string-match-p
+             "\\S-" (buffer-substring (overlay-start o)
+				     (overlay-end o))))
+	 (delete-overlay o))))
 
 (defun org-move-subtree-down (&optional arg)
   "Move the current subtree down past ARG headlines of the same level."

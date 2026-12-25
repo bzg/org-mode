@@ -785,6 +785,8 @@ FILE is the path to a file to be checked for entries.  DATE is date like
 the one returned by `calendar-current-date'.  ARGS are symbols indicating
 which kind of entries should be extracted.  For details about these, see
 the documentation of `org-diary'."
+  (defvar org-startup-folded)
+  (defvar org-startup-align-all-tables)
   (let* ((org-startup-folded nil)
 	 (org-startup-align-all-tables nil)
 	 (buffer (if (file-exists-p file) (org-get-agenda-file-buffer file)

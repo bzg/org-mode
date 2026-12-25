@@ -35,7 +35,6 @@
 (require 'org-mark-ring)
 (require 'org-bookmark)
 (require 'org-mode-common)
-(require 'org-mode)
 (defvar org-clock-hd-marker)
 (defvar org-clock-heading)
 
@@ -227,11 +226,13 @@ converted to a headline before refiling."
   "All the markers used for caching refile locations.")
 
 ;; Add org refile commands to the main org menu
-(mapc (lambda (i) (easy-menu-add-item
-		   org-org-menu
-		   '("Edit Structure") i))
-      '(["Refile Subtree" org-refile (org-in-subtree-not-table-p)]
-	["Refile and copy Subtree" org-refile-copy (org-in-subtree-not-table-p)]))
+(with-eval-after-load 'org-mode
+  (defvar org-org-menu)
+  (mapc (lambda (i) (easy-menu-add-item
+	        org-org-menu
+	        '("Edit Structure") i))
+        '(["Refile Subtree" org-refile (org-in-subtree-not-table-p)]
+	  ["Refile and copy Subtree" org-refile-copy (org-in-subtree-not-table-p)])))
 
 (defun org-refile-marker (pos)
   "Return a new refile marker at POS, but only if caching is in use.
