@@ -642,7 +642,7 @@ more information."
    ((and (not (eq org-support-shift-select 'everywhere))
          (org-at-timestamp-p 'lax))
     (call-interactively (if org-edit-timestamp-down-means-later
-			    'org-timestamp-down 'org-timestamp-up)))
+			    #'org-timestamp-down #'org-timestamp-up)))
    ((and (not (memq org-support-shift-select '(always except-timestamps everywhere)))
 	 org-priority-enable-commands
 	 (org-at-heading-p))
@@ -683,7 +683,7 @@ more information."
    ((and (not (eq org-support-shift-select 'everywhere))
          (org-at-timestamp-p 'lax))
     (call-interactively (if org-edit-timestamp-down-means-later
-			    'org-timestamp-up 'org-timestamp-down)))
+			    #'org-timestamp-up #'org-timestamp-down)))
    ((and (not (memq org-support-shift-select '(always except-timestamps everywhere)))
 	 org-priority-enable-commands
 	 (org-at-heading-p))
