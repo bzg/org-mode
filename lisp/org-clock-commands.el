@@ -73,6 +73,17 @@ for a todo state to switch to, overriding the existing value
 
 ;;; Goto a clock
 
+(defcustom org-clock-goto-may-find-recent-task t
+  "Non-nil means `org-clock-goto' can go to recent task if no active clock."
+  :group 'org-clock
+  :type 'boolean)
+
+(defcustom org-clock-goto-before-context 2
+  "Number of lines of context to display before currently clocked-in entry.
+This applies when using `org-clock-goto'."
+  :group 'org-clock
+  :type 'integer)
+
 (defvar org-clock-goto-hook nil
   "Hook run when selecting the currently clocked-in entry.")
 
@@ -209,6 +220,23 @@ Otherwise, return nil."
 
 ;;; Display clock sums in overlays
 
+(defcustom org-clock-display-default-range 'thisyear
+  "Default range when displaying clocks with `org-clock-display'.
+Valid values are: `today', `yesterday', `thisweek', `lastweek',
+`thismonth', `lastmonth', `thisyear', `lastyear' and `untilnow'."
+  :group 'org-clock
+  :type '(choice (const today)
+		 (const yesterday)
+		 (const thisweek)
+		 (const lastweek)
+		 (const thismonth)
+		 (const lastmonth)
+		 (const thisyear)
+		 (const lastyear)
+		 (const untilnow)
+		 (const :tag "Select range interactively" interactive))
+  :safe #'symbolp)
+
 ;;;###autoload
 (defun org-clock-display (&optional arg)
   "Show subtree times in the entire buffer.
@@ -307,6 +335,50 @@ If NOREMOVE is nil, remove this function from the
     (unless noremove
       (remove-hook 'before-change-functions
 		   #'org-clock-remove-overlays 'local))))
+
+;;; Working with timestamps inside CLOCK: line
+
+(defun org-clock-timestamps-up (&optional n)
+  "Increase CLOCK timestamps at cursor.
+Optional argument N tells to change by that many units."
+  (interactive "P" org-mode)
+  (org-clock-timestamps-change 'up n))
+
+(defun org-clock-timestamps-down (&optional n)
+  "Decrease CLOCK timestamps at cursor.
+Optional argument N tells to change by that many units."
+  (interactive "P" org-mode)
+  (org-clock-timestamps-change 'down n))
+
+(defun org-clock-timestamps-change (updown &optional n)
+  "Change CLOCK timestamps synchronously at cursor.
+UPDOWN tells whether to change `up' or `down'.
+Optional argument N tells to change by that many units."
+  (setq n (prefix-numeric-value n))
+  (let ((original-point (point))
+        (tschange (if (eq updown 'up) n (- n)))
+        (timestamp? (org-at-timestamp-p 'lax)))
+    (when (not (memq timestamp? '(nil bracket after)))
+      (forward-line 0)
+      (when (looking-at org-element-clock-line-re)
+        ;; Negative durations break the clock parser so we need to
+        ;; decide the increment order carefully.
+        (let* ((first-stop (or (and (> tschange 0) 2) 1))
+               (second-stop (1+ (% first-stop 2))))
+          (goto-char (match-beginning first-stop))
+          (org-timestamp-change tschange timestamp? 'updown)
+          ;; Now that the first timestamp has been changed, the
+          ;; timestamp length and point might be different.  So we have
+          ;; to run the search again from scratch.
+          (forward-line 0)
+          (looking-at org-element-clock-line-re)
+          (goto-char (match-beginning second-stop))
+          (org-timestamp-change tschange timestamp? 'updown)))
+      ;; `save-excursion' or markers won't work because
+      ;; `org-timestamp-change' deletes and re-inserts the
+      ;; timestamp.  Jump back to the numerical point which will be
+      ;; wrong if the timestamp has changed length
+      (goto-char original-point))))
 
 (provide 'org-clock-commands)
 

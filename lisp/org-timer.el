@@ -39,8 +39,9 @@
 (org-assert-version)
 
 (require 'cl-lib)
-(require 'org-clock-core)
 (require 'org-list-edit)
+(require 'org-notify)
+(require 'org-property)
 
 (defvar org-timer-start-time nil
   "Start time for the running timer.")
@@ -468,7 +469,7 @@ using three \\[universal-argument] prefix arguments."
 TITLE will be appended to the notification message displayed when
 time is up."
   (let ((msg (format "%s: time out" title))
-        (sound org-clock-sound))
+        (sound org-notify-sound))
     (run-with-timer
      secs nil (lambda ()
 	      (org-notify msg sound)

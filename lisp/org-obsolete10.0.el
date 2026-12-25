@@ -340,6 +340,10 @@ The value of this is taken from the LINK keywords.")
  "Use (org-element-property :link-abbrevs (org-element-org-data)) instead."
  "10.0")
 
+(defvar org-clock-mode-line-entry nil
+  "Information for the mode line about the running clock.")
+(make-obsolete 'org-clock-mode-line-entry "no longer used" "10.0")
+
 ;;;; Obsolete functions and macros
 
 (defun org-between-regexps-p (start-re end-re &optional lim-up lim-down)

@@ -3183,8 +3183,6 @@ agenda display, configure `org-agenda-finalize-hook'."
     (save-restriction
       (widen)
       (org-agenda-unmark-clocking-task)
-      (require 'org-clock-core)
-      (defvar org-clock-hd-marker)
       (when (marker-buffer org-clock-hd-marker)
 	(save-excursion
 	  (goto-char (point-min))
@@ -7107,8 +7105,6 @@ ARG is passed through to `org-deadline'."
 (defun org-agenda-clock-out ()
   "Stop the currently running clock."
   (interactive nil org-agenda-mode)
-  (require 'org-clock-core)
-  (defvar org-clock-marker)
   (unless (marker-buffer org-clock-marker)
     (user-error "No running clock"))
   (let ((marker (make-marker)) (col (current-column)) newhead)
@@ -7128,8 +7124,6 @@ ARG is passed through to `org-deadline'."
 (defun org-agenda-clock-cancel (&optional _arg)
   "Cancel the currently running clock."
   (interactive nil org-agenda-mode) ;; "P"
-  (require 'org-clock-core)
-  (defvar org-clock-marker)
   (unless (marker-buffer org-clock-marker)
     (user-error "No running clock"))
   (org-with-remote-undo (marker-buffer org-clock-marker)

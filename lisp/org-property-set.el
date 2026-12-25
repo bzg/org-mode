@@ -28,7 +28,6 @@
 
 (require 'org-property)
 (require 'org-timestamp)
-(require 'org-clock-core)
 
 (declare-function org-inlinetask-in-task-p "org-inlinetask")
 
@@ -92,8 +91,10 @@ variables is set."
       (org-entry-put nil org-effort-property value))
     (when (equal (org-get-heading t t t t)
 		 (bound-and-true-p org-clock-current-task))
+      (require 'org-clock-core)
+      (declare-function org-clock-update-mode-line "org-clock-core" (&optional refresh))
       (setq org-clock-effort value)
-      (org-clock-update-clock-status))
+      (org-clock-update-mode-line))
     (message "%s is now %s" org-effort-property value)))
 
 (defun org-entry-delete (epom property)
@@ -431,7 +432,9 @@ completion."
     (when (equal prop org-effort-property)
       (when (string= org-clock-current-task heading)
 	(setq org-clock-effort nval)
-	(org-clock-update-clock-status)))
+        (require 'org-clock-core)
+        (declare-function org-clock-update-mode-line "org-clock-core" (&optional refresh))
+	(org-clock-update-mode-line)))
     (run-hook-with-args 'org-property-changed-functions key nval)))
 
 (provide 'org-property-set)

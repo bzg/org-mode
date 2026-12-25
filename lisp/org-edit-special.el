@@ -811,8 +811,8 @@ Optional argument N tells to change by that many units."
              (if (eq org-support-shift-select 'everywhere)
                  org-support-shift-select
                nil)))
-        (require 'org-clock-core)
-        (declare-function org-clock-timestamps-up "org-clock-core" (&optional n))
+        (require 'org-clock-commands)
+        (declare-function org-clock-timestamps-up "org-clock-commands" (&optional n))
 	(org-clock-timestamps-up n))
     (user-error "Not at a clock log")))
 
@@ -826,8 +826,8 @@ Optional argument N tells to change by that many units."
              (if (eq org-support-shift-select 'everywhere)
                  org-support-shift-select
                nil)))
-        (require 'org-clock-core)
-        (declare-function org-clock-timestamps-down "org-clock-core" (&optional n))
+        (require 'org-clock-commands)
+        (declare-function org-clock-timestamps-down "org-clock-commands" (&optional n))
 	(org-clock-timestamps-down n))
     (user-error "Not at a clock log")))
 
