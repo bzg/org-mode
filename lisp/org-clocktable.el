@@ -155,7 +155,8 @@ heading).
 When called with a prefix argument, move to the first clock table
 in the buffer and update it."
   (interactive "P" org-mode)
-  (org-clock-remove-overlays)
+  (when (bound-and-true-p org-clock-overlays)
+    (org-clock-remove-overlays))
   (when arg
     (org-find-dblock "clocktable")
     (org-fold-show-entry))
