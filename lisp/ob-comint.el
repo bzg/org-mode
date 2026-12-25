@@ -35,12 +35,9 @@
 (org-assert-version)
 
 (require 'ob-core)
-(require 'org-element-ast)
+(require 'org-element)
 
 (require 'comint)
-
-(declare-function org-element-context "org-element" (&optional element))
-(defvar org-element-inline-src-block-regexp)
 
 (defun org-babel-comint-buffer-livep (buffer)
   "Check if BUFFER is a comint buffer with a live process."
