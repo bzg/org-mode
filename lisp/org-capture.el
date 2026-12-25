@@ -2033,6 +2033,9 @@ buffers."
 		           ;; a chance to find allowed values in sub-trees
 		           ;; from the target buffer.
 		           (setq-local org-keyword-properties nil)
+                           (require 'org-property-set)
+                           (declare-function org-read-property-value "org-property-set"
+                                             (property &optional epom default))
 		           (let* ((origin (set-marker (make-marker)
 						      (org-capture-get :pos)
 						      (org-capture-get :buffer)))

@@ -27,6 +27,12 @@
 (require 'org-macs)
 (org-assert-version)
 
+(require 'org-element)
+(require 'org-indent-static)
+(require 'org-move)
+
+(declare-function org-inlinetask-in-task-p "org-inlinetask" ())
+
 (defgroup org-edit-structure nil
   "Options concerning structure editing in Org mode."
   :tag "Org Edit Structure"
@@ -122,6 +128,49 @@ If optional TXT is given, check this string instead of the current kill."
 	  (when (< (- (match-end 0) (match-beginning 0) 1) start-level)
 	    (throw 'exit nil)))
 	t))))
+
+(defun org-remove-empty-drawer-at (pos)
+  "Remove an empty drawer at position POS.
+POS may also be a marker."
+  (with-current-buffer (if (markerp pos) (marker-buffer pos) (current-buffer))
+    (org-with-wide-buffer
+     (goto-char pos)
+     (let ((drawer (org-element-at-point)))
+       (when (and (org-element-type-p drawer '(drawer property-drawer))
+		  (not (org-element-contents-begin drawer)))
+	 (delete-region (org-element-begin drawer)
+			(progn (goto-char (org-element-end drawer))
+			       (skip-chars-backward " \r\t\n")
+			       (forward-line)
+			       (point))))))))
+
+(defun org-insert-property-drawer ()
+  "Insert a property drawer into the current entry.
+Do nothing if the drawer already exists.  The newly created
+drawer is immediately hidden."
+  (org-with-wide-buffer
+   ;; Set point to the position where the drawer should be inserted.
+   (if (or (not (featurep 'org-inlinetask)) (org-inlinetask-in-task-p))
+       (org-back-to-heading-or-point-min t)
+     (org-with-limited-levels (org-back-to-heading-or-point-min t)))
+   (if (org-before-first-heading-p)
+       (while (and (org-at-comment-p) (bolp)) (forward-line))
+     (forward-line)
+     (when (looking-at-p org-planning-line-re) (forward-line)))
+   (unless (looking-at-p org-property-drawer-re)
+     ;; Make sure we start editing a line from current entry, not from
+     ;; next one.  It prevents extending text properties or overlays
+     ;; belonging to the latter.
+     (when (and (bolp) (> (point) (point-min))) (backward-char))
+     (let ((begin (if (bobp) (point) (1+ (point))))
+	   (inhibit-read-only t))
+       (unless (bobp) (insert "\n"))
+       (insert ":PROPERTIES:\n:END:")
+       (require 'org-fold-core)
+       (declare-function org-fold-core-region "org-fold-core" (from to flag &optional spec-or-alias))
+       (org-fold-core-region (line-end-position 0) (point) t 'drawer)
+       (when (or (eobp) (= begin (point-min))) (insert "\n"))
+       (org-indent-region begin (point))))))
 
 (provide 'org-edit-structure-common)
 ;;; org-edit-structure-common.el ends here

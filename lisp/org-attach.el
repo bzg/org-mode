@@ -41,7 +41,6 @@
 (require 'ol-core)
 (require 'org-id)
 (require 'org-tags)
-(require 'org-property)
 
 (declare-function dired-dwim-target-directory "dired-aux")
 (declare-function dired-get-marked-files "dired" (&optional localp arg filter distinguish-one-marked error))
@@ -528,6 +527,8 @@ DIR-property exists (that is different from the unset one)."
   (let ((old (org-attach-dir))
 	(new
          (progn
+           (require 'org-property-set)
+           (declare-function org-entry-delete "org-property-set" (epom property))
 	   (org-entry-delete nil "DIR")
 	   ;; ATTACH-DIR is deprecated and removed from documentation,
 	   ;; but still works. Remove code for it after major nr change.

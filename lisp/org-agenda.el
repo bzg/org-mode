@@ -7989,6 +7989,8 @@ tag and note")))))
   (let ((newhead
          (org-with-point-at marker
            (org-toggle-tag "FLAGGED" 'off)
+           (require 'org-property-set)
+           (declare-function org-entry-delete "org-property-set" (epom property))
            (org-entry-delete nil "THEFLAGGINGNOTE")
            (org-get-heading))))
     (org-agenda-change-all-lines newhead marker)

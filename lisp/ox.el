@@ -87,6 +87,7 @@
 (require 'org-src)
 (require 'ox-backend)
 (require 'org-map)
+(require 'org-timestamp)
 
 
 ;;; Internal Variables

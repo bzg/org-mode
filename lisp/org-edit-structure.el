@@ -33,6 +33,7 @@
 (require 'org-map)
 (require 'org-edit-structure-common)
 (require 'org-tags)
+(require 'org-timestamp)
 
 (declare-function org-clock-sum "org-clock")
 (declare-function org-clocking-buffer "org-clock" ())
@@ -1123,7 +1124,10 @@ with the original repeater."
 		  (goto-char (point-min))
 		  (org-fold-show-subtree)
 		  (and idprop (if org-clone-delete-id
-				  (org-entry-delete nil "ID")
+                                  (progn
+                                    (require 'org-property-set)
+                                    (declare-function org-entry-delete "org-property-set" (epom property))
+				    (org-entry-delete nil "ID"))
 				(org-id-get-create t)))
 		  (unless (= n 0)
 		    (while (re-search-forward org-clock-line-re nil t)

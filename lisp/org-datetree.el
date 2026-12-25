@@ -41,6 +41,8 @@
 (require 'org-move)
 (require 'org-narrow)
 (require 'org-edit-structure-common)
+(require 'org-property-search)
+(require 'org-timestamp)
 
 (defcustom org-datetree-add-timestamp nil
   "When non-nil, add a time stamp matching date of entry.

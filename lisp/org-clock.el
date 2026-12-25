@@ -32,6 +32,7 @@
 (org-assert-version)
 
 (require 'cl-lib)
+(require 'cal-iso)
 (require 'org-log-note)
 (require 'org-edit-structure)
 (require 'org-todo)
@@ -40,7 +41,7 @@
 (require 'org-dblock)
 (require 'org-table-move)
 (require 'ol)
-(require 'cal-iso)
+(require 'org-timestamp)
 
 
 (declare-function org-inlinetask-at-task-p "org-inlinetask" ())

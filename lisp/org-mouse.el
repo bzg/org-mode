@@ -274,6 +274,9 @@ after the current heading."
 
 For the acceptable UNITS, see `org-timestamp-change'."
   (interactive nil org-mode)
+  (require 'org-timestamp)
+  (declare-function org-timestamp-change "org-timestamp"
+                    (n &optional what updown suppress-tmp-delay))
   (org-timestamp nil)
   (when shift (org-timestamp-change shift units)))
 

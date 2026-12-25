@@ -43,35 +43,7 @@
 (require 'org-table-align)
 (require 'org-tags)
 (require 'ol)
-
-(declare-function org-agenda-redo "org-agenda" (&optional all))
-(declare-function org-agenda-do-context-action "org-agenda" ())
-(declare-function org-clock-sum-today "org-clock" (&optional headline-filter))
-(declare-function org-element-extract "org-element-ast" (node))
-(declare-function org-reduced-level "org-element" (stars))
-(declare-function org-element-interpret-data "org-element" (data))
-(declare-function org-element-map "org-element" (data types fun &optional info first-match no-recursion with-affiliated no-undefer))
-(declare-function org-element-parse-secondary-string "org-element" (string restriction &optional parent))
-(declare-function org-element-property "org-element-ast" (property node))
-(declare-function org-element-restriction "org-element" (element))
-(declare-function org-element-type-p "org-element-ast" (node types))
-(declare-function org-collect-keywords "org-element" (keywords &optional unique directory))
-(declare-function help-quick-toggle "help" ())
-(declare-function org-link-display-format "ol" (s))
-(declare-function org-link-open-from-string "ol" (s &optional arg))
-(declare-function face-remap-remove-relative "face-remap" (cookie))
-(declare-function face-remap-add-relative "face-remap" (face &rest specs))
-
-(defvar help-quick-sections)
-(defvar help-quick-use-map)
-(defvar org-agenda-columns-add-appointments-to-effort-sum)
-(defvar org-agenda-columns-active)
-(defvar org-agenda-columns-compute-summary-properties)
-(defvar org-agenda-columns-show-summaries)
-(defvar org-agenda-view-columns-initially)
-(defvar org-agenda-contributing-files)
-(defvar org-ts-regexp)
-(defvar org-reduced-level)
+(require 'org-property-set)
 
 
 ;;;; Customizable variables
@@ -420,7 +392,7 @@ value for ITEM property."
 PROPERTY is the column property name.  AGENDA-MARKER is the marker
 pointing to the agenda line; it is non-nil only when called from
 `org-agenda-columns', which gates this fallback."
-  (and org-agenda-columns-add-appointments-to-effort-sum
+  (and (bound-and-true-p org-agenda-columns-add-appointments-to-effort-sum)
        agenda-marker
        (string= property (upcase org-effort-property))
        (let ((duration (get-text-property
@@ -841,6 +813,8 @@ This is needed to later remove these relative remappings.")
   "Remove all currently active column overlays."
   (interactive nil org-mode org-agenda-mode)
   (when org-columns-header-line-remap
+    (require 'face-remap)
+    (declare-function face-remap-remove-relative "face-remap" (cookie))
     (mapc #'face-remap-remove-relative org-columns-header-line-remap)
     (setq org-columns-header-line-remap nil))
   (org-columns--clear-markers)
@@ -863,6 +837,7 @@ This is needed to later remove these relative remappings.")
   (org-columns-remove-overlays)
   (if (not (eq major-mode 'org-agenda-mode))
       (setq org-columns-current-fmt nil)
+    (defvar org-agenda-columns-active)
     (setq org-agenda-columns-active nil)
     (message
      "Modification not yet reflected in Agenda buffer, use `r' to refresh")))
@@ -1335,6 +1310,7 @@ When UP is non-nil, move up; otherwise, move down."
       (forward-line (if up -1 1)))
     (move-to-column col)
     (when (derived-mode-p 'org-agenda-mode)
+      (declare-function org-agenda-do-context-action "org-agenda" ())
       (org-agenda-do-context-action))))
 
 (defun org-columns-move-up ()
@@ -1444,6 +1420,7 @@ With non-nil optional argument UP, move it up."
 	  ;; Since we already know the column format, provide it
 	  ;; instead of computing again.
 	  (org-columns org-columns-global org-columns-current-fmt)
+        (declare-function org-agenda-redo "org-agenda" (&optional all))
 	(org-agenda-redo)
 	(org-agenda-columns)))
     (message "Recomputing columns...done")))
@@ -2140,7 +2117,7 @@ definition."
 	   (t org-columns-default-format)))
 	 (compiled-format (org-columns-compile-format columns-format)))
     (setq org-columns-current-fmt columns-format)
-    (when org-agenda-columns-compute-summary-properties
+    (when (bound-and-true-p org-agenda-columns-compute-summary-properties)
       (org-agenda-colview-compute org-columns-current-fmt-compiled))
     (save-excursion
       ;; Collect properties for each headline in current view.
@@ -2168,7 +2145,7 @@ definition."
 	    (goto-char (car entry))
 	    (org-columns--display-line (cdr entry)))
 	  (setq-local org-agenda-columns-active t)
-	  (when org-agenda-columns-show-summaries
+	  (when (bound-and-true-p org-agenda-columns-show-summaries)
 	    (org-agenda-colview-summarize cache)))))))
 
 (defun org-agenda-colview-summarize (cache)
