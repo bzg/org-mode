@@ -771,6 +771,14 @@ The duration is in match group 3."))
   (concat "^[ \t]*" org-clock-string)
   "Matches a line with clock info.")
 
+(defconst org-clock-running-re
+  (concat "^[ \t]*"
+	  org-clock-string
+	  " \\[\\([0-9]\\{4\\}-[0-9]\\{2\\}-[0-9]\\{2\\}"
+	  " *\\sw+ +[012][0-9]:[0-5][0-9]\\)\\][ \t]*$")
+  "Regexp matching running clock line.
+Group 1 contains the starting time without brackets.")
+
 (defconst org-element-clock-line-re
   (let ((duration ; "=> 212:12"
          '(seq
