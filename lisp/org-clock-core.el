@@ -281,19 +281,6 @@ This uses the same format as `frame-title-format', which see."
   :group 'org-clock
   :type 'sexp)
 
-(defcustom org-clock-auto-clockout-timer nil
-  "Timer for auto clocking out when Emacs is idle.
-When set to a number, auto clock out the currently clocked in
-task after this number of seconds of idle time.
-
-This is only effective when `org-clock-auto-clockout-insinuate'
-is added to the user configuration."
-  :group 'org-clock
-  :package-version '(Org . "9.4")
-  :type '(choice
-	  (integer :tag "Clock out after Emacs is idle for X seconds")
-	  (const :tag "Never auto clock out" nil)))
-
 (defcustom org-log-note-clock-out nil
   "Non-nil means record a note when clocking out of an item.
 This can also be configured on a per-file basis by adding one of
@@ -1437,65 +1424,6 @@ Clock resolution is done according to
     (setq org-clock-leftover-time nil)
     (let ((org-clock-clocking-in t))
       (org-resolve-clocks))))
-
-;;; Auto clockout on idle
-
-;;;###autoload
-(defun org-clock-auto-clockout-insinuate ()
-  "Set up hook for auto clocking out when Emacs is idle.
-See `org-clock-auto-clockout-timer'.
-
-This function is meant to be added to the user configuration."
-  (add-hook 'org-clock-in-hook #'org-clock-auto-clockout t))
-
-;;;###autoload
-(defun org-clock-toggle-auto-clockout ()
-  (interactive)
-  (if (memq 'org-clock-auto-clockout org-clock-in-hook)
-      (progn (remove-hook 'org-clock-in-hook #'org-clock-auto-clockout)
-	     (message "Auto clock-out after idle time turned off"))
-    (add-hook 'org-clock-in-hook #'org-clock-auto-clockout t)
-    (message "Auto clock-out after idle time turned on")))
-
-(defvar org-clock--auto-clockout-timer-obj nil
-  "Timer object holding the existing clockout timer.")
-(defun org-clock--auto-clockout-maybe ()
-  "Clock out the currently clocked in task when idle.
-See `org-clock-auto-clockout-timer' to set the idle time span.
-
-This function is to be called by a timer."
-  (when (and (numberp org-clock-auto-clockout-timer)
-	     org-clock-current-task)
-    (let ((user-idle-seconds (org-user-idle-seconds)))
-      (cond
-       ;; Already idle.  Clock out.
-       ((>= user-idle-seconds org-clock-auto-clockout-timer)
-        (setq org-clock--auto-clockout-timer-obj nil)
-        (org-clock-out))
-       ;; Emacs is idle but system is not.  Retry assuming that system will remain idle.
-       ((>= (org-emacs-idle-seconds) org-clock-auto-clockout-timer)
-        (setq org-clock--auto-clockout-timer-obj
-              (run-with-timer
-               (- org-clock-auto-clockout-timer user-idle-seconds)
-               nil #'org-clock--auto-clockout-maybe)))
-       ;; Emacs is not idle.  Check again next time we are idle.
-       (t
-        (setq org-clock--auto-clockout-timer-obj
-              (run-with-idle-timer
-               org-clock-auto-clockout-timer nil #'org-clock--auto-clockout-maybe)))))))
-
-(defun org-clock-auto-clockout ()
-  "Clock out the currently clocked in task if Emacs is idle.
-See `org-clock-auto-clockout-timer' to set the idle time span.
-
-This is only effective when `org-clock-auto-clockout-insinuate'
-is present in the user configuration."
-  (when (and (numberp org-clock-auto-clockout-timer)
-	     org-clock-current-task
-             (not (timerp org-clock--auto-clockout-timer-obj)))
-    (setq org-clock--auto-clockout-timer-obj
-          (run-with-idle-timer
-           org-clock-auto-clockout-timer nil #'org-clock--auto-clockout-maybe))))
 
 ;;; Misc
 
