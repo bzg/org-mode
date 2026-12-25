@@ -51,16 +51,14 @@
 (require 'org-mode-common)
 (require 'org-element)
 (require 'org-move)
+(require 'org-tags-core)
+(require 'org-map)
 
 (defvar org-inlinetask-min-level)
 (defvar org-link-descriptive)
 (defvar org-custom-properties-overlays)
 
-(declare-function org-toggle-custom-properties-visibility "org" ())
-(declare-function org-item-re "org-list" ())
-(declare-function org-get-tags "org" (&optional epom local))
-(declare-function org-block-map "org" (function &optional start end))
-(declare-function org-map-region "org" (fun beg end))
+(declare-function org-toggle-custom-properties-visibility "org-font-lock" ())
 (declare-function org-cycle-hide-drawers "org-cycle" (state))
 
 ;;; Customization
