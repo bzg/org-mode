@@ -57,33 +57,9 @@
 (require 'org-edit-structure-common)
 (require 'org-table-align)
 
-(declare-function org-at-encrypted-entry-p "org-crypt" ())
-(declare-function org-clock-update-mode-line "org-clock" (&optional refresh))
-(declare-function org-datetree-find-date-create "org-datetree" (date &optional keep-restriction))
-(declare-function org-datetree-find-month-create "org-datetree" (d &optional keep-restriction))
-(declare-function org-datetree-find-create-hierarchy "org-datetree" (hier-pairs &optional keep-restriction legacy-prop))
-(declare-function org-decrypt-entry "org-crypt" ())
-(declare-function org-element-at-point "org-element" (&optional pom cached-only))
-(declare-function org-element-lineage "org-element-ast" (datum &optional types with-self))
-(declare-function org-element-property "org-element-ast" (property node))
-(declare-function org-element-contents-end "org-element" (node))
-(declare-function org-element-post-affiliated "org-element" (node))
-(declare-function org-encrypt-entry "org-crypt" ())
-(declare-function org-insert-link "ol" (&optional complete-file link-location default-description))
-
-(defvar dired-buffers)
-(defvar crm-separator)
+;; Dynamically scoped in org-read-date.el
+(defvar org-time-was-given)
 (defvar org-end-time-was-given)
-(defvar org-keyword-properties)
-(defvar org-remember-default-headline)
-(defvar org-remember-templates)
-(defvar org-store-link-plist)
-(defvar org-table-border-regexp)
-(defvar org-table-current-begin-pos)
-(defvar org-table-dataline-regexp)
-(defvar org-table-fix-formulas-confirm)
-(defvar org-table-hline-regexp)
-(defvar org-table-hlines)
 
 (defvar org-capture-clock-was-started nil
   "Internal flag, keeping marker to the started clock.")
@@ -780,6 +756,7 @@ of the day at point (if any) or the current HH:MM time."
        (t
 	(org-capture-set-plist entry)
 	(org-capture-get-template)
+        (defvar dired-buffers)
 	(org-capture-put :original-buffer orig-buf
 			 :original-file (or (buffer-file-name orig-buf)
 					    (and (featurep 'dired)
@@ -1069,7 +1046,6 @@ for `entry'-type templates"))
   ;; store the current point
   (org-capture-put :initial-target-position (point)))
 
-(defvar org-time-was-given) ; dynamically scoped parameter
 (defun org-capture-set-target-location (&optional target)
   "Find TARGET buffer and position.
 Store them in the capture property list."
@@ -1168,6 +1144,8 @@ Store them in the capture property list."
 	   (goto-char m)
 	   (set-marker m nil)
 	   (require 'org-datetree)
+           (declare-function org-datetree-find-create-hierarchy "org-datetree"
+                             (hier-pairs &optional keep-restriction legacy-prop))
 	   (org-capture-put-target-region-and-position)
 	   (widen)
 	   ;; Make a date/week tree entry, with the current date (or
@@ -1246,6 +1224,7 @@ Store them in the capture property list."
 	   (user-error "No running clock that could be used as capture target")))
 	(target (error "Invalid capture target specification: %S" target)))
 
+      (declare-function org-at-encrypted-entry-p "org-crypt" ())
       (org-capture-put :buffer (current-buffer)
 		       :pos (point)
 		       :target-entry-p target-entry-p
@@ -1717,8 +1696,6 @@ If N is nil, :empty-lines-after or :empty-lines are considered."
   (let ((pos (point)))
     (when (> n 0) (newline n))
     (goto-char pos)))
-
-(defvar org-clock-marker) ; Defined in org.el
 
 (defun org-capture-set-plist (entry)
   "Initialize the property list for ENTRY from the template definition."
