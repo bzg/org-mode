@@ -42,6 +42,7 @@
 (require 'org-table-move)
 (require 'ol)
 (require 'org-timestamp)
+(require 'org-property)
 
 
 (declare-function org-inlinetask-at-task-p "org-inlinetask" ())

@@ -28,6 +28,9 @@
 (org-assert-version)
 
 (require 'org-map)
+(require 'org-property)
+(require 'org-read-date)
+(require 'org-agenda-search)
 
 (defvar org-ts-type nil)
 
@@ -169,6 +172,8 @@ it is not shown.  A numeric prefix argument NDAYS can be used to test that
 many days.  If the prefix is a raw `\\[universal-argument]', all deadlines \
 are shown."
   (interactive "P" org-mode)
+  (require 'org-agenda)
+  (defvar org-deadline-warning-days)
   (let* ((org-warn-days
 	  (cond
 	   ((equal ndays '(4)) 100000)

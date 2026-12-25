@@ -32,6 +32,8 @@
 (require 'org-map)
 (require 'org-mode-common)
 (require 'org-timestamp)
+(require 'org-property)
+(require 'org-agenda-search)
 
 (defgroup org-progress nil
   "Options concerning Progress logging in Org mode."

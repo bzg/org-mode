@@ -41,14 +41,9 @@
 (require 'org-mode-common)
 (require 'org-tags)
 (require 'org-archive-core)
+(require 'org-property)
 
-(declare-function org-datetree-find-date-create "org-datetree" (date &optional keep-restriction))
 (declare-function org-inlinetask-remove-END-maybe "org-inlinetask" ())
-
-;; From org-element.el
-(defvar org-element--cache-avoid-synchronous-headline-re-parsing)
-(defvar org-odd-levels-only)
-(defvar org-ts-regexp)
 
 (defcustom org-archive-default-command 'org-archive-subtree
   "The default archiving command."
@@ -201,6 +196,8 @@ direct children of this heading."
       (let ((cl (if (eq org-loop-over-headlines-in-active-region 'start-level)
 		    'region-start-level 'region))
 	    org-loop-over-headlines-in-active-region)
+        (require 'org-agenda-search)
+        (declare-function org-map-entries "org-agenda-search" (func &optional match scope &rest skip))
 	(org-map-entries
 	 `(progn (setq org-map-continue-from (progn (org-back-to-heading) (point)))
 		 (org-archive-subtree ,find-done))
@@ -299,6 +296,8 @@ direct children of this heading."
 			       (buffer-file-name this-buffer))))
 	     (when datetree-date
 	       (require 'org-datetree)
+               (declare-function org-datetree-find-date-create "org-datetree"
+                                 (date &optional keep-restriction))
 	       (org-datetree-find-date-create datetree-date)
 	       (org-narrow-to-subtree))
 	     ;; Force the TODO keywords of the original buffer

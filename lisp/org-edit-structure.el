@@ -34,6 +34,8 @@
 (require 'org-edit-structure-common)
 (require 'org-tags)
 (require 'org-timestamp)
+(require 'org-priority-common)
+(require 'org-property)
 
 (declare-function org-clock-sum "org-clock")
 (declare-function org-clocking-buffer "org-clock" ())

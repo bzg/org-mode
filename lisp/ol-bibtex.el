@@ -122,6 +122,7 @@
 (require 'org-id-search)
 (require 'org-open-at-point)
 (require 'org-property)
+(require 'org-agenda-search)
 
 (defvar org-bibtex-description nil)
 
