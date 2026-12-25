@@ -37,9 +37,9 @@
 (require 'org-priority-common)
 (require 'org-property)
 (require 'org-cycle)
+(require 'org-clock-common)
 
-(declare-function org-clock-sum "org-clock-core")
-(declare-function org-clocking-buffer "org-clock-core" ())
+(declare-function org-clock-sum "org-clock-sum")
 (declare-function org-clock-save-markers-for-cut-and-paste "org-clock-core")
 (declare-function org-id-get-create "org-id")
 (declare-function org-agenda-save-markers-for-cut-and-paste "org-agenda")
@@ -51,7 +51,6 @@
 (defvar org-provide-todo-statistics)
 (defvar org-log-note-marker)
 (defvar org-id-overriding-file-name)
-(defvar org-clock-marker)
 
 (defcustom org-insert-heading-hook nil
   "Hook being run after inserting a new heading."

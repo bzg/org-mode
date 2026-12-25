@@ -29,6 +29,7 @@
 
 ;;; Code:
 
+(require 'org-clock-common)
 (require 'org-clock-core)
 
 ;;;###autoload
