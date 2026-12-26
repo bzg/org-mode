@@ -223,6 +223,8 @@ See `org-ctrl-c-ctrl-c-hook' for more information.")
 This one runs after all other options except shift-select have been excluded.
 See `org-ctrl-c-ctrl-c-hook' for more information.")
 
+;;; Helpers
+
 (defun org-modifier-cursor-error ()
   "Throw an error, a modified cursor command was applied in wrong context."
   (user-error "This command is active in special context like tables, headlines or items"))
@@ -233,9 +235,51 @@ See `org-ctrl-c-ctrl-c-hook' for more information.")
       (user-error "To use shift-selection with Org mode, customize `org-support-shift-select'")
     (user-error "This command works only in special context like headlines or timestamps")))
 
+(defsubst org-hidden-tree-error ()
+  (user-error
+   "Hidden subtree, open with TAB or use subtree command M-S-<left>/<right>"))
+
 (defun org-call-for-shift-select (cmd)
   (let ((this-command-keys-shift-translated t))
     (call-interactively cmd)))
+
+(defun org-check-for-hidden (what)
+  "Check if there are hidden headlines/items in the current visual line.
+WHAT can be either `headlines' or `items'.  If the current line is
+an outline or item heading and it has a folded subtree below it,
+this function returns t, nil otherwise."
+  (let ((re (cond
+	     ((eq what 'headlines) org-outline-regexp-bol)
+	     ((eq what 'items) (org-item-beginning-re))
+	     (t (error "This should not happen"))))
+	beg end)
+    (save-excursion
+      (catch 'exit
+	(unless (use-region-p)
+          (setq beg (line-beginning-position))
+	  (forward-line 1)
+	  (while (and (not (eobp)) ;; this is like `next-line'
+		      (org-invisible-p (1- (point))))
+	    (forward-line 1))
+	  (setq end (point))
+	  (goto-char beg)
+          (goto-char (line-end-position))
+	  (setq end (max end (point)))
+	  (while (re-search-forward re end t)
+	    (when (org-invisible-p (match-beginning 0))
+	      (throw 'exit t))))
+	nil))))
+
+(defmacro org--at-region-beg (&rest body)
+  "When region is active run BODY with point at region beginning.
+Otherwise, do nothing."
+  (declare (debug (form body)))
+  `(when (use-region-p)
+     (save-excursion
+       (goto-char (region-beginning))
+       ,@body)))
+
+;;; Commands
 
 ;;;###autoload
 (defun org-shiftmetaleft ()
@@ -258,9 +302,8 @@ same logic."
    ((run-hook-with-args-until-success 'org-shiftmetaleft-hook))
    ((org-at-table-p) (call-interactively #'org-table-delete-column))
    ((org-at-heading-p) (call-interactively #'org-promote-subtree))
-   ((if (not (use-region-p)) (org-at-item-p)
-      (save-excursion (goto-char (region-beginning))
-		      (org-at-item-p)))
+   ((or (org--at-region-beg (org-at-item-p))
+        (org-at-item-p))
     (call-interactively #'org-outdent-item-tree))
    ((run-hook-with-args-until-success 'org-shiftmetaleft-final-hook))
    (t (org-modifier-cursor-error))))
@@ -304,9 +347,8 @@ same logic."
    ((run-hook-with-args-until-success 'org-shiftmetaright-hook))
    ((org-at-table-p) (call-interactively #'org-table-insert-column))
    ((org-at-heading-p) (call-interactively #'org-demote-subtree))
-   ((if (not (use-region-p)) (org-at-item-p)
-      (save-excursion (goto-char (region-beginning))
-		      (org-at-item-p)))
+   ((or (org--at-region-beg (org-at-item-p))
+        (org-at-item-p))
     (call-interactively #'org-indent-item-tree))
    ((run-hook-with-args-until-success 'org-shiftmetaright-final-hook))
    (t (org-modifier-cursor-error))))
@@ -355,10 +397,6 @@ same logic."
    ((run-hook-with-args-until-success 'org-shiftmetadown-final-hook))
    (t (call-interactively #'org-drag-line-forward))))
 
-(defsubst org-hidden-tree-error ()
-  (user-error
-   "Hidden subtree, open with TAB or use subtree command M-S-<left>/<right>"))
-
 ;;;###autoload
 (defun org-metaleft (&optional _arg)
   "Promote heading, list item at point or move table column left.
@@ -378,20 +416,14 @@ function runs `org-metaleft-final-hook' using the same logic."
    ((org-at-table-p) (org-call-with-arg #'org-table-move-column 'left))
    ((org-with-limited-levels
      (or (org-at-heading-p)
-	 (and (use-region-p)
-	      (save-excursion
-		(goto-char (region-beginning))
-		(org-at-heading-p)))))
+         (org--at-region-beg (org-at-heading-p))))
     (when (org-check-for-hidden 'headlines) (org-hidden-tree-error))
     (call-interactively #'org-do-promote))
    ;; At an inline task.
    ((org-at-heading-p)
     (call-interactively #'org-inlinetask-promote))
    ((or (org-at-item-p)
-	(and (use-region-p)
-	     (save-excursion
-	       (goto-char (region-beginning))
-	       (org-at-item-p))))
+        (org--at-region-beg (org-at-item-p)))
     (when (org-check-for-hidden 'items) (org-hidden-tree-error))
     (call-interactively #'org-outdent-item))
    ((run-hook-with-args-until-success 'org-metaleft-final-hook))
@@ -420,51 +452,18 @@ function runs `org-metaright-final-hook' using the same logic."
    ((org-at-block-p) (call-interactively #'org-indent-block))
    ((org-with-limited-levels
      (or (org-at-heading-p)
-	 (and (use-region-p)
-	      (save-excursion
-		(goto-char (region-beginning))
-		(org-at-heading-p)))))
+         (org--at-region-beg (org-at-heading-p))))
     (when (org-check-for-hidden 'headlines) (org-hidden-tree-error))
     (call-interactively #'org-do-demote))
    ;; At an inline task.
    ((org-at-heading-p)
     (call-interactively #'org-inlinetask-demote))
    ((or (org-at-item-p)
-	(and (use-region-p)
-	     (save-excursion
-	       (goto-char (region-beginning))
-	       (org-at-item-p))))
+        (org--at-region-beg (org-at-item-p)))
     (when (org-check-for-hidden 'items) (org-hidden-tree-error))
     (call-interactively #'org-indent-item))
    ((run-hook-with-args-until-success 'org-metaright-final-hook))
    (t (call-interactively #'forward-word))))
-
-(defun org-check-for-hidden (what)
-  "Check if there are hidden headlines/items in the current visual line.
-WHAT can be either `headlines' or `items'.  If the current line is
-an outline or item heading and it has a folded subtree below it,
-this function returns t, nil otherwise."
-  (let ((re (cond
-	     ((eq what 'headlines) org-outline-regexp-bol)
-	     ((eq what 'items) (org-item-beginning-re))
-	     (t (error "This should not happen"))))
-	beg end)
-    (save-excursion
-      (catch 'exit
-	(unless (use-region-p)
-          (setq beg (line-beginning-position))
-	  (forward-line 1)
-	  (while (and (not (eobp)) ;; this is like `next-line'
-		      (org-invisible-p (1- (point))))
-	    (forward-line 1))
-	  (setq end (point))
-	  (goto-char beg)
-          (goto-char (line-end-position))
-	  (setq end (max end (point)))
-	  (while (re-search-forward re end t)
-	    (when (org-invisible-p (match-beginning 0))
-	      (throw 'exit t))))
-	nil))))
 
 ;;;###autoload
 (defun org-metaup (&optional _arg)
@@ -481,11 +480,7 @@ function runs `org-metaup-final-hook' using the same logic."
   (interactive "P" org-mode)
   (cond
    ((run-hook-with-args-until-success 'org-metaup-hook))
-   ((and (use-region-p)
-         (org-with-limited-levels
-          (save-excursion
-            (goto-char (region-beginning))
-            (org-at-heading-p))))
+   ((org--at-region-beg (org-with-limited-levels (org-at-heading-p)))
     (when (org-check-for-hidden 'headlines) (org-hidden-tree-error))
     (let ((beg (region-beginning))
           (end (region-end))
@@ -562,11 +557,7 @@ function runs `org-metadown-final-hook' using the same logic."
   (interactive "P" org-mode)
   (cond
    ((run-hook-with-args-until-success 'org-metadown-hook))
-   ((and (use-region-p)
-         (org-with-limited-levels
-          (save-excursion
-            (goto-char (region-beginning))
-            (org-at-heading-p))))
+   ((org--at-region-beg (org-with-limited-levels (org-at-heading-p)))
     (when (org-check-for-hidden 'headlines) (org-hidden-tree-error))
     (let ((beg (region-beginning))
           (end (region-end)))
