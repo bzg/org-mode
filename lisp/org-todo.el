@@ -1073,6 +1073,7 @@ portion of the buffer."
 	      (delete-region (point) (+ (point) (- end beg))))
 	    (when org-auto-align-tags (org-fix-tags-on-the-fly))))))))
 
+;;;###autoload
 (defun org-update-checkbox-count-maybe (&optional all)
   "Update checkbox statistics unless turned off by user.
 With an optional argument ALL, update them in the whole buffer.

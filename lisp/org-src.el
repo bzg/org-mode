@@ -873,6 +873,7 @@ A coderef format regexp can only match at the end of a line."
 	   (regexp-quote fmt)
 	   nil t)))
 
+;;;###autoload
 (defun org-edit-footnote-reference ()
   "Edit definition of footnote reference at point."
   (interactive nil org-mode)
@@ -935,6 +936,7 @@ A coderef format regexp can only match at the end of a line."
     ;; Report success.
     t))
 
+;;;###autoload
 (defun org-edit-table.el ()
   "Edit \"table.el\" table at point.
 \\<org-src-mode-map>
@@ -959,6 +961,7 @@ Throw an error when not at such a table."
     (table-recognize)
     t))
 
+;;;###autoload
 (defun org-edit-latex-fragment ()
   "Edit LaTeX fragment at point."
   (interactive nil org-mode)
@@ -999,6 +1002,7 @@ Throw an error when not at such a table."
        contents))
     t))
 
+;;;###autoload
 (defun org-edit-latex-environment ()
   "Edit LaTeX environment at point.
 \\<org-src-mode-map>
@@ -1021,6 +1025,7 @@ the LaTeX environment in the Org mode buffer."
      t)
     t))
 
+;;;###autoload
 (defun org-edit-export-block ()
   "Edit export block at point.
 \\<org-src-mode-map>
@@ -1056,6 +1061,7 @@ Throw an error when not at an export block."
        (lambda () (org-escape-code-in-region (point-min) (point-max)))))
     t))
 
+;;;###autoload
 (defun org-edit-comment-block ()
   "Edit comment block at point.
 \\<org-src-mode-map>
@@ -1079,6 +1085,7 @@ Throw an error when not at a comment block."
      (org-unescape-code-in-string (org-element-property :value element)))
     t))
 
+;;;###autoload
 (defun org-edit-src-code (&optional code edit-buffer-name)
   "Edit the source or example block at point.
 \\<org-src-mode-map>
@@ -1136,6 +1143,7 @@ name of the sub-editing buffer."
 	    (funcall edit-prep-func babel-info))))
       t)))
 
+;;;###autoload
 (defun org-edit-inline-src-code ()
   "Edit inline source code at point."
   (interactive nil org-mode)
@@ -1169,6 +1177,7 @@ name of the sub-editing buffer."
       ;; Return success.
       t)))
 
+;;;###autoload
 (defun org-edit-fixed-width-region ()
   "Edit the fixed-width ASCII drawing at point.
 \\<org-src-mode-map>

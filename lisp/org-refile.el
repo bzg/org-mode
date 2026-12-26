@@ -31,7 +31,6 @@
 (require 'org-agenda-files)
 (require 'org-log-note)
 (require 'org-edit-structure)
-(require 'org-edit-special)
 (require 'org-mark-ring)
 (require 'org-bookmark)
 (require 'org-mode-common)

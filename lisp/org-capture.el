@@ -56,6 +56,8 @@
 (require 'org-bookmark)
 (require 'org-edit-structure-common)
 (require 'org-table-align)
+(require 'org-property-search)
+(require 'org-todo)
 
 ;; Dynamically scoped in org-read-date.el
 (defvar org-time-was-given)
@@ -897,6 +899,9 @@ captured item after finalizing."
 	    ;;
 	    ;; The delta required to fix formulas depends on the
 	    ;; number of rows inserted by the template.
+            (require 'org-table-edit)
+            (defvar org-table-fix-formulas-confirm)
+            (declare-function org-table-fix-formulas "org-table-fix-formulas" (key replace &optional limit delta remove))
 	    (when (or (org-capture-get :immediate-finish)
 		      (not org-table-fix-formulas-confirm)
 		      (funcall org-table-fix-formulas-confirm "Fix formulas? "))

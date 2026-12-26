@@ -1413,6 +1413,7 @@ with the prefix ARG."
        (org-table-map-tables #'org-table-align t)
        (user-error "No convergence after %d iterations" imax)))))
 
+;;;###autoload
 (defun org-table-calc-current-TBLFM (&optional arg)
   "Apply the #+TBLFM in the line at point to the table."
   (interactive "P" org-mode)

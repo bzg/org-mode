@@ -39,6 +39,7 @@
 (require 'ol-core)
 (require 'org-edit-structure-common)
 (require 'org-archive)
+(require 'org-property-search)
 
 ;;; Code:
 

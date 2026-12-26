@@ -27,19 +27,15 @@
 (require 'org-macs)
 (org-assert-version)
 
-(require 'org-mark)
 (require 'org-element)
-(require 'org-cycle)
-(require 'org-edit)
-(require 'org-todo)
-(require 'ol)
-(require 'orgtbl-mode)
+(require 'org-priority-common)
+(require 'org-list-core)
+(require 'org-timestamp)
+(require 'org-fold)
 (require 'org-mode)
+(require 'org-todo)
+(require 'org-edit-structure)
 
-(defvar org-occur-highlights)
-
-(declare-function org-columns-quit "org-colview")
-(declare-function org-remove-occur-highlights "org-sparse-tree")
 (declare-function org-inlinetask-in-task-p "org-inlinetask")
 (declare-function org-inlinetask-demote "org-inlinetask")
 (declare-function org-inlinetask-promote "org-inlinetask")
@@ -1005,10 +1001,15 @@ This command does many different things, depending on context:
   inhibited by setting `org-babel-no-eval-on-ctrl-c-ctrl-c'."
   (interactive "P" org-mode)
   (cond
-   ((bound-and-true-p org-columns-overlays) (org-columns-quit))
-   ((or (bound-and-true-p org-clock-overlays) org-occur-highlights)
+   ((bound-and-true-p org-columns-overlays)
+    (declare-function org-columns-quit "org-colview" ())
+    (org-columns-quit))
+   ((or (bound-and-true-p org-clock-overlays)
+        (bound-and-true-p org-occur-highlights))
     (when (boundp 'org-clock-overlays) (org-clock-remove-overlays))
-    (org-remove-occur-highlights)
+    (when (bound-and-true-p org-occur-highlights)
+      (declare-function org-remove-occur-highlights "org-sparse-tree" (&optional _beg _end noremove))
+      (org-remove-occur-highlights))
     (message "Temporary highlights/overlays removed from current buffer"))
    ((and (local-variable-p 'org-finish-function)
 	 (fboundp org-finish-function))
@@ -1281,6 +1282,7 @@ Calls `org-table-insert-hline', `org-toggle-item', or
    (t
     (call-interactively #'org-toggle-item))))
 
+;;;###autoload
 (defun org-toggle-heading (&optional nstars)
   "Convert headings to normal text, or items or text to headings.
 If there is no active region, only convert the current line.

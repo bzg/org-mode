@@ -513,6 +513,7 @@ a radio table."
       (unless location-flag
 	(user-error "No valid receiver location found in the buffer")))))
 
+;;;###autoload
 (defun orgtbl-send-table (&optional maybe)
   "Send a transformed version of table at point to the receiver position.
 With argument MAYBE, fail quietly if no transformation is defined

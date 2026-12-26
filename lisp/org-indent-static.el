@@ -473,6 +473,7 @@ assumed to be significant there."
 	    (set-marker element-end nil))))
       (set-marker end nil))))
 
+;;;###autoload
 (defun org-indent-drawer ()
   "Indent the drawer at point.
 Signal an error when not at a drawer."
@@ -485,6 +486,7 @@ Signal an error when not at a drawer."
 			(org-element-end element))))
   (message "Drawer at point indented"))
 
+;;;###autoload
 (defun org-indent-block ()
   "Indent the block at point.
 Signal an error when not at a block."
@@ -501,6 +503,7 @@ Signal an error when not at a block."
 			(org-element-end element))))
   (message "Block at point indented"))
 
+;;;###autoload
 (defun org-unindent-buffer ()
   "Un-indent the visible part of the buffer.
 Relative indentation (between items, inside blocks, etc.) isn't

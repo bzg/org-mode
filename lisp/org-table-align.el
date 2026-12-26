@@ -114,6 +114,7 @@ FIELD's width.  Otherwise, it's calculated."
 	    suffix
 	    org-table--separator-space-post)))
 
+;;;###autoload
 (defun org-table-align ()
   "Align the table at point by aligning all vertical bars."
   (interactive nil org-mode)
