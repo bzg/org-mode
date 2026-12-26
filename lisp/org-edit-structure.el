@@ -41,18 +41,8 @@
 (require 'org-cycle)
 (require 'org-clock-common)
 
-(declare-function org-clock-sum "org-clock-sum")
-(declare-function org-clock-save-markers-for-cut-and-paste "org-clock-core")
-(declare-function org-id-get-create "org-id")
-(declare-function org-agenda-save-markers-for-cut-and-paste "org-agenda")
 (declare-function org-inlinetask-in-task-p "org-inlinetask")
 (declare-function org-inlinetask-goto-end "org-inlinetask")
-(declare-function org-update-parent-todo-statistics "org-todo" ())
-(declare-function org-todo "org-todo" (&optional arg))
-
-(defvar org-provide-todo-statistics)
-(defvar org-log-note-marker)
-(defvar org-id-overriding-file-name)
 
 (defcustom org-insert-heading-hook nil
   "Hook being run after inserting a new heading."
@@ -392,6 +382,9 @@ unchecked check box."
 	   (if org-treat-insert-todo-heading-as-state-change
 	       (org-todo new-mark)
 	     (insert new-mark " "))))
+    (require 'org-todo)
+    (defvar org-provide-todo-statistics)
+    (declare-function org-update-parent-todo-statistics "org-todo" ())
     (when org-provide-todo-statistics
       (org-update-parent-todo-statistics))))
 
@@ -1246,6 +1239,8 @@ with the original repeater."
 		   (user-error "Invalid shift specification %s" shift)))))
     (goto-char end-of-tree)
     (unless (bolp) (insert "\n"))
+    (require 'org-id)
+    (defvar org-id-overriding-file-name)
     (let* ((end (point))
 	   (template (buffer-substring beg end))
 	   (shift-n (and doshift (string-to-number (match-string 1 shift))))
