@@ -6177,6 +6177,12 @@ Also ensure undo works as expected."
                        "* T\n** <point>H1\n** H2\n** H3\n"
                        "* T\n** H3\n** H1\n** H2\n"
                        "H2")
+    (test-move-subtree 'down
+                       "* T\n** <point>H1\n** H2\n** H3\n"
+                       "* T\n** H3\n** H1\n** H2\n"
+                       ;; Selection ending at bol.
+                       ;; <mark>** H3
+                       "H2\n")
     (test-move-subtree 'up
                        "* T\n** H0\n** <point>H1\n** H2\n** H3\n"
                        "* T\n** H1\n** H2\n** H0\n** H3\n"

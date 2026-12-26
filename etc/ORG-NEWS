@@ -742,6 +742,12 @@ information]] for more information.
 
 ** Miscellaneous
 
+*** ~org-move-subtree-down~ and ~org-move-subtree-up~ commands support region selection
+
+Previously, moving subtrees in active region was only supported via
+~org-metaup~ and ~org-metadown~.  Now, the underlying subtree movement
+commands also handle regions.
+
 *** New library ~org-notify~
 
 The library provides tools to send system notifications.  The

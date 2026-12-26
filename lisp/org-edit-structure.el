@@ -727,7 +727,8 @@ case."
 
 ;;;###autoload
 (defun org-move-subtree-up (&optional arg)
-  "Move the current subtree up past ARG headlines of the same level."
+  "Move the current subtree up past ARG headlines of the same level.
+When region is active, move all the subtrees in region."
   (interactive "p" org-mode)
   (org-move-subtree-down (- (prefix-numeric-value arg))))
 
@@ -771,11 +772,8 @@ case."
 				     (overlay-end o))))
 	 (delete-overlay o))))
 
-;;;###autoload
-(defun org-move-subtree-down (&optional arg)
+(defun org--move-subtree-down-1 (arg)
   "Move the current subtree down past ARG headlines of the same level."
-  (interactive "p" org-mode)
-  (setq arg (prefix-numeric-value arg))
   (org-preserve-local-variables
    (let ((movfunc (if (> arg 0) 'org-get-next-sibling
 		    'org-get-previous-sibling))
@@ -829,6 +827,66 @@ case."
      (org-clean-visibility-after-subtree-move)
      ;; move back to the initial column we were at
      (move-to-column col))))
+
+;;;###autoload
+(defun org-move-subtree-down (&optional arg)
+  "Move the current subtree down past ARG headlines of the same level.
+When region is active, move all the subtrees in region."
+  (interactive "p" org-mode)
+  (setq arg (prefix-numeric-value arg))
+  (if (and (use-region-p)
+           (save-excursion
+             (goto-char (region-beginning))
+             (org-at-heading-p)))
+      (progn
+        (while (< 0 (abs arg))
+          (let ((beg (region-beginning))
+                (end (region-end))
+                (region-extended nil))
+            (save-excursion
+              (when (< arg 0)
+                ;; Go a little earlier because `org-move-subtree-down' will
+                ;; insert before markers and we may overshoot in some cases.
+                (goto-char (max beg (1- end)))
+                (setq end (point-marker)))
+              (goto-char beg)
+              (setq beg (point-marker))
+              (let ((level (org-current-level)))
+                (when (or (and (> level 1)
+                               (re-search-forward
+                                (format "^\\*\\{1,%s\\} " (1- level))
+                                end t))
+                          ;; Move to subtree outside selection
+                          ;; We will move that subtree in opposite
+                          ;; direction across the region.
+                          (progn
+                            (if (< arg 0)
+                                (progn (goto-char beg) (forward-line 0))
+                              ;; END may be at bol.  We do not want to
+                              ;; include heading starting at END.
+                              (goto-char end))
+                            (not (funcall (if (< arg 0) #'re-search-backward #'re-search-forward)
+                                        (format "^\\*\\{%s\\} " level) nil t))))
+                  ;; We got subtree inside region with level below
+                  ;; heading at the beginning or no subtree exists with the
+                  ;; same level before/after region.
+                  (user-error "Cannot move past superior level or buffer limit"))
+                ;; Drag that subtree outside region above/below the region.
+                (while (if (< arg 0) (< (point) end) (> (point) beg))
+                  (org--move-subtree-down-1 (- (cl-signum arg))))
+                (when (< arg 0)
+                  ;; When `org-move-subtree-down' inserts before markers, the
+                  ;; region boundaries will extend to the moved
+                  ;; heading. Prevent this.
+                  (when (<= (point) (region-end))
+                    (setq region-extended t)))))
+            (when region-extended
+              (if (= (region-beginning) (point))
+                  (set-mark (1+ end))
+                (goto-char (1+ end)))))
+          (if (< arg 0) (cl-incf arg) (cl-decf arg)))
+        (setq deactivate-mark (org--deactivate-mark)))
+    (org--move-subtree-down-1 arg)))
 
 (defvar org-subtree-clip ""
   "Clipboard for cut and paste of subtrees.
