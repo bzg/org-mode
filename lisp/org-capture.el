@@ -1649,6 +1649,8 @@ Of course, if exact position has been required, just put it there."
 	       ((and (listp where) (eq (car where) 'table-line))
 		(if (org-at-table-p)
 		    (save-excursion
+                      (require 'org-table-move)
+                      (declare-function org-table-goto-line "org-table-move" (N))
 		      (org-table-goto-line (nth 1 where))
                       (line-beginning-position))
 		  (point))))))

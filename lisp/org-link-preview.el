@@ -542,6 +542,7 @@ also use `org-link-preview-region'."
   (interactive nil org-mode)
   (org-link-preview-region nil t (point-min) (point-max)))
 
+;;;###autoload
 (defun org-link-preview-region (&optional include-linked refresh beg end)
   "Display link previews.
 
@@ -651,6 +652,7 @@ Previews are generated from the specs in
                                 org-link-preview-delay)
                       nil #'org-link-preview--process-queue org-buffer)))))))
 
+;;;###autoload
 (defun org-link-preview-clear (&optional beg end)
   "Clear link previews in region BEG to END."
   (interactive (and (use-region-p) (list (region-beginning) (region-end)))

@@ -35,21 +35,11 @@
 (require 'org-macs)
 (require 'org-fold)
 (require 'org-mode-common)
-(require 'org-table-align)
-(require 'org-table-move)
-(require 'org-move)
 (require 'org-narrow)
 (require 'org-list-core)
 
-(declare-function org-get-tags "org-tags" (&optional epom local))
-(declare-function org-link-preview-clear "org-link-preview" (&optional beg end))
-(declare-function org-link-preview-region "org-link-preview" (&optional include-linked refresh beg end))
-(declare-function org-cycle-level "org-edit-structure" ())
-(declare-function org-entry-end-position "org-property" ())
 (declare-function org-inlinetask-at-task-p "org-inlinetask" ())
 (declare-function org-inlinetask-toggle-visibility "org-inlinetask" (&optional state))
-
-(defvar org-startup-folded)
 
 (defvar-local org-cycle-global-status nil)
 (put 'org-cycle-global-status 'org-state t)
@@ -356,8 +346,18 @@ same as `S-TAB') also when called without prefix argument."
   (org-load-modules-maybe)
   (unless (or (run-hook-with-args-until-success 'org-cycle-tab-first-hook)
 	      (and org-cycle-level-after-item/entry-creation
-		   (or (org-cycle-level)
-		       (org-cycle-item-indentation))))
+		   (or (and
+                        (org-point-at-end-of-empty-headline)
+                        (progn
+                          (require 'org-edit-structure)
+                          (declare-function org-cycle-level "org-edit-structure" ())
+                          (org-cycle-level)))
+                       (and
+                        (org-at-item-p)
+                        (progn
+                          (require 'org-list-commands)
+                          (declare-function org-cycle-item-indentation "org-list-commands" ())
+		          (org-cycle-item-indentation))))))
     (when (and org-cycle-max-level
                (or (not (integerp org-cycle-max-level))
                    (< org-cycle-max-level 1)))
@@ -424,6 +424,9 @@ same as `S-TAB') also when called without prefix argument."
 		     (eq 'table.el (org-element-property :type element)))
 		(message (substitute-command-keys "\\<org-mode-map>\
 Use `\\[org-edit-special]' to edit table.el tables"))
+              (require 'org-table-align)
+              (declare-function org-table-justify-field-maybe "org-table-align" (&optional new))
+              (declare-function org-table-next-field "org-table-align" ())
 	      (org-table-justify-field-maybe)
 	      (call-interactively #'org-table-next-field)))
 	   ((run-hook-with-args-until-success
@@ -853,6 +856,8 @@ It works when `org-cycle-link-previews-display' is non-nil.
 STATE is the current outline visibility state.  It should be one of
 symbols `content', `all', `folded', `children', or `subtree'."
   (when org-cycle-link-previews-display
+    (declare-function org-link-preview-clear "org-link-preview" (&optional beg end))
+    (declare-function org-link-preview-region "org-link-preview" (&optional include-linked refresh beg end))
     (pcase state
       ('children
        (org-with-wide-buffer

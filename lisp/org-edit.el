@@ -28,6 +28,7 @@
 
 (require 'org-edit-structure)
 (require 'org-font-lock-common)
+(eval-when-compile (require 'org-table-fold)) ; org-table-with-shrunk-field
 
 (defcustom org-special-ctrl-k nil
   "Non-nil means that \\<org-mode-map>\\[org-kill-line] \
@@ -135,6 +136,8 @@ overwritten, and the table is not marked as requiring realignment."
     ;; Interactively, point should never be inside invisible regions
     (org-fold-core-suppress-folding-fix
       (self-insert-command N))
+    (require 'org-table-fold)
+    (declare-function org-table--shrunk-field "org-table-fold" ())
     (org-table-with-shrunk-field
      (save-excursion
        (skip-chars-forward "^|")

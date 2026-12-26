@@ -332,9 +332,8 @@ definition."
   (org-update-dblock))
 
 ;;;###autoload
-(eval-after-load 'org-mode
-  '(progn
-     (org-dynamic-block-define "columnview" #'org-columns-insert-dblock)))
+(with-eval-after-load 'org-dblock
+  (org-dynamic-block-define "columnview" #'org-columns-insert-dblock))
 
 (provide 'org-colview-dblock)
 

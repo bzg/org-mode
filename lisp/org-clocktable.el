@@ -36,6 +36,7 @@
 (require 'ol)
 (require 'org-font-lock-common)
 (require 'org-property)
+(require 'org-table-move)
 
 (defgroup org-clocktable nil
   "Options concerning the clock table in Org mode."

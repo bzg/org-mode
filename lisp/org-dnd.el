@@ -175,7 +175,10 @@ concerned files."
 (defun org--libreoffice-table-handler (_mimetype data)
   "Insert LibreOffice Calc table DATA as an Org table.
 DATA is in the TSV format."
+  (require 'org-table-create)
   (defvar org-table-convert-region-max-lines)
+  (declare-function org-table-convert-region "org-table-create"
+                    (beg0 end0 &optional separator))
   ;; Some LibreOffice versions have the null byte in the selection.
   ;; It should be safe to remove it.
   (when (string-search "\0" data)

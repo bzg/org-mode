@@ -26,6 +26,8 @@
 (require 'org-macs)
 (org-assert-version)
 
+(require 'org-loaddefs)
+
 (require 'pcomplete)
 (require 'org-element)
 (require 'org-mode-common)
@@ -33,6 +35,7 @@
 (require 'org-tags-core)
 (require 'org-macro)
 (require 'org-cycle)
+(require 'org-table-core)
 
 (defvar org-enforce-todo-dependencies)
 (defvar org-enforce-todo-checkbox-dependencies)
