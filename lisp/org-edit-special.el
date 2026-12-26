@@ -30,7 +30,6 @@
 (require 'org-element)
 (require 'org-priority-common)
 (require 'org-list-core)
-(require 'org-timestamp)
 (require 'org-fold)
 (require 'org-mode)
 (require 'org-todo)
@@ -46,6 +45,12 @@ This is the default behavior.  However, setting this to nil allows a
 convenient way to select a TODO state and bypass any logging associated
 with that."
   :group 'org-todo
+  :type 'boolean)
+
+(defcustom org-edit-timestamp-down-means-later nil
+  "Non-nil means S-down will increase the time in a time stamp.
+When nil, S-up will increase."
+  :group 'org-time
   :type 'boolean)
 
 (defcustom org-support-shift-select nil
