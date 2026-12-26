@@ -866,16 +866,6 @@ When region is active, move all the subtrees in region."
 	(org-cycle-hide-drawers 'all)
 	(org-cycle-show-empty-lines 'overview)))))
 
-;; FIXME: Is it really needed? Looks like a workaround for some bug.
-(defun org-remove-empty-overlays-at (pos)
-  "Remove outline overlays that do not contain non-white stuff."
-  (dolist (o (overlays-at pos))
-    (and (eq 'outline (overlay-get o 'invisible))
-	 (not (string-match-p
-             "\\S-" (buffer-substring (overlay-start o)
-				     (overlay-end o))))
-	 (delete-overlay o))))
-
 (defun org--move-subtree-down-1 (arg)
   "Move the current subtree down past ARG headlines of the same level."
   (org-preserve-local-variables
@@ -912,7 +902,6 @@ When region is active, move all the subtrees in region."
      (setq txt (buffer-substring beg end))
      (org-save-markers-in-region beg end)
      (delete-region beg end)
-     (when (eq org-fold-core-style 'overlays) (org-remove-empty-overlays-at beg))
      (unless (= beg (point-min)) (org-fold-region (1- beg) beg nil 'outline))
      (unless (bobp) (org-fold-region (1- (point)) (point) nil 'outline))
      (and (not (bolp)) (looking-at "\n") (forward-char 1))
