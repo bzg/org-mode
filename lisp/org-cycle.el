@@ -644,6 +644,8 @@ With a numeric prefix, show all headlines up to that level."
 
 (defun org-cycle-set-startup-visibility ()
   "Set the visibility required by startup options and properties."
+  (require 'org-mode)
+  (defvar org-startup-folded)
   (cond
    ;; `fold' is technically not allowed value, but it is often
    ;; intuitively tried by users by analogy with #+STARTUP: fold.
