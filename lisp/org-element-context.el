@@ -317,7 +317,10 @@ When ELEMENT is provided, it is considered to be element at point."
   (setq element (or element (save-match-data (org-element-at-point))))
   (when (org-element-type-p element 'src-block)
     (or (not inside)
-        (<= (org-element-value-begin element) (point) (org-element-value-end element)))))
+        ;; This is close to what we historically do, although
+        ;; the meaning of "between src lines" is a somewhat ambiguous.
+        (and (<= (org-element-value-begin element) (point))
+             (< (point) (org-element-value-end element))))))
 
 (defvar org-babel-src-block-regexp
   (concat

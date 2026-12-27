@@ -312,10 +312,7 @@ Also align node properties according to `org-property-format'."
 	     nil)
 	    ((and (eq type 'src-block)
 		  org-src-tab-acts-natively
-		  (> (line-beginning-position)
-		     (org-element-post-affiliated element))
-		  (< (line-beginning-position)
-                     (org-element-value-end element)))
+                  (org-in-src-block-p 'inside element))
              (let ((block-content-ind
                     (when (not (org-src-preserve-indentation-p element))
                       (org-with-point-at (org-element-property :begin element)

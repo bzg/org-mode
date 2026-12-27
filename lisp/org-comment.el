@@ -57,10 +57,7 @@ major mode."
   (declare-function org-indent-line "org-indent-static" ())
   (declare-function org-edit-src-exit "org-src")
   (declare-function org-edit-src-code "org-src")
-  (if (let ((element (org-element-at-point)))
-	(and (org-element-type-p element 'src-block)
-	     (<= (org-element-value-begin element) (point))
-	     (> (org-element-value-end element) (point))))
+  (if (org-in-src-block-p 'inside)
       (progn
         (require 'org-src)
         (org-babel-do-in-edit-buffer (call-interactively #'comment-dwim)))
