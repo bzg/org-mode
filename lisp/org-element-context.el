@@ -31,6 +31,21 @@
 (require 'org-element)
 (require 'org-mode-common)
 
+;;; General queries
+
+(defun org-on-element-p (&optional epom)
+  "Non-nil when point is on EPOM.
+EPOM is a point, element, or object.  Consider blank lines or white
+spaces after it as being outside."
+  (let ((element (org-element-at-point epom)))
+    (and (>= (point) (org-element-begin element))
+         (or (< (point) (org-element-pos-before-blank element))
+             (and (= (point) (org-element-pos-before-blank element))
+                  ;; In elements, like paragraph, :pos-before-blank
+                  ;; is at bol right after the element.
+                  ;; Do not consider that position "on" element.
+                  (not (org-with-wide-buffer (bolp))))))))
+
 ;;; Querying heading at point
 
 (defun org-before-first-heading-p ()

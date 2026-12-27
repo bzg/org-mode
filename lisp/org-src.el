@@ -374,13 +374,6 @@ END."
   "Remove overlay from current source buffer."
   (when (overlayp org-src--overlay) (delete-overlay org-src--overlay)))
 
-(defun org-src--on-datum-p (datum)
-  "Non-nil when point is on DATUM.
-DATUM is an element or an object.  Consider blank lines or white
-spaces after it as being outside."
-  (and (>= (point) (org-element-begin datum))
-       (< (point) (org-element-pos-before-blank datum))))
-
 (defun org-src--contents-for-write-back-1
     ( write-back-buf contents
       &optional indentation-offset preserve-fl source-tab-width write-back)
@@ -867,7 +860,7 @@ A coderef format regexp can only match at the end of a line."
   (let* ((context (org-element-context))
 	 (label (org-element-property :label context)))
     (unless (and (org-element-type-p context 'footnote-reference)
-		 (org-src--on-datum-p context))
+		 (org-on-element-p context))
       (user-error "Not on a footnote reference"))
     (unless label (user-error "Cannot edit remotely anonymous footnotes"))
     (let* ((definition (org-with-wide-buffer
@@ -938,7 +931,7 @@ Throw an error when not at such a table."
   (let ((element (org-element-at-point)))
     (unless (and (org-element-type-p element 'table)
 		 (eq (org-element-property :type element) 'table.el)
-		 (org-src--on-datum-p element))
+		 (org-on-element-p element))
       (user-error "Not in a table.el table"))
     (org-src--edit-element
      element
@@ -954,7 +947,7 @@ Throw an error when not at such a table."
   (interactive nil org-mode)
   (let ((context (org-element-context)))
     (unless (and (org-element-type-p context 'latex-fragment)
-		 (org-src--on-datum-p context))
+		 (org-on-element-p context))
       (user-error "Not on a LaTeX fragment"))
     (let* ((contents
 	    (buffer-substring-no-properties
@@ -1003,7 +996,7 @@ the LaTeX environment in the Org mode buffer."
   (interactive nil org-mode)
   (let ((element (org-element-at-point)))
     (unless (and (org-element-type-p element 'latex-environment)
-		 (org-src--on-datum-p element))
+		 (org-on-element-p element))
       (user-error "Not in a LaTeX environment"))
     (org-src--edit-element
      element
@@ -1028,7 +1021,7 @@ Throw an error when not at an export block."
   (interactive nil org-mode)
   (let ((element (org-element-at-point)))
     (unless (and (org-element-type-p element 'export-block)
-		 (org-src--on-datum-p element))
+		 (org-on-element-p element))
       (user-error "Not in an export block"))
     (let* ((lang-f-fallback #'fundamental-mode)
            (lang (or (if-let* ((lang
@@ -1062,7 +1055,7 @@ Throw an error when not at a comment block."
   (interactive nil org-mode)
   (let ((element (org-element-at-point)))
     (unless (and (org-element-type-p element 'comment-block)
-		 (org-src--on-datum-p element))
+		 (org-on-element-p element))
       (user-error "Not in a comment block"))
     (org-src--edit-element
      element
@@ -1093,7 +1086,7 @@ name of the sub-editing buffer."
   (let* ((element (org-element-at-point))
 	 (type (org-element-type element)))
     (unless (and (memq type '(example-block src-block))
-		 (org-src--on-datum-p element))
+		 (org-on-element-p element))
       (user-error "Not in a source or example block"))
     (let* ((lang
 	    (if (eq type 'src-block) (org-element-property :language element)
@@ -1136,7 +1129,7 @@ name of the sub-editing buffer."
   (interactive nil org-mode)
   (let ((context (org-element-context)))
     (unless (and (org-element-type-p context 'inline-src-block)
-		 (org-src--on-datum-p context))
+		 (org-on-element-p context))
       (user-error "Not on inline source code"))
     (let* ((lang (org-element-property :language context))
            (lang-f (org-src-get-lang-mode-if-bound lang #'fundamental-mode t))
@@ -1181,7 +1174,7 @@ the area in the Org mode buffer."
   (interactive nil org-mode)
   (let ((element (org-element-at-point)))
     (unless (and (org-element-type-p element 'fixed-width)
-		 (org-src--on-datum-p element))
+		 (org-on-element-p element))
       (user-error "Not in a fixed-width area"))
     (org-src--edit-element
      element
