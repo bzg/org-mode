@@ -1,4 +1,4 @@
-;;; org-colview-agenda.el--- Column View in Org Agenda            -*- lexical-binding: t; -*-
+;;; org-colview-agenda.el --- Column View in Org Agenda            -*- lexical-binding: t; -*-
 
 ;; Copyright (C) 2004-2026 Free Software Foundation, Inc.
 
