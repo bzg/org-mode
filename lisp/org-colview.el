@@ -1096,7 +1096,11 @@ Also sets `org-columns-top-level-marker' to the new position."
          (org-move-marker
           org-columns-top-level-marker
           (cond ((org-before-first-heading-p) (point-min))
-                ((org-entry-get nil "COLUMNS" t) org-entry-property-inherited-from)
+                ;; Ignore file-level COLUMNS: it only provides the format.
+                ((org-element-lineage-map (org-element-at-point)
+                     (lambda (el)
+                       (and (org-entry-get el "COLUMNS") (org-element-begin el)))
+                   '(headline) 'with-self 'first-match))
                 (t (org-back-to-heading t) (point)))))))
 
 (defun org-columns--set-scope (&optional global)

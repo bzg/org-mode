@@ -373,6 +373,19 @@ https://list.orgmode.org/bcced759-fae5-4509-a4af-8a6e41812b0e@gmail.com/T/#u."
       (let ((org-columns-default-format "%ITEM")) (org-columns))
       (org-map-entries
        (lambda () (get-char-property (point) 'org-columns-value))))))
+  ;; File-level COLUMNS only provides the format, not the scope.
+  (should
+   (equal
+    '(nil "H2" "H3" nil)
+    (org-test-with-temp-text
+	"#+COLUMNS: %ITEM
+* H1
+** <point>H2
+*** H3
+* H4"
+      (org-columns)
+      (org-map-entries
+       (lambda () (get-char-property (point) 'org-columns-value))))))
   ;; With a non-nil prefix argument, always view all document.
   (should
    (equal
@@ -2033,6 +2046,26 @@ CLOCK: [2022-11-03 06:05]--[2022-11-03 06:06] =>  0:01
 :END:
 ** H2.1"
       (let ((org-columns-default-format "%ITEM")) (org-update-dblock))
+      (buffer-substring-no-properties (point) (outline-next-heading)))))
+  ;; File-level COLUMNS does not change the captured subtree.
+  (should
+   (equal
+    "#+BEGIN: columnview :id id
+| ITEM |
+|------|
+| H2   |
+#+END:
+"
+    (org-test-with-temp-text
+	"#+COLUMNS: %ITEM
+* H
+<point>#+BEGIN: columnview :id id
+#+END:
+* H2
+:PROPERTIES:
+:ID: id
+:END:"
+      (org-update-dblock)
       (buffer-substring-no-properties (point) (outline-next-heading)))))
   ;; Test `:indent' parameter.
   (should
