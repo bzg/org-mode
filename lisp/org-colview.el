@@ -930,6 +930,8 @@ Where possible, use the standard interface for changing this line."
 	      ("TAGS"
 	       (lambda ()
 		 (org-with-point-at pom
+                   (require 'org-tags)
+                   (defvar org-fast-tag-selection-single-key)
 		   (let ((org-fast-tag-selection-single-key
 			  (if (eq org-fast-tag-selection-single-key 'expert)
 			      t

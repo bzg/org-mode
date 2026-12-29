@@ -34,12 +34,12 @@
 (require 'org-move)
 (require 'org-map)
 (require 'org-edit-structure-common)
-(require 'org-tags)
 (require 'org-timestamp)
 (require 'org-priority-common)
 (require 'org-property)
 (require 'org-cycle)
 (require 'org-clock-common)
+(require 'org-tags-align)
 
 (declare-function org-inlinetask-in-task-p "org-inlinetask")
 (declare-function org-inlinetask-goto-end "org-inlinetask")

@@ -104,7 +104,7 @@
   (declare (obsolete "use `org-make-tag-string' instead." "9.2"))
   (org-make-tag-string (org-get-tags nil t)))
 
-(declare-function org-align-tags "org-tags")
+(declare-function org-align-tags "org-tags-align")
 (defun org-align-all-tags ()
   "Align the tags in all headings."
   (declare (obsolete "use `org-align-tags' instead." "9.2"))

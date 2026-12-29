@@ -66,6 +66,7 @@
 (require 'org-font-lock)
 (require 'org-todo)
 (require 'org-mode)
+(require 'org-tags)
 
 (declare-function diary-add-to-list "diary-lib"
                   (date string specifier &optional marker globcolor literal))

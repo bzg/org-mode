@@ -146,6 +146,7 @@
 (require 'org-sparse-tree)
 (require 'org-footnote)
 (require 'org-mode)
+(require 'org-tags)
 
 (defvar org-agenda-allow-remote-undo)
 (defvar org-agenda-undo-list)

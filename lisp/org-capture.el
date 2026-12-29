@@ -58,6 +58,7 @@
 (require 'org-table-align)
 (require 'org-property-search)
 (require 'org-todo)
+(require 'ol-core)
 
 ;; Dynamically scoped in org-read-date.el
 (defvar org-time-was-given)

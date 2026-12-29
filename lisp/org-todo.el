@@ -35,6 +35,7 @@
 (require 'org-planning)
 (require 'org-list-core)
 (require 'org-clock-common)
+(require 'org-tags-align)
 
 (declare-function org-inlinetask-in-task-p "org-inlinetask" ())
 

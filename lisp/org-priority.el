@@ -181,10 +181,10 @@ interactive prompt, it will automatically be converted to uppercase."
 		  (insert " " org-priority-prefix new-value-string org-priority-suffix))
 	      (goto-char (match-beginning 3))
 	      (insert org-priority-prefix new-value-string org-priority-suffix " "))))
-        ;; In org-tags.el
-	(when (bound-and-true-p org-auto-align-tags)
-          (declare-function org-align-tags "org-tags" (&optional all))
-          (org-align-tags)))
+        (require 'org-tags-align)
+        (defvar org-auto-align-tags)
+        (declare-function org-align-tags "org-tags-align" (&optional all))
+	(when org-auto-align-tags (org-align-tags)))
       (if remove
 	  (message "Priority removed")
 	(message "Priority of current item set to %s" new-value-string)))))
