@@ -52,7 +52,6 @@
 (require 'ol-core)
 (require 'org-fold-core)
 (require 'org-macs)
-(require 'org-refile)
 (require 'org-element)
 (require 'org-diary-lib)
 (require 'org-agenda-files)
@@ -60,7 +59,7 @@
 (require 'org-agenda-search)
 (require 'org-agenda-line-format)
 (require 'org-agenda-diary)
-(require 'org-edit-structure-common)
+(require 'org-edit-structure)
 (require 'org-indirect-buffer)
 (require 'org-mode-common)
 (require 'org-font-lock)
@@ -6299,6 +6298,11 @@ RFLOC can be a refile location obtained in a different way.
 
 When NO-UPDATE is non-nil, don't redo the agenda buffer."
   (interactive "P" org-agenda-mode)
+  (require 'org-refile)
+  (defvar org-refile-allow-creating-parent-nodes)
+  (declare-function org-refile-get-location "org-refile" (&optional prompt default-buffer new-nodes))
+  (declare-function org-refile-goto-last-stored "org-refile" ())
+  (declare-function org-refile-cache-clear "org-refile" ())
   (cond
    ((member goto '(0 (64)))
     (org-refile-cache-clear))
@@ -7726,6 +7730,9 @@ The prefix arg is passed through to the command if possible."
 				   org-agenda-bulk-custom-functions
 				   "")))))
   (catch 'exit
+    (require 'org-refile)
+    (defvar org-log-refile)
+    (defvar org-refile-allow-creating-parent-nodes)
     (let* ((org-log-refile (if org-log-refile 'time nil))
 	   (entries (reverse org-agenda-bulk-marked-entries))
 	   (org-overriding-default-time
