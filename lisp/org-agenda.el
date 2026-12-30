@@ -5585,6 +5585,7 @@ When optional argument BACKWARD is set, go backward."
 	       (move-beginning-of-line 1)
 	       (message "No %s block" (if backward "previous" "further")))))))
 
+;;;###autoload
 (defun org-agenda-later (arg)
   "Go forward in time by the current span in the agenda buffer.
 With prefix ARG, go forward that many times the current span.
@@ -5632,6 +5633,7 @@ See also:
       (org-agenda-find-same-or-today-or-agenda cnt))
     (set-window-start nil wstart 'noforce)))
 
+;;;###autoload
 (defun org-agenda-earlier (arg)
   "Go backward in time by the current span in the agenda buffer.
 With prefix ARG, go backward that many times the current span.

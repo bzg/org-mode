@@ -208,7 +208,8 @@ This function is only useful when called from Agenda buffer."
 	   (,undo2 (with-current-buffer ,buffer buffer-undo-list))
 	   ,c1 ,c2)
        ,@body
-       (when org-agenda-allow-remote-undo
+       (when (bound-and-true-p org-agenda-allow-remote-undo)
+         (require 'org-agenda)
 	 (setq ,c1 (org-verify-change-for-undo
 		    ,undo1 (with-current-buffer ,buf1 buffer-undo-list))
 	       ,c2 (org-verify-change-for-undo

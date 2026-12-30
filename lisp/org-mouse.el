@@ -139,23 +139,9 @@
 (require 'org-macs)
 (org-assert-version)
 
-(require 'cl-lib)
-(require 'outline)
-(require 'org-edit)
-(require 'org-todo)
-(require 'org-sparse-tree)
-(require 'org-footnote)
-(require 'org-mode)
-(require 'org-tags)
-
-(defvar org-agenda-allow-remote-undo)
-(defvar org-agenda-undo-list)
-(defvar org-agenda-custom-commands)
-(declare-function org-agenda-change-all-lines "org-agenda"
-		  (newhead hdmarker &optional fixface just-this))
-(declare-function org-verify-change-for-undo "org-agenda" (l1 l2))
-(declare-function org-agenda-earlier "org-agenda" (arg))
-(declare-function org-agenda-later "org-agenda" (arg))
+(require 'org-element)
+(require 'org-move)
+(require 'org-edit-structure)
 
 (defvar org-mouse-main-buffer nil
   "Active buffer for mouse operations.")
@@ -533,7 +519,7 @@ SCHEDULED: or DEADLINE: or ANYTHINGLIKETHIS:"
       ,@(org-mouse-keyword-menu
 	 (sort (mapcar #'car (org-get-buffer-tags))
                #'org-tags-sort)
-         (lambda (tag) (org-tags-sparse-tree nil tag)))
+         (lambda (tag) (org-match-sparse-tree nil tag)))
       "--"
       ["Custom Tag ..." org-tags-sparse-tree t])
      ["Check Phrase ..." org-occur]
@@ -550,10 +536,12 @@ SCHEDULED: or DEADLINE: or ANYTHINGLIKETHIS:"
      ["Display Calendar" org-goto-calendar t]
      "--"
      ,@(org-mouse-keyword-menu
-	(mapcar #'car org-agenda-custom-commands)
+        (when (bound-and-true-p org-agenda-custom-commands)
+	  (mapcar #'car org-agenda-custom-commands))
         (lambda (key) (org-agenda nil key))
 	nil
         (lambda (key)
+          (defvar org-agenda-custom-commands)
           (let ((entry (assoc key org-agenda-custom-commands)))
             (org-mouse-clip-text
              (cond
@@ -1017,6 +1005,8 @@ This means, between the beginning of line and the point."
 (defun org-mouse-do-remotely (command)
   ;;  (org-agenda-check-no-diary)
   (when (get-text-property (point) 'org-marker)
+    (require 'org-agenda)
+    (defvar org-agenda-undo-list)
     (let* ((anticol (- (line-end-position) (point)))
 	   (marker (get-text-property (point) 'org-marker))
 	   (buffer (marker-buffer marker))
@@ -1031,6 +1021,7 @@ This means, between the beginning of line and the point."
 			   (org-end-of-subtree nil t)
 			   (unless (eobp) (forward-char 1))
 			   (point-marker))))
+          (declare-function org-verify-change-for-undo "org-agenda" (l1 l2))
 	  (org-with-remote-undo buffer
 	    (with-current-buffer buffer
 	      (widen)
@@ -1046,6 +1037,8 @@ This means, between the beginning of line and the point."
 	      (unless (eq (marker-position marker) (marker-position endmarker))
 		(setq newhead (org-get-heading))))
 	    (forward-line 1)
+            (declare-function org-agenda-change-all-lines "org-agenda"
+                              (newhead hdmarker &optional fixface just-this))
 	    (save-excursion
 	      (org-agenda-change-all-lines newhead hdmarker 'fixface))))
 	t))))
