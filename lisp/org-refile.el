@@ -29,16 +29,12 @@
 (org-assert-version)
 
 (require 'org-agenda-files)
-(require 'org-log-note)
 (require 'org-edit-structure)
 (require 'org-mark-ring)
 (require 'org-bookmark)
 (require 'org-mode-common)
-(defvar org-clock-hd-marker)
-(defvar org-clock-heading)
 
 (declare-function org-inlinetask-remove-END-maybe "org-inlinetask" ())
-(defvar org-odd-levels-only)
 
 (defgroup org-refile nil
   "Options concerning refiling entries in Org mode."
@@ -433,6 +429,9 @@ So if `org-refile' would append the entry as the last entry under
 the target heading, `org-refile-reverse' will prepend it as the
 first entry, and vice-versa."
   (interactive "P" org-mode)
+  (require 'org-log-note)
+  (defvar org-reverse-note-order)
+  (declare-function org-notes-order-reversed-p "org-log-note" ())
   (let ((org-reverse-note-order (not (org-notes-order-reversed-p))))
     (org-refile arg default-buffer rfloc msg)))
 
@@ -606,11 +605,15 @@ prefix argument (\\`C-u C-u C-u C-c C-w')."
 	         (cond
 		  ((not org-log-refile))
 		  (regionp
+                   (require 'org-log-note)
+                   (declare-function org-add-log-setup "org-log-note" (&optional purpose state prev-state how extra))
 		   (org-map-region
 		    (lambda () (org-add-log-setup 'refile nil nil 'time))
 		    (point)
 		    (+ (point) (- region-end region-start))))
 		  (t
+                   (require 'org-log-note)
+                   (declare-function org-add-log-setup "org-log-note" (&optional purpose state prev-state how extra))
 		   (org-add-log-setup 'refile nil nil org-log-refile)))
 	         (and org-auto-align-tags
 		      (let ((org-loop-over-headlines-in-active-region nil))
