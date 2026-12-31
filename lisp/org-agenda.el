@@ -3040,6 +3040,18 @@ FILTER-ALIST is an alist of filters we need to apply when
     (setq org-agenda-pre-window-conf
 	  (or wconf org-agenda-pre-window-conf))))
 
+(defun org-agenda--insert-block-separator ()
+  "Insert block separator at `point-max'."
+  (setq buffer-read-only nil)
+  (goto-char (point-max))
+  (unless (or (bobp) org-agenda-compact-blocks
+	      (not org-agenda-block-separator))
+    (insert "\n"
+	    (if (stringp org-agenda-block-separator)
+		org-agenda-block-separator
+	      (make-string (window-max-chars-per-line) org-agenda-block-separator))
+	    "\n")))
+
 (defun org-agenda-prepare (&optional name)
   (let ((filter-alist (when org-agenda-persistent-filter
 			(with-current-buffer
@@ -3058,15 +3070,7 @@ FILTER-ALIST is an alist of filters we need to apply when
 	  (throw 'exit "Sticky Agenda buffer, use `r' to refresh"))
       (if org-agenda-multi
 	  (progn
-	    (setq buffer-read-only nil)
-	    (goto-char (point-max))
-	    (unless (or (bobp) org-agenda-compact-blocks
-			(not org-agenda-block-separator))
-	      (insert "\n"
-		      (if (stringp org-agenda-block-separator)
-			  org-agenda-block-separator
-			(make-string (window-max-chars-per-line) org-agenda-block-separator))
-		      "\n"))
+	    (org-agenda--insert-block-separator)
 	    (narrow-to-region (point) (point-max)))
 	(setq org-todo-keywords-for-agenda nil)
 	(setq org-done-keywords-for-agenda nil)
