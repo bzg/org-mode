@@ -4271,51 +4271,64 @@ You can also use this function as a filter, by returning nil for lines
 you don't want to have in the agenda at all.  For this application, you
 could bind the variable in the options section of a custom command.")
 
+(defun org-agenda-sort-entries (entries)
+  "Sort ENTRIES list according.  Return the sorted list."
+  (when org-agenda-before-sorting-filter-function
+    (setq entries (delq nil (mapcar org-agenda-before-sorting-filter-function entries))))
+  (mapcar #'identity (sort entries #'org-entries-lessp)))
+
+(defun org-agenda-apply-limits (entries &optional agenda-type)
+  "Limit ENTRIES for the agenda TYPE.  Return filtered out entries.
+The ENTRIES are dropped/retained according to `org-agenda-max-todos',
+`org-agenda-max-effort', `org-agenda-max-tags', and
+`org-agenda-max-entries'."
+  (let ((max-effort (cond ((listp org-agenda-max-effort)
+			   (cdr (assoc agenda-type org-agenda-max-effort)))
+			  (t org-agenda-max-effort)))
+	(max-todo (cond ((listp org-agenda-max-todos)
+			 (cdr (assoc agenda-type org-agenda-max-todos)))
+			(t org-agenda-max-todos)))
+	(max-tags (cond ((listp org-agenda-max-tags)
+			 (cdr (assoc agenda-type org-agenda-max-tags)))
+			(t org-agenda-max-tags)))
+	(max-entries (cond ((listp org-agenda-max-entries)
+			    (cdr (assoc agenda-type org-agenda-max-entries)))
+			   (t org-agenda-max-entries))))
+    (when max-effort
+      (setq entries
+            (org-agenda-limit-entries
+	     entries 'effort-minutes max-effort
+	     (lambda (e) (or e (if org-agenda-sort-noeffort-is-high
+			      32767 -1))))))
+    (when max-todo
+      (setq entries (org-agenda-limit-entries entries 'todo-state max-todo)))
+    (when max-tags
+      (setq entries (org-agenda-limit-entries entries 'tags max-tags)))
+    (when max-entries
+      (setq entries (org-agenda-limit-entries entries 'org-hd-marker max-entries)))
+    entries))
+
 (defun org-agenda-finalize-entries (list &optional type)
   "Sort, limit and concatenate the LIST of agenda items.
 The optional argument TYPE tells the agenda type."
-  (let ((max-effort (cond ((listp org-agenda-max-effort)
-			   (cdr (assoc type org-agenda-max-effort)))
-			  (t org-agenda-max-effort)))
-	(max-todo (cond ((listp org-agenda-max-todos)
-			 (cdr (assoc type org-agenda-max-todos)))
-			(t org-agenda-max-todos)))
-	(max-tags (cond ((listp org-agenda-max-tags)
-			 (cdr (assoc type org-agenda-max-tags)))
-			(t org-agenda-max-tags)))
-	(max-entries (cond ((listp org-agenda-max-entries)
-			    (cdr (assoc type org-agenda-max-entries)))
-			   (t org-agenda-max-entries))))
-    ;; Make sure that read-only is not set on entries.  Agenda expects
-    ;; all the inserted text to be editable, while e.g. column view
-    ;; may apply read-only text properties in org buffers.
-    (mapc (lambda (entry)
-            (remove-text-properties
-             0 (length entry)
-             '(read-only nil)
-             entry))
-          list)
-    (when org-agenda-before-sorting-filter-function
-      (setq list
-	    (delq nil
-		  (mapcar
-		   org-agenda-before-sorting-filter-function list))))
-    (setq list (mapcar #'org-agenda-highlight-todo list)
-	  list (mapcar #'identity (sort list #'org-entries-lessp)))
-    (when max-effort
-      (setq list (org-agenda-limit-entries
-		  list 'effort-minutes max-effort
-		  (lambda (e) (or e (if org-agenda-sort-noeffort-is-high
-					most-positive-fixnum -1))))))
-    (when max-todo
-      (setq list (org-agenda-limit-entries list 'todo-state max-todo)))
-    (when max-tags
-      (setq list (org-agenda-limit-entries list 'tags max-tags)))
-    (when max-entries
-      (setq list (org-agenda-limit-entries list 'org-hd-marker max-entries)))
-    (when (and org-agenda-dim-blocked-tasks org-blocker-hook)
-      (setq list (mapcar #'org-agenda--mark-blocked-entry list)))
-    (mapconcat #'identity list "\n")))
+  ;; Make sure that read-only is not set on entries.  Agenda expects
+  ;; all the inserted text to be editable, while e.g. column view
+  ;; may apply read-only text properties in org buffers.
+  (mapc (lambda (entry)
+          (remove-text-properties
+           0 (length entry)
+           '(read-only nil)
+           entry))
+        list)
+  ;; Sort entries.
+  (setq list (org-agenda-sort-entries list))
+  ;; Limit the number of entries.
+  (setq list (org-agenda-apply-limits list type))
+  ;; Fontify entries.
+  (setq list (mapcar #'org-agenda-highlight-todo list))
+  (when (and org-agenda-dim-blocked-tasks org-blocker-hook)
+    (setq list (mapcar #'org-agenda--mark-blocked-entry list)))
+  (mapconcat #'identity list "\n"))
 
 (defun org-agenda-limit-entries (list prop limit &optional fn)
   "Limit the number of agenda entries."
