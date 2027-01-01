@@ -207,24 +207,27 @@ This function is called just before displaying the agenda.  If
 you want to add your own functions to the finalization of the
 agenda display, configure `org-agenda-finalize-hook'."
   (unless org-agenda-multi
-    (org-agenda-format-buffer)
     (let ((inhibit-read-only t))
-      (setq org-agenda-type (org-get-at-bol 'org-agenda-type))
-      (setq org-agenda-represented-tags nil
-	    org-agenda-represented-categories nil)
-      (when (bound-and-true-p org-overriding-columns-format)
-	(setq-local org-local-columns-format
-		    org-overriding-columns-format))
-      (when org-agenda-view-columns-initially
-	(org-agenda-columns))
-      (org-agenda-apply-all-filters)
-      (when org-agenda-entry-text-mode
-        (require 'org-agenda-entry-text-mode)
-        (declare-function org-agenda-entry-text-hide "org-agenda-entry-text-mode" ())
-        (declare-function org-agenda-entry-text-show "org-agenda-entry-text-mode" ())
-	(org-agenda-entry-text-hide)
-	(org-agenda-entry-text-show))
-      (add-hook 'kill-buffer-hook #'org-agenda-reset-markers 'append 'local)
+      (save-excursion
+        (goto-char (point-min))
+        (setq org-agenda-type (org-get-at-bol 'org-agenda-type))
+        ;; org-agenda-format-buffer needs `org-agenda-type'
+        (org-agenda-format-buffer)
+        (setq org-agenda-represented-tags nil
+	      org-agenda-represented-categories nil)
+        (when (bound-and-true-p org-overriding-columns-format)
+	  (setq-local org-local-columns-format
+		      org-overriding-columns-format))
+        (when org-agenda-view-columns-initially
+	  (org-agenda-columns))
+        (when org-agenda-entry-text-mode
+          (require 'org-agenda-entry-text-mode)
+          (declare-function org-agenda-entry-text-hide "org-agenda-entry-text-mode" ())
+          (declare-function org-agenda-entry-text-show "org-agenda-entry-text-mode" ())
+	  (org-agenda-entry-text-hide)
+	  (org-agenda-entry-text-show))
+        (org-agenda-apply-all-filters)
+        (add-hook 'kill-buffer-hook #'org-agenda-reset-markers 'append 'local))
       (run-hooks 'org-agenda-finalize-hook))))
 
 ;;; Major mode definition
