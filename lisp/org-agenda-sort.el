@@ -286,7 +286,7 @@ The ENTRIES are dropped/retained according to `org-agenda-max-todos',
             (org-agenda-limit-entries
 	     entries 'effort-minutes max-effort
 	     (lambda (e) (or e (if org-agenda-sort-noeffort-is-high
-			      32767 -1))))))
+			      most-positive-fixnum -1))))))
     (when max-todo
       (setq entries (org-agenda-limit-entries entries 'todo-state max-todo)))
     (when max-tags
