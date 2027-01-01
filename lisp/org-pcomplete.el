@@ -281,10 +281,6 @@ keywords relative to each registered export backend."
 
 (defun pcomplete/org-mode/file-option/priorities ()
   "Complete arguments for the #+PRIORITIES file option."
-  (require 'org-priority)
-  (defvar org-priority-highest)
-  (defvar org-priority-lowest)
-  (defvar org-priority-default)
   (pcomplete-here
    (list (format "%s %s %s"
                  (org-priority-to-string org-priority-highest)
