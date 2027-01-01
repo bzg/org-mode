@@ -3010,6 +3010,17 @@ generating a new one."
 ABUF is the buffer for the agenda window.
 FILTER-ALIST is an alist of filters we need to apply when
 `org-agenda-persistent-filter' is non-nil."
+  (org-agenda--prepare-window-1 abuf)
+  ;; ABUF is made current by `org-agenda--prepare-window-1'.
+  ;; We are now setting filter buffer-locally.
+  (setq org-agenda-tag-filter (cdr (assq 'tag filter-alist)))
+  (setq org-agenda-category-filter (cdr (assq 'cat filter-alist)))
+  (setq org-agenda-effort-filter (cdr (assq 'effort filter-alist)))
+  (setq org-agenda-regexp-filter (cdr (assq 're filter-alist))))
+
+(defun org-agenda--prepare-window-1 (abuf)
+  "Setup agenda buffer in the window.
+ABUF is the buffer for the agenda window."
   (let* ((awin (get-buffer-window abuf)) wconf)
     (cond
      ((equal (current-buffer) abuf) nil)
@@ -3029,10 +3040,6 @@ FILTER-ALIST is an alist of filters we need to apply when
       (pop-to-buffer abuf '(org-display-buffer-full-frame)))
      ((eq org-agenda-window-setup 'reorganize-frame)
       (pop-to-buffer abuf '(org-display-buffer-split))))
-    (setq org-agenda-tag-filter (cdr (assq 'tag filter-alist)))
-    (setq org-agenda-category-filter (cdr (assq 'cat filter-alist)))
-    (setq org-agenda-effort-filter (cdr (assq 'effort filter-alist)))
-    (setq org-agenda-regexp-filter (cdr (assq 're filter-alist)))
     ;; Additional test in case agenda is invoked from within agenda
     ;; buffer via elisp link.
     (unless (equal (current-buffer) abuf)
