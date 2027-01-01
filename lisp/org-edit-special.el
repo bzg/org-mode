@@ -32,7 +32,6 @@
 (require 'org-list-core)
 (require 'org-fold)
 (require 'org-mode)
-(require 'org-todo)
 (require 'org-edit-structure)
 
 (declare-function org-inlinetask-in-task-p "org-inlinetask")
@@ -637,6 +636,9 @@ variable for more information."
     (call-interactively #'org-timestamp-up-day))
    ((and (not (memq org-support-shift-select '(always except-timestamps everywhere)))
 	 (org-at-heading-p))
+    (require 'org-todo)
+    (defvar org-inhibit-logging)
+    (defvar org-inhibit-blocking)
     (let ((org-inhibit-logging
 	   (not org-treat-S-cursor-todo-selection-as-state-change))
 	  (org-inhibit-blocking
@@ -689,6 +691,9 @@ variable for more information."
     (call-interactively #'org-timestamp-down-day))
    ((and (not (memq org-support-shift-select '(always except-timestamps everywhere)))
 	 (org-at-heading-p))
+    (require 'org-todo)
+    (defvar org-inhibit-logging)
+    (defvar org-inhibit-blocking)
     (let ((org-inhibit-logging
 	   (not org-treat-S-cursor-todo-selection-as-state-change))
 	  (org-inhibit-blocking
@@ -1018,6 +1023,7 @@ Use `\\[org-edit-special]' to edit table.el tables")))
   "Abort storing current note, or show just branches."
   (interactive)
   (cond (org-finish-function
+         (defvar org-note-abort) ; only needed when org-log-note is loaded
 	 (let ((org-note-abort t)) (funcall org-finish-function)))
 	((org-before-first-heading-p)
 	 (org-fold-show-branches-buffer)
