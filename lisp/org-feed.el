@@ -94,18 +94,9 @@
 (require 'org-mark-ring)
 (require 'org-move)
 (require 'org-edit-structure)
+(require 'org-capture)
 
-(declare-function url-retrieve-synchronously "url"
-                  (url &optional silent inhibit-cookies timeout))
-(declare-function xml-node-children "xml" (node))
-(declare-function xml-get-children "xml" (node child-name))
-(declare-function xml-get-attribute "xml" (node attribute))
-(declare-function xml-get-attribute-or-nil "xml" (node attribute))
-(declare-function xml-substitute-special "xml" (string))
-
-(declare-function org-capture-escaped-% "org-capture" ())
-(declare-function org-capture-expand-embedded-elisp "org-capture" (&optional mark))
-(declare-function org-capture-inside-embedded-elisp-p "org-capture" ())
+(require 'xml)
 
 (defgroup org-feed  nil
   "Options concerning RSS feeds as inputs for Org files."
