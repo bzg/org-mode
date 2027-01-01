@@ -40,7 +40,7 @@
 
 (require 'cl-lib)
 (require 'org-list-edit)
-(require 'org-notify)
+(require 'org-notify-core)
 (require 'org-property)
 
 (defvar org-timer-start-time nil

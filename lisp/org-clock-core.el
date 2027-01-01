@@ -38,7 +38,7 @@
 (require 'org-clock-common)
 (require 'org-clock-sum)
 (require 'org-idle)
-(require 'org-notify)
+(require 'org-notify-core)
 
 ;;; Global variables
 

@@ -1,4 +1,4 @@
-;;; org-notify.el --- Display notifications -*- lexical-binding: t; -*-
+;;; org-notify-core.el --- Display notifications -*- lexical-binding: t; -*-
 
 ;; Copyright (C) 2004-2026 Free Software Foundation, Inc.
 
@@ -140,6 +140,6 @@ If CLOCK-SOUND is non-nil, it overrides `org-clock-sound'."
 		  (play-sound-file file)
 		(error (beep t) (beep t))))))))))
 
-(provide 'org-notify)
+(provide 'org-notify-core)
 
-;;; org-notify.el ends here
+;;; org-notify-core.el ends here
