@@ -45,10 +45,7 @@
 (require 'org-macs)
 (org-assert-version)
 
-(require 'doc-view)
 (require 'ol)
-
-(declare-function image-mode-window-get "image-mode" (prop &optional winprops))
 
 (org-link-set-parameters "docview"
 			 :follow #'org-docview-open
@@ -79,11 +76,16 @@
     (if (file-exists-p path)
         (org-open-file path 1)
       (error "No such file: %s" path))
-    (when page (doc-view-goto-page page))))
+    (when page
+      (require 'doc-view)
+      (declare-function doc-view-goto-page "doc-view" (page))
+      (doc-view-goto-page page))))
 
 (defun org-docview-store-link (&optional _interactive?)
   "Store a link to a docview buffer."
   (when (eq major-mode 'doc-view-mode)
+    ;; image-mode.el is loaded by doc-view.el
+    (declare-function image-mode-window-get "image-mode" (prop &optional winprops))
     ;; This buffer is in doc-view-mode
     (let* ((path buffer-file-name)
 	   (page (image-mode-window-get 'page))
