@@ -43,18 +43,6 @@
 (require 'org-property)
 (require 'org-tags-core)
 
-(declare-function org-babel-combine-header-arg-lists "ob-core" (original &rest others))
-(declare-function org-babel-get-src-block-info "ob-core" (&optional no-eval datum))
-(declare-function org-export-backend-options "ox" (cl-x) t)
-(declare-function org-link-heading-search-string "ol" (&optional string))
-(declare-function org-export-backend-name "ox" (cl-x) t)
-
-(defvar org-babel-common-header-args-w-values)
-(defvar org-export-default-language)
-(defvar org-export-exclude-tags)
-(defvar org-export-select-tags)
-(defvar org-startup-options)
-
 (defconst org-options-keywords
   '("ARCHIVE:" "AUTHOR:" "BIBLIOGRAPHY:" "BIND:" "CATEGORY:" "CITE_EXPORT:"
     "COLUMNS:" "CREATOR:" "DATE:" "DESCRIPTION:" "DRAWERS:" "EMAIL:"
@@ -222,9 +210,12 @@ When completing for #+STARTUP, for example, this function returns
 Export keywords include options, block names, attributes and
 keywords relative to each registered export backend."
   (let (keywords)
-    (dolist (backend
-	     (bound-and-true-p org-export-registered-backends)
-	     (delq nil keywords))
+    (require 'ox-backend)
+    (defvar org-export-registered-backends)
+    (declare-function org-export-backend-name "ox-backend" (backend))
+    (declare-function org-export-backend-options "ox-backend" (backend))
+    (dolist (backend org-export-registered-backends
+	             (delq nil keywords))
       ;; Backend name (for keywords, like #+LATEX:)
       (push (upcase (symbol-name (org-export-backend-name backend))) keywords)
       ;; Backend attributes, like #+ATTR_LATEX:
@@ -262,6 +253,7 @@ keywords relative to each registered export backend."
 (defun pcomplete/org-mode/file-option/exclude_tags ()
   "Complete arguments for the #+EXCLUDE_TAGS file option."
   (require 'ox)
+  (defvar org-export-exclude-tags)
   (pcomplete-here
    (and org-export-exclude-tags
 	(list (mapconcat #'identity org-export-exclude-tags " ")))))
@@ -275,6 +267,7 @@ keywords relative to each registered export backend."
 (defun pcomplete/org-mode/file-option/language ()
   "Complete arguments for the #+LANGUAGE file option."
   (require 'ox)
+  (defvar org-export-default-language)
   (pcomplete-here
    (pcomplete-uniquify-list
     (list org-export-default-language "en"))))
@@ -290,6 +283,7 @@ keywords relative to each registered export backend."
 (defun pcomplete/org-mode/file-option/select_tags ()
   "Complete arguments for the #+SELECT_TAGS file option."
   (require 'ox)
+  (defvar org-export-select-tags)
   (pcomplete-here
    (and org-export-select-tags
 	(list (mapconcat #'identity org-export-select-tags " ")))))
@@ -384,6 +378,8 @@ This needs more work, to handle headings with lots of spaces in them."
 	  (save-excursion
 	    (goto-char (point-min))
 	    (let (tbl)
+              (require 'ol)
+              (declare-function org-link-heading-search-string "ol" (&optional string remove-pipe-chars))
 	      (while (re-search-forward org-outline-regexp nil t)
 		;; Remove the leading asterisk from
 		;; `org-link-heading-search-string' result.
@@ -440,6 +436,10 @@ This needs more work, to handle headings with lots of spaces in them."
   "Complete the arguments of a source block.
 Complete a language in the first field, the header arguments and
 switches."
+  (require 'ob-core)
+  (defvar org-babel-common-header-args-w-values)
+  (declare-function org-babel-combine-header-arg-lists "ob-core" (original &rest others))
+  (declare-function org-babel-get-src-block-info "ob-core" (&optional no-eval datum))
   (pcomplete-here
    (mapcar
     (lambda(x) (symbol-name (nth 3 x)))
