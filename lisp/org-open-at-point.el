@@ -39,6 +39,14 @@
   (mouse-set-point ev)
   (org-open-at-point 'in-emacs))
 
+(defun org-agenda-copy-local-variable (var)
+  "Get a variable from a referenced buffer and install it here."
+  (let ((m (org-get-at-bol 'org-marker)))
+    (when (and m (buffer-live-p (marker-buffer m)))
+      (set (make-local-variable var)
+	   (with-current-buffer (marker-buffer m)
+	     (symbol-value var))))))
+
 ;;;###autoload
 (defun org-open-at-mouse (ev)
   "Open file link or URL at mouse.
@@ -48,7 +56,6 @@ See the docstring of `org-open-file' for details."
   (when (eq major-mode 'org-agenda-mode)
     ;; FIXME: `org-link-abbrev-alist-local' is obsolete
     ;; but we cannot replace it with the Org parser.
-    (declare-function org-agenda-copy-local-variable "org-agenda" (var))
     (org-agenda-copy-local-variable 'org-link-abbrev-alist-local))
   ;; FIXME: This feature is actually unreliable - if we are in non-Org
   ;; buffer and the link happens to be inside what Org parser
@@ -333,7 +340,6 @@ there is one, return it."
 (defvar org-agenda-buffer-name)
 (defun org-follow-timestamp-link ()
   "Open an agenda view for the timestamp date/range at point."
-  (require 'org-agenda)
   ;; Avoid changing the global value.
   (let ((org-agenda-buffer-name org-agenda-buffer-name))
     (cond

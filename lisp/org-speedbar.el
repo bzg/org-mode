@@ -27,7 +27,6 @@
 (org-assert-version)
 
 (require 'org-fold)
-(require 'org-agenda)
 (require 'speedbar)
 
 (defvar org-speedbar-restriction-lock-overlay (make-overlay 1 1)
@@ -44,7 +43,12 @@ If there is already a restriction lock at the location, remove it.
 
 To get rid of the restriction, use `\\[org-agenda-remove-restriction-lock]'."
   (interactive)
-  (require 'org-agenda)
+  (require 'org-agenda-files)
+  (defvar org-agenda-overriding-restriction)
+  (defvar org-agenda-restriction-lock-overlay)
+  (declare-function org-agenda-remove-restriction-lock "org-agenda-files" (&optional noupdate))
+  (require 'org-agenda-mode)
+  (declare-function org-agenda-maybe-redo "org-agenda-mode" ())
   (let (p m tp np dir txt)
     (cond
      ((setq p (text-property-any (line-beginning-position) (line-end-position)

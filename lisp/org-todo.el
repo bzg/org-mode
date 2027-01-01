@@ -323,10 +323,7 @@ nil or a string to be used for the todo mark." )
   "Like `org-todo' but the time of change will be 23:59 of yesterday."
   (interactive "P" org-mode org-agenda-mode)
   (if (eq major-mode 'org-agenda-mode)
-      (progn
-        (require 'org-agenda)
-        (declare-function org-agenda-todo-yesterday "org-agenda")
-        (org-agenda-todo-yesterday arg))
+      (org-agenda-todo-yesterday arg)
     (let* ((org-use-effective-time t)
 	   (hour (decoded-time-hour (decode-time (org-current-time))))
 	   (org-extend-today-until (1+ hour)))

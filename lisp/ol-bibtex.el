@@ -784,9 +784,10 @@ headline of the entry at point."
   "Search for bibliographical entries in agenda files.
 This function relies `org-search-view' to locate results."
   (interactive "sSearch string: ")
-  (require 'org-agenda)
-  (defvar org-agenda-overriding-header)
+  (require 'org-agenda-search-view)
   (defvar org-agenda-search-view-always-boolean)
+  (require 'org-agenda-buffer-format)
+  (defvar org-agenda-overriding-header)
   (let ((org-agenda-overriding-header "Bib search results:")
         (org-agenda-search-view-always-boolean t))
     (org-search-view nil

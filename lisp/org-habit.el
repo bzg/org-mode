@@ -32,7 +32,13 @@
 (org-assert-version)
 
 (require 'cl-lib)
-(require 'org-agenda)
+(require 'org-element-timestamp)
+(require 'org-keys)
+(require 'org-time)
+(require 'org-move)
+(require 'org-outline)
+(require 'org-property)
+(require 'org-log-note)
 
 (defgroup org-habit nil
   "Options concerning habit tracking in Org mode."
@@ -488,6 +494,10 @@ current time."
 (defun org-habit-toggle-habits ()
   "Toggle display of habits in an agenda buffer."
   (interactive nil org-agenda)
+  (require 'org-agenda-mode)
+  (declare-function org-agenda-check-type "org-agenda-mode" (error &rest types))
+  (declare-function org-agenda-redo "org-agenda-mode" (&optional all))
+  (declare-function org-agenda-set-mode-name "org-agenda-mode" ())
   (org-agenda-check-type t 'agenda)
   (setq org-habit-show-habits (not org-habit-show-habits))
   (org-agenda-redo)
@@ -506,7 +516,9 @@ See `org-habit-show-all-today'."
     (setq org-habit-show-all-today (not org-habit-show-all-today))
     (when org-habit-show-habits (org-agenda-redo))))
 
-(org-defkey org-agenda-mode-map "K" 'org-habit-toggle-display-in-agenda)
+(with-eval-after-load 'org-agenda-mode
+  (defvar org-agenda-mode-map)
+  (org-defkey org-agenda-mode-map "K" 'org-habit-toggle-display-in-agenda))
 
 (provide 'org-habit)
 

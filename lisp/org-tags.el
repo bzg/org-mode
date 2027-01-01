@@ -170,8 +170,7 @@ Support for group tags is controlled by the option
   (setq org-group-tags (not org-group-tags))
   (cond ((and (derived-mode-p 'org-agenda-mode)
 	      org-group-tags)
-         (require 'org-agenda)
-         (declare-function org-agenda-redo "org-agenda" (&optional all))
+         (declare-function org-agenda-redo "org-agenda-mode" (&optional all))
 	 (org-agenda-redo))
 	((derived-mode-p 'org-mode)
 	 (let ((org-inhibit-startup t)) (org-mode))))
@@ -497,6 +496,7 @@ If ONOFF is `on' or `off', don't toggle but set to this state."
       (org-set-tags (nreverse current))
       res)))
 
+;;;###autoload
 (defun org-change-tag-in-region (beg end tag off)
   "Add or remove TAG for each entry in the region.
 This works in the agenda, and also in an Org buffer."
@@ -538,10 +538,10 @@ This works in the agenda, and also in an Org buffer."
 		     (setq newhead (org-get-heading)))))
 	       (and agendap
                     (progn
-                      (require 'org-agenda)
-                      (declare-function
-                       org-agenda-change-all-lines "org-agenda"
-                       (newhead hdmarker &optional fixface just-this))
+                      (require 'org-agenda-line-format)
+                      (declare-function org-agenda-change-all-lines
+                                        "org-agenda-line-format"
+                                        (newhead hdmarker &optional fixface just-this))
                       (org-agenda-change-all-lines newhead m)))))
     (message "Tag :%s: %s in %d headings" tag (if off "removed" "set") cnt)))
 

@@ -35,11 +35,13 @@
 (org-assert-version)
 
 (require 'cl-lib)
-(require 'org-agenda)
 (require 'ol-core)
 (require 'org-edit-structure-common)
 (require 'org-archive)
 (require 'org-property-search)
+(require 'org-agenda-mode)
+(require 'org-agenda-dispatch)
+(require 'org-agenda-entry-text-mode)
 
 ;;; Code:
 

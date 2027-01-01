@@ -931,12 +931,12 @@ OBJECT is either a `table-cell' or `table-element' type object."
 (defun org-agenda-save-markers-for-cut-and-paste (beg end)
   "Save relative positions of markers in region.
 This check for agenda markers in all agenda buffers currently active."
-  (require 'org-agenda)
-  (defvar org-agenda-markers)
   (require 'org-track-markers)
   (dolist (buf (buffer-list))
     (with-current-buffer buf
       (when (eq major-mode 'org-agenda-mode)
+        (require 'org-agenda-common)
+        (defvar org-agenda-markers)
 	(mapc (lambda (m) (org-check-and-save-marker m beg end))
 	      org-agenda-markers)))))
 (make-obsolete 'org-agenda-save-markers-for-cut-and-paste "no longer user" "10.0")

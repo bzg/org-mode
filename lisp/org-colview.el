@@ -1295,7 +1295,8 @@ When UP is non-nil, move up; otherwise, move down."
       (forward-line (if up -1 1)))
     (move-to-column col)
     (when (derived-mode-p 'org-agenda-mode)
-      (declare-function org-agenda-do-context-action "org-agenda" ())
+      (require 'org-agenda-mode)
+      (declare-function org-agenda-do-context-action "org-agenda-mode" ())
       (org-agenda-do-context-action))))
 
 (defun org-columns-move-up ()
@@ -1405,7 +1406,8 @@ With non-nil optional argument UP, move it up."
 	  ;; Since we already know the column format, provide it
 	  ;; instead of computing again.
 	  (org-columns org-columns-global org-columns-current-fmt)
-        (declare-function org-agenda-redo "org-agenda" (&optional all))
+        (require 'org-agenda-mode)
+        (declare-function org-agenda-redo "org-agenda-mode" (&optional all))
 	(org-agenda-redo)
 	(org-agenda-columns)))
     (message "Recomputing columns...done")))

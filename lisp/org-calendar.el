@@ -27,6 +27,7 @@
 (org-assert-version)
 
 (require 'calendar)
+(require 'org-agenda-common)
 
 (defcustom org-calendar-to-agenda-key 'default
   "Key to be installed in `calendar-mode-map' for switching to the agenda.
@@ -57,7 +58,6 @@ key."
   :group 'org-agenda
   :type 'sexp)
 
-(declare-function org-agenda-diary-entry "org-agenda" ())
 (defun org--setup-calendar-bindings ()
   "Bind Org functions in Calendar keymap."
   (pcase org-calendar-to-agenda-key
@@ -69,8 +69,23 @@ key."
     (_ nil))
   (when (and (boundp 'org-agenda-diary-file)
 	     (not (eq org-agenda-diary-file 'diary-file)))
+    (require 'org-agenda-diary)
+    (declare-function org-agenda-diary-entry "org-agenda-diary" ())
     (local-set-key org-calendar-insert-diary-entry-key
 		   #'org-agenda-diary-entry)))
+
+;;;###autoload
+(defun org-calendar-goto-agenda ()
+  "Compute the Org agenda for the calendar date displayed at the cursor.
+This is a command that has to be installed in `calendar-mode-map'."
+  (interactive)
+  ;; Temporarily disable sticky agenda since user clearly wants to
+  ;; refresh view anyway.
+  (let ((org-agenda-buffer-tmp-name "*Org Agenda(a)*")
+	(org-agenda-sticky nil))
+    (org-agenda-list nil (calendar-absolute-from-gregorian
+			(calendar-cursor-to-date))
+		     nil)))
 
 (eval-after-load 'calendar
   '(add-hook 'calendar-mode-hook #'org--setup-calendar-bindings))
