@@ -37,8 +37,6 @@
 
 (require 'cl-lib)
 (require 'ox-ascii)
-(declare-function org-bbdb-anniv-export-ical "ol-bbdb" nil)
-
 
 
 ;;; User-Configurable Variables
@@ -1318,6 +1316,7 @@ FILES is a list of files to build the calendar from."
 	       ;; BBDB anniversaries.
 	       (when (and org-icalendar-include-bbdb-anniversaries
 			  (require 'ol-bbdb nil t))
+                 (declare-function org-bbdb-anniv-export-ical "ol-bbdb" nil)
 		 (with-output-to-string (org-bbdb-anniv-export-ical)))))))
 	  (org-icalendar--post-process-file org-icalendar-combined-agenda-file))
       (org-release-buffers org-agenda-new-buffers))))
