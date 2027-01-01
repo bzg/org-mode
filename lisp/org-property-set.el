@@ -27,7 +27,6 @@
 (org-assert-version)
 
 (require 'org-property)
-(require 'org-timestamp)
 
 (declare-function org-inlinetask-in-task-p "org-inlinetask")
 
@@ -189,8 +188,16 @@ decreases scheduled or deadline date by one day."
 	 (if (and (looking-at-p org-planning-line-re)
 		  (re-search-forward
 		   org-scheduled-time-regexp (line-end-position) t))
-	     (cond ((string= value "earlier") (org-timestamp-change -1 'day))
-		   ((string= value "later") (org-timestamp-change 1 'day))
+	     (cond ((string= value "earlier")
+                    (require 'org-timestamp)
+                    (declare-function org-timestamp-change "org-timestamp"
+                                      (n &optional what updown suppress-tmp-delay))
+                    (org-timestamp-change -1 'day))
+		   ((string= value "later")
+                    (require 'org-timestamp)
+                    (declare-function org-timestamp-change "org-timestamp"
+                                      (n &optional what updown suppress-tmp-delay))
+                    (org-timestamp-change 1 'day))
 		   ((string= value "") (org-schedule '(4)))
 		   (t (org-schedule nil value)))
 	   (if (member value '("earlier" "later" ""))

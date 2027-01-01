@@ -34,7 +34,6 @@
 (require 'org-element)
 (require 'org-property)
 (require 'org-log-note)
-(require 'org-timestamp)
 (require 'org-edit-structure)
 (require 'org-clock-common)
 (require 'org-clock-sum)
