@@ -105,6 +105,11 @@
 ;; Org mode loads this module by default - if this is not what you want,
 ;; configure the variable `org-modules'.
 
+;; FIXME: This file implements export/import functionality for Bibtex
+;; in ad-hoc manner, without making use of ox.el framework.  Ideally,
+;; we should implement a proper bibtex export backend, to make things
+;; consistent.
+
 ;;; Code:
 
 (require 'org-macs)
