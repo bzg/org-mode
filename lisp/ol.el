@@ -41,20 +41,12 @@
 (require 'org-fold)
 (require 'org-cycle)
 (require 'org-property-search)
+(require 'org-src)
+(require 'org-property)
 
 (require 'calendar)
 (require 'map)
 (require 'seq)
-
-(declare-function org-entry-get "org-property" (epom property &optional inherit literal-nil))
-(declare-function org-src-source-buffer "org-src" ())
-(declare-function org-src-source-type "org-src" ())
-(declare-function org-src-edit-buffer-p "org-src" (&optional buffer))
-(declare-function org-src-coderef-format "org-src" (&optional element))
-(declare-function org-src-coderef-regexp "org-src" (fmt &optional label))
-
-(defvar org-highlight-links) ; org-font-lock.el
-(defvar org-src-source-file-name)
 
 
 ;;; Customization
