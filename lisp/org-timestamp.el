@@ -55,8 +55,8 @@ moved to the new date."
 (defvar org-last-inserted-timestamp nil
   "The last time stamp inserted with `org-insert-timestamp'.")
 
-(defvar org-time-was-given) ; dynamically scoped parameter
-(defvar org-end-time-was-given) ; dynamically scoped parameter
+(defvar org-time-was-given) ; dynamically scoped by org-read-date.el
+(defvar org-end-time-was-given) ; dynamically scoped by org-read-date.el
 
 (defalias 'org-time-stamp #'org-timestamp)
 ;;;###autoload
@@ -256,8 +256,6 @@ With prefix ARG, change that many days."
     (save-match-data
       (calendar-cursor-to-date))))
 
-(defvar org-clock-history)                     ; defined in org-clock.el
-
 (defvar org-clock-adjust-closest nil
   "When non-nil, `org-timestamp-change' adjusts the recent clock.
 The clock is taken from `org-clock-history'.
@@ -424,9 +422,11 @@ When SUPPRESS-TMP-DELAY is non-nil, suppress delays like
       (org-clock-update-time-maybe)
       ;; Maybe adjust the closest clock in `org-clock-history'
       (when org-clock-adjust-closest
+        (require 'org-clock-common)
+        (defvar org-clock-history) ; defined in org-clock-common.el
 	(if (not (and (org-at-clock-log-p)
-		    (< 1 (length (delq nil (mapcar #'marker-position
-						 org-clock-history))))))
+		      (< 1 (length (delq nil (mapcar #'marker-position
+						   org-clock-history))))))
 	    (message "No clock to adjust")
 	  (cond ((save-excursion	; fix previous clock?
 		   (re-search-backward org-ts-regexp0 nil t)

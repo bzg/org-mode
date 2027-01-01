@@ -304,8 +304,8 @@ eligible headlines.  When omitted, all headlines in the current
 file are eligible.  This function returns the ID of the entry.
 If necessary, the ID is created."
   (require 'org-refile)
-  (defvar org-refile-use-outline-path)
-  (defvar org-refile-target-verify-function)
+  (defvar org-refile-use-outline-path) ; defined in org-refile.el
+  (defvar org-refile-target-verify-function) ; defined in org-refile.el
   (declare-function org-refile-get-location "org-refile" (&optional prompt default-buffer new-nodes))
   (let* ((org-refile-targets (or targets '((nil . t))))
 	 (org-refile-use-outline-path

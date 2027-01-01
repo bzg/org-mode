@@ -46,8 +46,9 @@
 (declare-function sly-eval "ext:sly" (sexp &optional package))
 (declare-function slime-eval "ext:slime" (sexp &optional package))
 
-(defvar org-babel-tangle-lang-exts)
-(add-to-list 'org-babel-tangle-lang-exts '("lisp" . "lisp"))
+(with-eval-after-load 'ob-tangle
+  (defvar org-babel-tangle-lang-exts) ; defined in ob-tangle.el
+  (add-to-list 'org-babel-tangle-lang-exts '("lisp" . "lisp")))
 
 (defvar org-babel-default-header-args:lisp '())
 (defvar org-babel-header-args:lisp '((package . :any)))

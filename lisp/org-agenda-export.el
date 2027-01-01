@@ -118,7 +118,6 @@ VALUE defaults to t."
        beg (or (next-single-property-change beg property)
 	       (point-max))))))
 
-(defvar org-mobile-creating-agendas) ; defined in org-mobile.el
 (defvar org-agenda-write-buffer-name "Agenda View")
 ;;;###autoload
 (defun org-agenda-write (file &optional open nosettings _)

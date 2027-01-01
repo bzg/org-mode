@@ -26,6 +26,7 @@
 (require 'org-macs)
 (org-assert-version)
 
+(require 'org-clock-common)
 (require 'org-property)
 
 (declare-function org-inlinetask-in-task-p "org-inlinetask")
@@ -55,8 +56,6 @@
   (interactive nil org-mode)
   (org-set-effort t))
 
-(defvar org-clock-effort)       ; Defined in org-clock.el.
-(defvar org-clock-current-task) ; Defined in org-clock.el.
 ;;;###autoload
 (defun org-set-effort (&optional increment value)
   "Set the effort property of the current entry.

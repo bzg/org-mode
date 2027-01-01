@@ -44,8 +44,8 @@ If there is already a restriction lock at the location, remove it.
 To get rid of the restriction, use `\\[org-agenda-remove-restriction-lock]'."
   (interactive)
   (require 'org-agenda-files)
-  (defvar org-agenda-overriding-restriction)
-  (defvar org-agenda-restriction-lock-overlay)
+  (defvar org-agenda-overriding-restriction) ; defined in org-agenda-files.el
+  (defvar org-agenda-restriction-lock-overlay) ; defined in org-agenda-files.el
   (declare-function org-agenda-remove-restriction-lock "org-agenda-files" (&optional noupdate))
   (require 'org-agenda-mode)
   (declare-function org-agenda-maybe-redo "org-agenda-mode" ())

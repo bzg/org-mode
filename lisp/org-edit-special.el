@@ -637,8 +637,8 @@ variable for more information."
    ((and (not (memq org-support-shift-select '(always except-timestamps everywhere)))
 	 (org-at-heading-p))
     (require 'org-todo)
-    (defvar org-inhibit-logging)
-    (defvar org-inhibit-blocking)
+    (defvar org-inhibit-logging) ; defined in org-todo.el
+    (defvar org-inhibit-blocking) ; defined in org-todo.el
     (let ((org-inhibit-logging
 	   (not org-treat-S-cursor-todo-selection-as-state-change))
 	  (org-inhibit-blocking
@@ -692,8 +692,8 @@ variable for more information."
    ((and (not (memq org-support-shift-select '(always except-timestamps everywhere)))
 	 (org-at-heading-p))
     (require 'org-todo)
-    (defvar org-inhibit-logging)
-    (defvar org-inhibit-blocking)
+    (defvar org-inhibit-logging) ; defined in org-todo.el
+    (defvar org-inhibit-blocking) ; defined in org-todo.el
     (let ((org-inhibit-logging
 	   (not org-treat-S-cursor-todo-selection-as-state-change))
 	  (org-inhibit-blocking

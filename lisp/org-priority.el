@@ -182,7 +182,7 @@ interactive prompt, it will automatically be converted to uppercase."
 	      (goto-char (match-beginning 3))
 	      (insert org-priority-prefix new-value-string org-priority-suffix " "))))
         (require 'org-tags-align)
-        (defvar org-auto-align-tags)
+        (defvar org-auto-align-tags) ; defined in org-tags-align.el
         (declare-function org-align-tags "org-tags-align" (&optional all))
 	(when org-auto-align-tags (org-align-tags)))
       (if remove

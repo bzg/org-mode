@@ -37,8 +37,9 @@
 (require 'cl-lib)
 (require 'org-property-core)
 
-(defvar org-babel-tangle-lang-exts)
-(add-to-list 'org-babel-tangle-lang-exts '("fortran" . "F90"))
+(with-eval-after-load 'ob-tangle
+  (defvar org-babel-tangle-lang-exts) ; defined in ob-tangle.el
+  (add-to-list 'org-babel-tangle-lang-exts '("fortran" . "F90")))
 
 (defvar org-babel-default-header-args:fortran '())
 

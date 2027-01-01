@@ -53,8 +53,9 @@
 (declare-function inferior-haskell-load-file
 		  "ext:inf-haskell" (&optional reload))
 
-(defvar org-babel-tangle-lang-exts)
-(add-to-list 'org-babel-tangle-lang-exts '("haskell" . "hs"))
+(with-eval-after-load 'ob-tangle
+  (defvar org-babel-tangle-lang-exts) ; defined in ob-tangle.el
+  (add-to-list 'org-babel-tangle-lang-exts '("haskell" . "hs")))
 
 (defvar org-babel-default-header-args:haskell
   '((:padline . "no")))
@@ -311,11 +312,6 @@ specifying a variable of the same value."
       (concat "[" (mapconcat #'org-babel-haskell-var-to-haskell var ", ") "]")
     (format "%S" var)))
 
-(defvar org-export-copy-to-kill-ring)
-(declare-function org-export-to-file "ox"
-		  (backend file
-			   &optional async subtreep visible-only body-only
-			   ext-plist post-process))
 (defun org-babel-haskell-export-to-lhs (&optional arg)
   "Export to a .lhs file with all haskell code blocks escaped.
 When called with a prefix argument the resulting
@@ -363,6 +359,7 @@ constructs (header arguments, no-web syntax etc...) are ignored."
             ;; Export to latex w/org and save as .lhs
             (require 'ox-latex)
             (insert-file-contents tmp-org-file)
+            (defvar org-export-copy-to-kill-ring) ; defined in ox.el
             ;; Ensure we do not clutter kill ring with incomplete results.
             (let (org-export-copy-to-kill-ring)
 	      (org-export-to-file 'latex tmp-tex-file)))

@@ -47,8 +47,6 @@
 
 (require 'cl-lib)
 
-(defvar org-inlinetask-show-first-star)
-
 (defgroup org-indent nil
   "Options concerning dynamic virtual outline indentation."
   :tag "Org Indent"

@@ -372,8 +372,6 @@ with a prefix argument ARG, then this is passed on to
 
 (defalias 'org-babel-pop-to-session 'org-babel-switch-to-session)
 
-(defvar org-src-window-setup)
-
 ;;;###autoload
 (defun org-babel-switch-to-session-with-code (&optional arg _info)
   "Switch to code buffer and display session.
@@ -484,7 +482,7 @@ When called within blank lines after a code block, create a new code
 block of the same language as the previous."
   (interactive "P" org-mode)
   (require 'org-load)
-  (defvar org-babel-load-languages)
+  (defvar org-babel-load-languages) ; defined in org-load.el
   (let* ((info (org-babel-get-src-block-info 'no-eval))
 	 (start (org-src-block-head))
          ;; `start' will be nil when within space lines after src block.

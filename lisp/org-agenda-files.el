@@ -31,6 +31,7 @@
 (require 'org-element-context)
 (require 'org-mode-common)
 (require 'org-tags-common)
+(require 'org-agenda-common)
 (require 'org-move)
 
 ;;; Customizing files managed by Org mode
@@ -133,7 +134,6 @@ un-expanded file names."
 	     e)))
        (org-split-string (buffer-string) "[ \t\r\n]*?[\r\n][ \t\r\n]*")))))
 
-(defvar org-agenda-archives-mode)
 (defun org-agenda-files (&optional unrestricted archives)
   "Get the list of agenda files.
 Optional UNRESTRICTED means return the full list even if a restriction
@@ -606,8 +606,6 @@ Optional argument FILE means use this file instead of the current."
   (when (featurep 'org-id) (org-id-locations-save))
   (message "Saving all Org buffers... done"))
 
-(defvar org-id-track-globally)
-(declare-function org-id-locations-load "org-id")
 (defun org-revert-all-org-buffers ()
   "Revert all Org buffers.
 Prompt for confirmation when there are unsaved changes.
@@ -631,7 +629,9 @@ changes from another.  I believe the procedure must be like this:
 		   (with-current-buffer b buffer-file-name))
 	  (pop-to-buffer-same-window b)
 	  (revert-buffer t 'no-confirm)))
-      (when (and (featurep 'org-id) org-id-track-globally)
+      (defvar org-id-track-globally) ; defined in org-id-search.el
+      (declare-function org-id-locations-load "org-id-search" ())
+      (when (and (featurep 'org-id-search) org-id-track-globally)
 	(org-id-locations-load)))))
 
 ;;;###autoload

@@ -222,7 +222,7 @@ converted to a headline before refiling."
 
 ;; Add org refile commands to the main org menu
 (with-eval-after-load 'org-mode
-  (defvar org-org-menu)
+  (defvar org-org-menu) ; defined in org-mode.el
   (mapc (lambda (i) (easy-menu-add-item
 	        org-org-menu
 	        '("Edit Structure") i))
@@ -430,13 +430,10 @@ the target heading, `org-refile-reverse' will prepend it as the
 first entry, and vice-versa."
   (interactive "P" org-mode)
   (require 'org-log-note)
-  (defvar org-reverse-note-order)
+  (defvar org-reverse-note-order) ; defined in org-log-note.el
   (declare-function org-notes-order-reversed-p "org-log-note" ())
   (let ((org-reverse-note-order (not (org-notes-order-reversed-p))))
     (org-refile arg default-buffer rfloc msg)))
-
-(defvar org-capture-last-stored-marker)
-
 
 ;;;###autoload
 (defun org-refile (&optional arg default-buffer rfloc msg)
@@ -628,6 +625,7 @@ prefix argument (\\`C-u C-u C-u C-c C-w')."
 	         ;; If we are refiling for capture, make sure that the
 	         ;; last-capture pointers point here
 	         (when (bound-and-true-p org-capture-is-refiling)
+                   (defvar org-capture-last-stored-marker) ; defined in org-capture.el
 		   (let ((bookmark-name (plist-get org-bookmark-names-plist
 						   :last-capture-marker)))
 		     (when bookmark-name

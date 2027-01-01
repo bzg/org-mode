@@ -287,7 +287,7 @@ direct children of this heading."
             (org-with-wide-buffer
 	     ;; Enforce Org mode for the archive buffer
              (require 'org-mode)
-             (defvar org-insert-mode-line-in-empty-file)
+             (defvar org-insert-mode-line-in-empty-file) ; defined in org-mode.el
 	     (if (not (derived-mode-p 'org-mode))
 		 ;; Force the mode for future visits.
 		 (let ((org-insert-mode-line-in-empty-file t)

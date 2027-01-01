@@ -63,9 +63,10 @@
 
 (defvar cider-buffer-ns)
 
-(defvar org-babel-tangle-lang-exts)
-(add-to-list 'org-babel-tangle-lang-exts '("clojure" . "clj"))
-(add-to-list 'org-babel-tangle-lang-exts '("clojurescript" . "cljs"))
+(with-eval-after-load 'ob-tangle
+  (defvar org-babel-tangle-lang-exts) ; defined in ob-tangle.el
+  (add-to-list 'org-babel-tangle-lang-exts '("clojure" . "clj"))
+  (add-to-list 'org-babel-tangle-lang-exts '("clojurescript" . "cljs")))
 
 (defvar org-babel-default-header-args:clojure '())
 (defvar org-babel-header-args:clojure

@@ -38,8 +38,9 @@
 
 (require 'subr-x) ; For `string-trim-right', Emacs < 28
 
-(defvar org-babel-tangle-lang-exts)
-(add-to-list 'org-babel-tangle-lang-exts '("python" . "py"))
+(with-eval-after-load 'ob-tangle
+  (defvar org-babel-tangle-lang-exts) ; defined in ob-tangle.el
+  (add-to-list 'org-babel-tangle-lang-exts '("python" . "py")))
 
 (defvar org-babel-default-header-args:python '())
 

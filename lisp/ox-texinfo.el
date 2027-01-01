@@ -34,9 +34,6 @@
 
 (eval-when-compile (require 'subr-x))
 
-(defvar orgtbl-exp-regexp)
-(defvar org-texinfo-supports-math--cache)
-
 
 ;;; Define Backend
 
@@ -2101,6 +2098,7 @@ Return INFO file name or an error if it couldn't be produced."
     (message "Process completed.")
     output))
 
+(defvar org-texinfo-supports-math--cache) ; dynamically scoped
 (defun org-texinfo-supports-math-p ()
   "Return t if the installed version of Texinfo supports \"@math\".
 

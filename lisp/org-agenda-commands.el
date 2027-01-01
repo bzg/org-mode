@@ -349,7 +349,7 @@ the dedicated frame."
   (interactive "P" org-agenda-mode)
   (org-agenda-check-no-diary)
   (require 'org-indirect-buffer)
-  (defvar org-last-indirect-buffer)
+  (defvar org-last-indirect-buffer) ; defined in org-indirect-buffer.el
   (let* ((marker (or (org-get-at-bol 'org-marker)
 		     (org-agenda-error)))
 	 (buffer (marker-buffer marker))
@@ -457,7 +457,7 @@ It also looks at the text of the entry itself."
 	 (pos (marker-position marker))
 	 cdate today)
     (require 'org-timestamp)
-    (defvar org-last-changed-timestamp)
+    (defvar org-last-changed-timestamp) ; defined in org-timestamp.el
     (declare-function org-timestamp-change "org-timestamp"
                       (n &optional what updown suppress-tmp-delay))
     (org-with-remote-undo buffer

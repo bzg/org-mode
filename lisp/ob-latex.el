@@ -36,23 +36,11 @@
 
 (require 'ob)
 (require 'org-macs)
+(require 'org-latex-preview)
 
-(declare-function org-latex-preview-create-image "org-latex-preview" (string tofile options buffer &optional type))
-(declare-function org-latex-compile "ox-latex" (texfile &optional snippet))
-(declare-function org-latex-guess-inputenc "ox-latex" (header))
-(declare-function org-splice-latex-header "ox-latex" (tpl def-pkg pkg snippets-p &optional extra))
-(declare-function org-latex-preview-create-images "org-latex-preview")
-(defvar org-babel-tangle-lang-exts)
-(add-to-list 'org-babel-tangle-lang-exts '("latex" . "tex"))
-
-(defvar org-latex-preview-preamble)     ; From org-latex-preview.el
-(defvar org-latex-preview-process-alist)
-(defvar org-latex-preview-appearance-options)
-(defvar org-latex-default-packages-alist)
-(defvar org-latex-packages-alist)
-(defvar org-latex-preview--latex-log)
-(defvar org-latex-preview--image-log)
-(defvar org-html-latex-image-options)   ; From ox-html
+(with-eval-after-load 'ob-tangle
+  (defvar org-babel-tangle-lang-exts) ; defined in ob-tangle.el
+  (add-to-list 'org-babel-tangle-lang-exts '("latex" . "tex")))
 
 (defvar org-babel-default-header-args:latex
   '((:results . "latex") (:exports . "results"))

@@ -41,7 +41,6 @@
 (require 'org-element)
 (require 'org-move)
 (require 'org-element-context)
-(defvar org-mode-transpose-word-syntax-table)
 
 (defun org-fill-line-break-nobreak-p ()
   "Non-nil when a new line at point would create an Org line break."
@@ -68,7 +67,6 @@ be filled.  Use `adaptive-fill-regexp', but ignore Org markup at the
 beginning of the line."
   (let ((context (org-element-context)))
     ;; Skip over markup symbols, if any.
-    (defvar org-element-all-objects) ; org-element.el
     (when (and (org-element-type-p context org-element-all-objects)
                (org-element-contents-begin context)
                (> (org-element-contents-begin context)
@@ -160,6 +158,8 @@ For convenience, when point is at a plain list, an item or
 a footnote definition, try to fill the first paragraph within."
   (declare-function org-edit-src-exit "org-src" ())
   (declare-function org-edit-src-code "org-src" (&optional code edit-buffer-name))
+  (require 'org-edit)
+  (defvar org-mode-transpose-word-syntax-table) ; defined in org-edit.el
   (org-with-syntax-table org-mode-transpose-word-syntax-table
     ;; Move to end of line in order to get the first paragraph within
     ;; a plain list or a footnote definition.

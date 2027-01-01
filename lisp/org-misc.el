@@ -29,6 +29,7 @@
 (require 'org-load)
 (require 'org-element)
 (require 'org-element-context)
+(require 'org-time)
 
 (require 'calendar)
 
@@ -235,10 +236,6 @@ Started from `gnus-info-find-node'."
 
 ;;; Describe point
 
-(declare-function org-clock-update-time-maybe "org-clock-commands" ())
-(declare-function org-time-string-to-time "org-time" (s))
-(declare-function org-make-tdiff-string "org-time" (y d h m))
-(defvar org-tr-regexp-both)
 ;;;###autoload
 (defun org-evaluate-time-range (&optional to-buffer)
   "Evaluate a time range by computing the difference between start and end.

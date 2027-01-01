@@ -27,12 +27,7 @@
 (org-assert-version)
 
 (require 'org-agenda-files)
-(defvar org-agenda-text-search-extra-files)
 
-;; Defined in org-agenda.el
-(defvar org-agenda-restrict)
-(defvar org-agenda-restrict-begin)
-(defvar org-agenda-restrict-end)
 ;;;###autoload
 (defun org-occur-in-agenda-files (regexp &optional _nlines)
   "Call `multi-occur' with buffers for all agenda files."

@@ -54,6 +54,7 @@
 (require 'org-tags-core)
 (require 'org-map)
 (require 'org-outline)
+(require 'org-font-lock)
 
 ;;; Customization
 
@@ -291,6 +292,7 @@ regions."
 ;;;;; Macros
 
 (defalias 'org-fold-save-outline-visibility #'org-fold-core-save-visibility)
+(defalias 'org-save-outline-visibility #'org-fold-core-save-visibility)
 
 ;;;; Changing visibility (regions, blocks, drawers, headlines)
 
@@ -646,8 +648,6 @@ be shown."
 	 (t (cdr (assq 'default org-fold-show-context-detail))))))
 
 
-(defvar org-hide-emphasis-markers); Defined in org.el
-(defvar org-pretty-entities); Defined in org.el
 (defun org-fold-show-set-visibility (detail)
   "Set visibility around point according to DETAIL.
 DETAIL is either nil, `minimal', `local', `ancestors',
@@ -671,8 +671,6 @@ DETAIL is either nil, `minimal', `local', `ancestors',
               (region (or (org-find-text-property-region (point) 'org-emphasis)
                           (org-find-text-property-region (point) 'org-macro)
                           (org-find-text-property-region (point) 'invisible))))
-          ;; Silence byte-compiler.
-          (ignore org-hide-macro-markers)
           (when region
             (org-with-point-at (car region)
               (forward-line 0)

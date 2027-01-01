@@ -211,7 +211,7 @@ Export keywords include options, block names, attributes and
 keywords relative to each registered export backend."
   (let (keywords)
     (require 'ox-backend)
-    (defvar org-export-registered-backends)
+    (defvar org-export-registered-backends) ; defined in ox-backend.el
     (declare-function org-export-backend-name "ox-backend" (backend))
     (declare-function org-export-backend-options "ox-backend" (backend))
     (dolist (backend org-export-registered-backends
@@ -253,7 +253,7 @@ keywords relative to each registered export backend."
 (defun pcomplete/org-mode/file-option/exclude_tags ()
   "Complete arguments for the #+EXCLUDE_TAGS file option."
   (require 'ox)
-  (defvar org-export-exclude-tags)
+  (defvar org-export-exclude-tags) ; defined in ox.el
   (pcomplete-here
    (and org-export-exclude-tags
 	(list (mapconcat #'identity org-export-exclude-tags " ")))))
@@ -267,7 +267,7 @@ keywords relative to each registered export backend."
 (defun pcomplete/org-mode/file-option/language ()
   "Complete arguments for the #+LANGUAGE file option."
   (require 'ox)
-  (defvar org-export-default-language)
+  (defvar org-export-default-language) ; defined in ox.el
   (pcomplete-here
    (pcomplete-uniquify-list
     (list org-export-default-language "en"))))
@@ -283,7 +283,7 @@ keywords relative to each registered export backend."
 (defun pcomplete/org-mode/file-option/select_tags ()
   "Complete arguments for the #+SELECT_TAGS file option."
   (require 'ox)
-  (defvar org-export-select-tags)
+  (defvar org-export-select-tags) ; defined in ox.el
   (pcomplete-here
    (and org-export-select-tags
 	(list (mapconcat #'identity org-export-select-tags " ")))))
@@ -437,7 +437,7 @@ This needs more work, to handle headings with lots of spaces in them."
 Complete a language in the first field, the header arguments and
 switches."
   (require 'ob-core)
-  (defvar org-babel-common-header-args-w-values)
+  (defvar org-babel-common-header-args-w-values) ; defined in ob-core.el
   (declare-function org-babel-combine-header-arg-lists "ob-core" (original &rest others))
   (declare-function org-babel-get-src-block-info "ob-core" (&optional no-eval datum))
   (pcomplete-here

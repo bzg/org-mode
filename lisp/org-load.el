@@ -217,7 +217,7 @@ For export specific modules, see also `org-export-backends'."
 ;;; Pre-load selected babel backends
 
 ;; load languages based on value of `org-babel-load-languages'
-(defvar org-babel-load-languages)
+(defvar org-babel-load-languages) ; defined below
 
 ;;;###autoload
 (defun org-babel-do-load-languages (sym value)
@@ -299,9 +299,6 @@ requirement."
 
 ;;; Pre-load selected export backends
 
-(defvar org-export-registered-backends) ; From ox.el.
-(declare-function org-export-derived-backend-p "ox" (backend &rest backends))
-(declare-function org-export-backend-name "ox" (backend) t)
 (defcustom org-export-backends '(ascii html icalendar latex odt)
   "List of export backends that should be always available.
 
@@ -349,6 +346,10 @@ depends on, if any."
   :initialize 'custom-initialize-set
   :set (lambda (var val)
 	 (if (not (featurep 'ox)) (set-default-toplevel-value var val)
+           (require 'ox-backend)
+           (defvar org-export-registered-backends) ; defined in ox-backend.el
+           (declare-function org-export-derived-backend-p "ox-backend" (backend &rest backends))
+           (declare-function org-export-backend-name "ox-backend" (backend))
 	   ;; Any backend not required anymore (not present in VAL and not
 	   ;; a parent of any backend in the new value) is removed from the
 	   ;; list of registered backends.

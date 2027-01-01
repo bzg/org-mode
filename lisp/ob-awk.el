@@ -39,8 +39,9 @@
 (require 'ob)
 (require 'org-compat)
 
-(defvar org-babel-tangle-lang-exts)
-(add-to-list 'org-babel-tangle-lang-exts '("awk" . "awk"))
+(with-eval-after-load 'ob-tangle
+  (defvar org-babel-tangle-lang-exts) ; defined in ob-tangle.el
+  (add-to-list 'org-babel-tangle-lang-exts '("awk" . "awk")))
 
 (defvar org-babel-awk-command "awk"
   "Name of the awk executable command.")

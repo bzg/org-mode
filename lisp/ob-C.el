@@ -42,9 +42,10 @@
 (require 'org-property-core)
 
 
-(defvar org-babel-tangle-lang-exts)
-(add-to-list 'org-babel-tangle-lang-exts '("C++" . "cpp"))
-(add-to-list 'org-babel-tangle-lang-exts '("D" . "d"))
+(with-eval-after-load 'ob-tangle
+  (defvar org-babel-tangle-lang-exts) ; defined in ob-tangle.el
+  (add-to-list 'org-babel-tangle-lang-exts '("C++" . "cpp"))
+  (add-to-list 'org-babel-tangle-lang-exts '("D" . "d")))
 
 (defvar org-babel-default-header-args:C '())
 

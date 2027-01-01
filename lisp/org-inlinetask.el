@@ -97,11 +97,6 @@ When nil, the first star is not shown."
   :group 'org-structure
   :type 'boolean)
 
-(defvar org-odd-levels-only)
-(defvar org-keyword-time-regexp)
-(defvar org-complex-heading-regexp)
-(defvar org-property-end-re)
-
 (defcustom org-inlinetask-default-state nil
   "Non-nil means make inline tasks have a TODO keyword initially.
 This should be the state `org-inlinetask-insert-task' should use by
@@ -257,14 +252,13 @@ If the task has an end part, also demote it."
 	    (goto-char beg)
 	    (org-fixup-indentation diff)))))))
 
-(defvar org-indent-indentation-per-level) ; defined in org-indent.el
-
 (defface org-inlinetask '((t :inherit shadow))
   "Face for inlinetask headlines."
   :group 'org-faces)
 
 (defun org-inlinetask-fontify (limit)
   "Fontify the inline tasks down to LIMIT."
+  (defvar org-indent-indentation-per-level) ; defined in org-indent.el
   (let* ((nstars (if org-odd-levels-only
 		     (1- (* 2 (or org-inlinetask-min-level 200)))
 		   (or org-inlinetask-min-level 200)))

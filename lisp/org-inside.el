@@ -218,7 +218,7 @@ cursor is hidden), no change is made."
     (org-inside--reset-state state)
     (setq org-inside--states (delete state org-inside--states))))
 
-(defvar org-inside-mode)
+(defvar org-inside-mode) ; defined below
 (defun org-inside--trim-states (&optional all)
   "Remove and reset states that no longer apply to the current buffer.
 If ALL is non-nil, remove all states recorded for this buffer.

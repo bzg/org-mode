@@ -176,8 +176,6 @@ conditions to satisfy:
 	    (org-up-heading-safe))
 	(reverse (org--get-outline-path-1 use-cache)))))
 
-(defvar org-level-faces)
-(defvar org-n-level-faces)
 (defun org-format-outline-path (path &optional width prefix separator)
   "Format the outline path PATH for display.
 WIDTH is the maximum number of characters that is available.
@@ -190,6 +188,9 @@ the default is \"/\"."
   (unless (> width 0)
     (user-error "Argument `width' must be positive"))
   (setq separator (or separator "/"))
+  (require 'org-faces)
+  (defvar org-level-faces) ; defined in org-faces.el
+  (defvar org-n-level-faces) ; defined in org-faces.el
   (let* ((org-odd-levels-only nil)
 	 (fpath (concat
 		 prefix (and prefix path separator)

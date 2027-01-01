@@ -219,7 +219,6 @@
 
 ;;; Internal Variables
 
-(defvar org-html-format-table-no-css)
 (defvar htmlize-buffer-places)  ; from htmlize.el
 
 (defvar org-html--pre/postamble-class "status"
@@ -3527,7 +3526,7 @@ if its description is a single link targeting an image file."
            ;; or a sequence of non-links.
 	   (/= link-count 1))))))
 
-(defvar org-html-standalone-image-predicate)
+(defvar org-html-standalone-image-predicate) ; dynamically scoped
 (defun org-html-standalone-image-p (element info)
   "Non-nil if ELEMENT is a standalone image.
 

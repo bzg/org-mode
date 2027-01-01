@@ -33,8 +33,9 @@
 
 (require 'ob)
 
-(defvar org-babel-tangle-lang-exts)
-(add-to-list 'org-babel-tangle-lang-exts '("perl" . "pl"))
+(with-eval-after-load 'ob-tangle
+  (defvar org-babel-tangle-lang-exts) ; defined in ob-tangle.el
+  (add-to-list 'org-babel-tangle-lang-exts '("perl" . "pl")))
 
 (defvar org-babel-default-header-args:perl '())
 
@@ -73,7 +74,7 @@ This function is called by `org-babel-execute-src-block'."
 (defvar org-babel-perl-var-wrap "q(%s)"
   "Wrapper for variables inserted into Perl code.")
 
-(defvar org-babel-perl--lvl)
+(defvar org-babel-perl--lvl) ; dynamically scoped
 (defun org-babel-perl--var-to-perl (var &optional varn)
   "Convert an elisp value to a perl variable.
 The elisp value, VAR, is converted to a string of perl source code

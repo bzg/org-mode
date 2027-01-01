@@ -789,9 +789,9 @@ headline of the entry at point."
 This function relies `org-search-view' to locate results."
   (interactive "sSearch string: ")
   (require 'org-agenda-search-view)
-  (defvar org-agenda-search-view-always-boolean)
+  (defvar org-agenda-search-view-always-boolean) ; defined in org-agenda-search-view.el
   (require 'org-agenda-buffer-format)
-  (defvar org-agenda-overriding-header)
+  (defvar org-agenda-overriding-header) ; defined in org-agenda-buffer-format.el
   (let ((org-agenda-overriding-header "Bib search results:")
         (org-agenda-search-view-always-boolean t))
     (org-search-view nil

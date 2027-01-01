@@ -136,8 +136,6 @@
 (declare-function org-publish-get-project-from-filename "ox-publish"
 		  (filename &optional up))
 
-(defvar org-capture-link-is-already-stored)
-
 (defgroup org-protocol nil
   "Intercept calls from emacsclient to trigger custom actions.
 
@@ -496,6 +494,8 @@ You may specify the template with a template= query parameter, like this:
         = \\='org-protocol://capture?template=b\\='+ ...;void(0)
 
 Now template ?b will be used."
+  (require 'org-capture)
+  (defvar org-capture-link-is-already-stored) ; defined in org-capture.el
   (let* ((parts
 	  (pcase (org-protocol-parse-parameters info)
 	    ;; New style links are parsed as a plist.

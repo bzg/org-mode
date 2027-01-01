@@ -1605,10 +1605,10 @@ AST is the buffer parse tree."
           (list (org-element-begin planning) "Inactive timestamp in DEADLINE will not appear in agenda."))
          (t nil))))))
 
-(defvar org-beamer-frame-environment) ; defined in ox-beamer.el
 (defun org-lint-beamer-frame (ast)
   "Check for occurrences of begin or end frame."
   (require 'ox-beamer)
+  (defvar org-beamer-frame-environment) ; defined in ox-beamer.el
   (org-with-point-at ast
     (goto-char (point-min))
     (let (result)

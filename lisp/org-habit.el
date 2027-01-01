@@ -517,7 +517,7 @@ See `org-habit-show-all-today'."
     (when org-habit-show-habits (org-agenda-redo))))
 
 (with-eval-after-load 'org-agenda-mode
-  (defvar org-agenda-mode-map)
+  (defvar org-agenda-mode-map) ; defined in org-agenda-mode.el
   (org-defkey org-agenda-mode-map "K" 'org-habit-toggle-display-in-agenda))
 
 (provide 'org-habit)

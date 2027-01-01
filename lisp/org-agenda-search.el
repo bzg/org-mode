@@ -35,8 +35,6 @@
 (require 'org-tags-core)
 (require 'org-property)
 
-(defvar org-agenda-archives-mode)
-
 (defgroup org-agenda-todo-list nil
   "Options concerning the global todo list agenda view."
   :tag "Org Agenda Todo List"
@@ -768,8 +766,8 @@ FILE is the path to a file to be checked for entries.  DATE is date like
 the one returned by `calendar-current-date'.  ARGS are symbols indicating
 which kind of entries should be extracted.  For details about these, see
 the documentation of `org-diary'."
-  (defvar org-startup-folded)
-  (defvar org-startup-align-all-tables)
+  (defvar org-startup-folded) ; defined in org-mode.el
+  (defvar org-startup-align-all-tables) ; defined in org-mode.el
   (let* ((org-startup-folded nil)
 	 (org-startup-align-all-tables nil)
 	 (buffer (if (file-exists-p file) (org-get-agenda-file-buffer file)
@@ -1189,7 +1187,11 @@ displayed in agenda view."
                      level category tags timestamp org-ts-regexp habit?)))
 	      (org-add-props item props
 		'urgency (if habit?
-                             (org-habit-get-urgency (org-habit-parse-todo))
+                             (progn
+                               (require 'org-habit)
+                               (declare-function org-habit-get-urgency "org-habit" (habit &optional moment))
+                               (declare-function org-habit-parse-todo "org-habit" (&optional epom))
+                               (org-habit-get-urgency (org-habit-parse-todo)))
 			   (org-get-priority item))
                 'priority (org-get-priority item)
 		'org-marker (org-agenda-new-marker pos)
@@ -1629,9 +1631,6 @@ specification like [h]h:mm."
      :narrow t)
     (nreverse deadline-items)))
 
-(defvar org-habit-scheduled-past-days) ; org-habit.el
-(declare-function org-habit-parse-todo "org-habit" (&optional pom))
-(declare-function org-habit-get-urgency "org-habit" (habit &optional moment))
 (defun org-agenda-get-scheduled (&optional deadlines with-hour)
   "Return the scheduled information for agenda display.
 Optional argument DEADLINES is a list of deadline items to be
@@ -1760,6 +1759,7 @@ scheduled items with an hour specification like [h]h:mm."
 	     (unless (and todayp
 		          habitp
 		          (bound-and-true-p org-habit-show-all-today))
+               (defvar org-habit-scheduled-past-days) ; defined in org-habit.el
 	       (when (or (and (> delay-days 0) (< diff delay-days))
 		         (> diff (or (and habitp org-habit-scheduled-past-days)
 				     org-scheduled-past-days))
@@ -2023,7 +2023,6 @@ scheduled items with an hour specification like [h]h:mm."
 In this table, we have single quotes not as word constituents, to
 that when \"+Ameli\" is searched as a work, it will also match \"Ameli's\"")
 
-(defvar org-mode-syntax-table) ; From org.el
 (defun org-search-syntax-table ()
   (unless org-search-syntax-table
     (setq org-search-syntax-table (copy-syntax-table org-mode-syntax-table))

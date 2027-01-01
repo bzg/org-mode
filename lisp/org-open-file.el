@@ -30,17 +30,6 @@
 
 (defvar org-wait nil)
 
-(defvar org-link-frame-setup)
-(declare-function org-fold-reveal "org-fold")
-(declare-function org-link-search "ol")
-(declare-function org-link-frame-setup-function "ol" (link-type))
-
-(declare-function mailcap-parse-mailcaps "mailcap" (&optional path force))
-(declare-function mailcap-extension-to-mime "mailcap" (extn))
-(declare-function mailcap-mime-info
-		  "mailcap" (string &optional request no-decode))
-
-
 (defconst org-file-apps-gnu
   '((remote . emacs)
     (system . mailcap)
@@ -406,6 +395,9 @@ If the file does not exist, throw an error."
       (setq cmd (cdr (assoc t apps))))
     (when (eq cmd 'mailcap)
       (require 'mailcap)
+      (declare-function mailcap-mime-info "mailcap" (string &optional request no-decode))
+      (declare-function mailcap-extension-to-mime "mailcap" (extn))
+      (declare-function mailcap-parse-mailcaps "mailcap" (&optional path force))
       (mailcap-parse-mailcaps)
       (let* ((mime-type (mailcap-extension-to-mime (or ext "")))
 	     (command (mailcap-mime-info mime-type)))
@@ -435,10 +427,16 @@ If the file does not exist, throw an error."
 	(and (boundp 'org-wait) (numberp org-wait) (sit-for org-wait))))
      ((or (stringp cmd)
 	  (eq cmd 'emacs))
+      (require 'ol)
+      (declare-function org-link-frame-setup-function "ol" (link-type))
+      (declare-function org-link-search "ol" (s &optional avoid-pos stealth new-heading-container))
       (funcall (org-link-frame-setup-function 'file) file)
       (widen)
       (cond (line (org-goto-line line)
-		  (when (derived-mode-p 'org-mode) (org-fold-reveal)))
+		  (when (derived-mode-p 'org-mode)
+                    (require 'org-fold)
+                    (declare-function org-fold-reveal "org-fold" (&optional siblings))
+                    (org-fold-reveal)))
 	    (search (condition-case err
 			(org-link-search search)
 		      ;; Save position before error-ing out so user

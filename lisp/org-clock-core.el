@@ -60,7 +60,6 @@ non-nil and the latest clock took 0 minutes.")
 (defvar org-clock-clocking-in nil)
 (defvar org-clock-resolving-clocks nil)
 (defvar org-clock-resolving-clocks-due-to-idleness nil)
-(defvar org--msg-extra)
 
 (defvar org-clock-in-prepare-hook nil
   "Hook run when preparing the clock.
@@ -437,6 +436,7 @@ line and position cursor in that line."
 	 (org-log-states-order-reversed (goto-char (car (last positions))))
 	 (t (goto-char (car positions))))))))
 
+(defvar org--msg-extra nil)
 (defun org-clock-get-sum-start ()
   "Return the time from which clock times should be counted.
 
@@ -790,7 +790,7 @@ to, overriding the existing value of `org-clock-out-switch-to-state'."
 	  (when org-clock-out-switch-to-state
 	    (save-excursion
 	      (org-back-to-heading t)
-              (defvar org-clock-out-when-done)
+              (defvar org-clock-out-when-done) ; defined in org-todo.el
 	      (let ((org-clock-out-when-done nil))
 		(cond
 		 ((functionp org-clock-out-switch-to-state)

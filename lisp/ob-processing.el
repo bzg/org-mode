@@ -58,10 +58,9 @@
 
 (declare-function processing-sketch-run "ext:processing-mode" ())
 
-(defvar org-babel-temporary-directory)
-
-(defvar org-babel-tangle-lang-exts)
-(add-to-list 'org-babel-tangle-lang-exts '("processing" . "pde"))
+(with-eval-after-load 'ob-tangle
+  (defvar org-babel-tangle-lang-exts) ; defined in ob-tangle.el
+  (add-to-list 'org-babel-tangle-lang-exts '("processing" . "pde")))
 
 ;; Default header tags depend on whether exporting html or not; if not
 ;; exporting html, then no results are produced; otherwise results are

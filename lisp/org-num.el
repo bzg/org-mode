@@ -68,11 +68,7 @@
 (require 'org-macs)
 (require 'org-element)
 (require 'org-move)
-
-(defvar org-cycle-level-faces)
-(defvar org-n-level-faces)
-(defvar org-level-faces)
-(defvar org-complex-heading-regexp)
+(require 'org-faces)
 
 
 ;;; Customization

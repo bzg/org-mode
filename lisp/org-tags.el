@@ -472,7 +472,7 @@ This function assumes point is on a headline."
 	     (org-fold-core-region (point) (line-end-position) nil 'outline))))
        ;; Align tags, if any.
        (require 'org-tags-align)
-       (defvar org-auto-align-tags)
+       (defvar org-auto-align-tags) ; defined in org-tags-align.el
        (when (and tags org-auto-align-tags) (org-align-tags))
        (when tags-change? (run-hooks 'org-after-tags-change-hook))))))
 

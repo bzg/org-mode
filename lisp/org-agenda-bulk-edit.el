@@ -246,8 +246,8 @@ The prefix arg is passed through to the command if possible."
 				   "")))))
   (catch 'exit
     (require 'org-refile)
-    (defvar org-log-refile)
-    (defvar org-refile-allow-creating-parent-nodes)
+    (defvar org-log-refile) ; defined in org-refile.el
+    (defvar org-refile-allow-creating-parent-nodes) ; defined in org-refile.el
     (let* ((org-log-refile (if org-log-refile 'time nil))
 	   (entries (reverse org-agenda-bulk-marked-entries))
 	   (org-overriding-default-time
@@ -354,7 +354,7 @@ The prefix arg is passed through to the command if possible."
 			      (calendar-day-of-week
 			       (calendar-gregorian-from-absolute (org-today)))))
                          (require 'org-agenda-agenda-view)
-                         (defvar org-agenda-weekend-days)
+                         (defvar org-agenda-weekend-days) ; defined in org-agenda-agenda-view.el
 			 (dotimes (_ (1+ dist))
 			   (while (member day-of-week org-agenda-weekend-days)
 			     (cl-incf distance)

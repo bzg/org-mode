@@ -941,7 +941,6 @@ as `org-src-fontify-natively' is non-nil."
     ("$$" "\\$\\$[^z-a]*?\\$\\$" 0 nil))
   "Regular expressions for matching embedded LaTeX.")
 
-(defvar org-match-substring-regexp)
 (defun org-compute-latex-and-related-regexp ()
   "Compute regular expression for LaTeX, entities and sub/superscript.
 Result depends on variable `org-highlight-latex-and-related'."
@@ -953,7 +952,6 @@ Result depends on variable `org-highlight-latex-and-related'."
 	(re-latex
 	 (when (or (memq 'latex org-highlight-latex-and-related)
 		   (memq 'native org-highlight-latex-and-related))
-           (defvar org-latex-preview-appearance-options) ; org-latex-preview.el
            (let ((matchers (or org-highlight-latex-matchers
                                ;; FIXME: Remove after deleting the
                                ;; obsolete `org-format-latex-options'
@@ -970,9 +968,6 @@ Result depends on variable `org-highlight-latex-and-related'."
 		(mapconcat #'identity
 			   (append re-latex re-entities re-sub)
 			   "\\|"))))
-
-(defvar org-latex-preview-appearance-options) ; Defined in org-latex-preview.el.
-(declare-function org-latex-preview--face-around "org-latex-preview" (start end))
 
 (defun org-do-latex-and-related (limit)
   "Highlight LaTeX snippets and environments, entities and sub/superscript.
@@ -1018,16 +1013,18 @@ highlighting was done, nil otherwise."
 	      (add-text-properties (+ offset (match-beginning 0)) (match-end 0)
 				   '(font-lock-multiline t))
               ;; Refresh the face of LaTeX previews (when applicable).
-              (when (eq (plist-get org-latex-preview-appearance-options :foreground)
-                        'auto)
-                (dolist (ov (overlays-at start))
-                  (when (and (eq (overlay-get ov 'org-overlay-type)
-                                 'org-latex-overlay)
-                             (overlay-get ov 'face)
-                             (not (eq (overlay-get ov 'face) 'error)))
-                    (overlay-put ov 'face
-                                 (org-latex-preview--face-around
-                                  (overlay-start ov) (overlay-end ov))))))
+              (when (featurep 'org-latex-preview)
+                (declare-function org-latex-preview--face-around "org-latex-preview" (start end))
+                (when (eq (plist-get org-latex-preview-appearance-options :foreground)
+                          'auto)
+                  (dolist (ov (overlays-at start))
+                    (when (and (eq (overlay-get ov 'org-overlay-type)
+                                   'org-latex-overlay)
+                               (overlay-get ov 'face)
+                               (not (eq (overlay-get ov 'face) 'error)))
+                      (overlay-put ov 'face
+                                   (org-latex-preview--face-around
+                                    (overlay-start ov) (overlay-end ov)))))))
 	      (throw 'found t)))))
 	nil))))
 

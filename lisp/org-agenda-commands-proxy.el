@@ -179,7 +179,7 @@ RFLOC can be a refile location obtained in a different way.
 When NO-UPDATE is non-nil, don't redo the agenda buffer."
   (interactive "P" org-agenda-mode)
   (require 'org-refile)
-  (defvar org-refile-allow-creating-parent-nodes)
+  (defvar org-refile-allow-creating-parent-nodes) ; defined in org-refile.el
   (declare-function org-refile-get-location "org-refile" (&optional prompt default-buffer new-nodes))
   (declare-function org-refile-goto-last-stored "org-refile" ())
   (declare-function org-refile-cache-clear "org-refile" ())
@@ -264,8 +264,8 @@ the same tree node, and the headline of the tree node in the Org file."
 	   (call-interactively #'org-todo)
            ;; Make sure that log is recorded in current undo.
            (require 'org-log-note)
-           (defvar org-log-setup)
-           (defvar org-log-note-how)
+           (defvar org-log-setup) ; defined in org-log-note.el
+           (defvar org-log-note-how) ; defined in org-log-note.el
            (declare-function org-add-log-note "org-log-note" (&optional _purpose))
            (when (and org-log-setup
                       (not (eq org-log-note-how 'note)))
@@ -455,7 +455,7 @@ be used to request time specification in the time stamp."
 	  (buffer (marker-buffer marker))
 	  (pos (marker-position marker)))
      (require 'org-timestamp)
-     (defvar org-last-changed-timestamp)
+     (defvar org-last-changed-timestamp) ; defined in org-timestamp.el
      (org-with-remote-undo buffer
        (with-current-buffer buffer
 	 (widen)
@@ -629,7 +629,7 @@ agenda buffer or filtered out, display it in another window."
   "Archive the entry or subtree belonging to the current agenda entry."
   (interactive nil org-agenda-mode)
   (require 'org-archive)
-  (defvar org-archive-default-command)
+  (defvar org-archive-default-command) ; defined in org-archive.el
   (funcall-interactively
    #'org-agenda-archive-with org-archive-default-command))
 
@@ -638,7 +638,7 @@ agenda buffer or filtered out, display it in another window."
   "Archive the entry or subtree belonging to the current agenda entry."
   (interactive nil org-agenda-mode)
   (require 'org-archive)
-  (defvar org-archive-default-command)
+  (defvar org-archive-default-command) ; defined in org-archive.el
   (funcall-interactively
    #'org-agenda-archive-with org-archive-default-command 'confirm))
 

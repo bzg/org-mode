@@ -529,7 +529,7 @@ specified as an \"attachment:\" style link."
 		         base-file-name same-directory?)
                     (progn
                       (require 'ol)
-                      (defvar org-link-file-path-type)
+                      (defvar org-link-file-path-type) ; defined in ol.el
 		      (if (eq org-link-file-path-type 'adaptive)
 		          (file-relative-name
 		           result-file-name

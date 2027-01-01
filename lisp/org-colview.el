@@ -814,7 +814,6 @@ This is needed to later remove these relative remappings.")
   (org-columns-remove-overlays)
   (if (not (eq major-mode 'org-agenda-mode))
       (setq org-columns-current-fmt nil)
-    (defvar org-agenda-columns-active)
     (setq org-agenda-columns-active nil)
     (message
      "Modification not yet reflected in Agenda buffer, use `r' to refresh")))
@@ -931,7 +930,7 @@ Where possible, use the standard interface for changing this line."
 	       (lambda ()
 		 (org-with-point-at pom
                    (require 'org-tags)
-                   (defvar org-fast-tag-selection-single-key)
+                   (defvar org-fast-tag-selection-single-key) ; defined in org-tags.el
 		   (let ((org-fast-tag-selection-single-key
 			  (if (eq org-fast-tag-selection-single-key 'expert)
 			      t

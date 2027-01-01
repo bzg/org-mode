@@ -36,12 +36,23 @@
 (require 'format-spec)
 (eval-when-compile (require 'subr-x))  ; For `when-let*', Emacs < 29
 
+(require 'org-compat-emacs27)
+(require 'org-compat-emacs29)
 (declare-function uuid-v4 "uuid" (&rest args))
 (declare-function uuid-to-string "uuid" (uuid))
 
 (declare-function org-time-string-to-seconds "org-time" (s))
 (declare-function org-timestamp-inactive "org-timestamp" (&optional arg))
 (declare-function org-agenda-files "org-agenda-files" (&optional unrestricted archives))
+(declare-function org-fold-core-next-visibility-change "org-fold-core"
+                  (&optional pos limit ignore-hidden-p previous-p))
+(declare-function org-fold-core-folded-p "org-fold-core" (&optional pos spec-or-alias))
+
+(defvar org-outline-regexp-bol)
+(defvar org-outline-regexp)
+(defvar org-ts-regexp0)
+
+(defvar ffap-url-regexp)
 
 ;;; Org version verification.
 
@@ -126,15 +137,6 @@ Version mismatch is commonly encountered in the following situations:
 ;; version here will interfere with Org build process.
 ;; (org-assert-version)
 
-(declare-function org-fold-save-outline-visibility "org-fold" (use-markers &rest body))
-(declare-function org-fold-next-visibility-change "org-fold" (&optional pos limit ignore-hidden-p previous-p))
-(declare-function org-fold-folded-p "org-fold" (&optional pos limit ignore-hidden-p previous-p))
-(declare-function org-time-convert-to-list "org-compat" (time))
-(declare-function org-buffer-text-pixel-width "org-compat" ())
-
-(defvar org-ts-regexp0)
-(defvar ffap-url-regexp)
-
 
 ;;; Macros
 
@@ -199,8 +201,6 @@ EPOM is an element, point, or marker."
   "Inhibit read-only for BODY."
   (declare (debug (body)))
   `(let ((inhibit-read-only t)) ,@body))
-
-(defalias 'org-save-outline-visibility #'org-fold-save-outline-visibility)
 
 (defmacro org-with-wide-buffer (&rest body)
   "Execute BODY while temporarily widening the buffer."
@@ -1504,10 +1504,6 @@ beginning of line."
                  true-level re)))
         re)))
 
-(defvar org-outline-regexp) ; defined in org.el
-(defvar org-outline-regexp-bol) ; defined in org.el
-(defvar org-odd-levels-only) ; defined in org.el
-(defvar org-inlinetask-min-level) ; defined in org-inlinetask.el
 (defun org-get-limited-outline-regexp (&optional with-bol)
   "Return outline-regexp with limited number of levels.
 The number of levels is controlled by `org-inlinetask-min-level'.
@@ -1519,6 +1515,8 @@ Match at beginning of line when WITH-BOL is non-nil."
 	((not (featurep 'org-inlinetask))
 	 (if with-bol org-outline-regexp-bol org-outline-regexp))
 	(t
+         (defvar org-inlinetask-min-level) ; defined in org-inlinetask.el
+         (defvar org-odd-levels-only) ; defined in org-element.el
 	 (let* ((limit-level (1- org-inlinetask-min-level))
 		(nstars (if org-odd-levels-only
 			    (1- (* limit-level 2))
@@ -2276,7 +2274,7 @@ folding of a headline, a block or a drawer, i.e., not because of
 fontification."
   (let ((value (invisible-p (or pos (point)))))
     (cond ((not value) nil)
-	  (folding-only (org-fold-folded-p (or pos (point))))
+	  (folding-only (org-fold-core-folded-p (or pos (point))))
 	  (t value))))
 
 (defun org-truly-invisible-p ()
@@ -2299,19 +2297,19 @@ move it back by one char before doing this check."
   "Check if region if completely hidden."
   (org-with-wide-buffer
    (and (org-invisible-p beg)
-        (org-invisible-p (org-fold-next-visibility-change beg end)))))
+        (org-invisible-p (org-fold-core-next-visibility-change beg end)))))
 
 (defun org-find-visible ()
   "Return closest visible buffer position, or `point-max'."
   (if (org-invisible-p)
-      (org-fold-next-visibility-change (point))
+      (org-fold-core-next-visibility-change (point))
     (point)))
 
 (defun org-find-invisible ()
   "Return closest invisible buffer position, or `point-max'."
   (if (org-invisible-p)
       (point)
-    (org-fold-next-visibility-change (point))))
+    (org-fold-core-next-visibility-change (point))))
 
 
 ;;; Time
@@ -2554,7 +2552,6 @@ it for output."
               ;; non-0 exit code and output not updated.
               (and did-error
                    (not (org-file-newer-than-p output time))))
-      (ignore (defvar org-batch-test))
       ;; Display logs when running tests.
       (when (bound-and-true-p org-batch-test)
         (message "org-compile-file log ::\n-----\n%s\n-----\n"

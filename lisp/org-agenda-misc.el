@@ -314,7 +314,7 @@ If an entry has a APPT_WARNTIME property, its value will be used
 to override `appt-message-warning-time'."
   (interactive "P")
   (require 'org-agenda-search)
-  (defvar org-deadline-warning-days)
+  (defvar org-deadline-warning-days) ; defined in org-agenda-search.el
   (declare-function org-agenda-get-day-entries "org-agenda-search" (file date &rest args))
   (when refresh (setq appt-time-msg-list nil))
   (when (eq filter t)

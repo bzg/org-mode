@@ -272,8 +272,8 @@ When PLANNING is non-nil, only remove on planning line."
             (delete-region (line-beginning-position)
                            (min (point-max) (1+ (line-end-position))))))))))
 
-(defvar org-time-was-given) ; dynamically scoped parameter
-(defvar org-end-time-was-given) ; dynamically scoped parameter
+(defvar org-time-was-given) ; dynamically scoped by org-read-date.el
+(defvar org-end-time-was-given) ; dynamically scoped by org-read-date.el
 
 (defun org-add-planning-info (what &optional time &rest remove)
   "Insert new timestamp with keyword in the planning line.

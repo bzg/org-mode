@@ -269,8 +269,6 @@ then create one.  Return the initialized session.  The current
   (format-time-string org-babel-gnuplot-timestamp-fmt
 		      (org-time-string-to-time s)))
 
-(defvar org-table-number-regexp)
-(defvar org-ts-regexp3)
 (defun org-babel-gnuplot-quote-tsv-field (s)
   "Quote S for export to gnuplot."
   (unless (stringp s)

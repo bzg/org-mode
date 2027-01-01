@@ -769,10 +769,10 @@ generating a new one."
 
 ;;; Redo agenda buffer
 
+(defvar org-agenda-tag-filter-while-redo) ; FIXME: Unused
 (defun org-agenda-redo (&optional all)
   "Rebuild possibly ALL agenda view(s) in the current buffer."
   (interactive "P" org-agenda-mode)
-  (defvar org-agenda-tag-filter-while-redo) ;FIXME: Where is this var used?
   (let* ((p (or (and (/= 1 (point)) (looking-at "\\'") (1- (point))) (point)))
 	 (cpa (unless (eq all t) current-prefix-arg))
 	 (org-agenda-doing-sticky-redo org-agenda-sticky)

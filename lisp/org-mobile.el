@@ -267,7 +267,7 @@ the old and new values for the entry.")
 
 ;; Add org mobile commands to the main org menu
 (with-eval-after-load 'org-mode
-  (defvar org-org-menu)
+  (defvar org-org-menu) ; defined in org-mode.el
   (easy-menu-add-item
    org-org-menu
    nil

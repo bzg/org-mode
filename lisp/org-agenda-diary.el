@@ -28,6 +28,7 @@
 (require 'org-agenda-files)
 (require 'org-agenda-line-format)
 (require 'org-agenda-buffer-format)
+(require 'org-agenda-search)
 (require 'org-indent-static)
 (require 'org-edit-structure-common)
 
@@ -160,8 +161,6 @@ Needed to avoid empty dates which mess up holiday display."
   (when org-disable-agenda-to-diary
     (diary-add-to-list original-date "Org mode dummy" "")))
 
-(defvar org-agenda-entry-types) ; defined in org-agenda-search.el
-(declare-function org-agenda-get-day-entries "org-agenda-search" (file date &rest args))
 ;;;###autoload
 (defun org-diary (&rest args)
   "Return diary information from org files.

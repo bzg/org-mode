@@ -33,10 +33,9 @@
 
 (require 'ob)
 
-(defvar org-babel-tangle-lang-exts)
-(add-to-list 'org-babel-tangle-lang-exts '("java" . "java"))
-
-(defvar org-babel-temporary-directory) ; from ob-core
+(with-eval-after-load 'ob-tangle
+  (defvar org-babel-tangle-lang-exts) ; defined in ob-tangle.el
+  (add-to-list 'org-babel-tangle-lang-exts '("java" . "java")))
 
 (defvar org-babel-default-header-args:java '((:results . "output")
 					     (:dir . "."))

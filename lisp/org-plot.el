@@ -40,8 +40,6 @@
 (require 'org-table-align)
 (require 'org-table-export)
 
-(defvar org-link-preview-overlays)
-
 (declare-function gnuplot-mode "ext:gnuplot" ())
 (declare-function gnuplot-send-buffer-to-gnuplot "ext:gnuplot" ())
 
@@ -632,11 +630,13 @@ manner suitable for prepending to a user-specified script."
 
 (defun org-plot/redisplay-img-in-buffer (img-file)
   "Find any overlays for IMG-FILE in the current Org buffer, and refresh them."
-  (dolist (img-overlay org-link-preview-overlays)
-    (when (string= img-file (plist-get (cdr (overlay-get img-overlay 'display)) :file))
-      (when (and (file-exists-p img-file)
-                 (fboundp 'image-flush))
-        (image-flush (overlay-get img-overlay 'display))))))
+  (defvar org-link-preview-overlays) ; defined in org-link-preview.el
+  (when (bound-and-true-p org-link-preview-overlays)
+    (dolist (img-overlay org-link-preview-overlays)
+      (when (string= img-file (plist-get (cdr (overlay-get img-overlay 'display)) :file))
+        (when (and (file-exists-p img-file)
+                   (fboundp 'image-flush))
+          (image-flush (overlay-get img-overlay 'display)))))))
 
 ;;-----------------------------------------------------------------------------
 ;; facade functions

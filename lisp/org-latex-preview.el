@@ -1295,7 +1295,6 @@ over the original fragment.  Otherwise previews are displayed in
 the org-src buffer.
 
 This is meant to be called via `org-src-mode-hook'."
-  (defvar org-src--beg-marker)
   (when (and (derived-mode-p (org-src-get-lang-mode "latex"))
              (buffer-local-value 'org-latex-preview-mode
                                  (marker-buffer org-src--beg-marker))

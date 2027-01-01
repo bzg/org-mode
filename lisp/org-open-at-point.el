@@ -29,6 +29,7 @@
 
 (require 'org-element)
 (require 'org-element-context)
+(require 'org-agenda-common)
 (require 'org-time)
 (require 'org-move)
 
@@ -335,15 +336,14 @@ there is one, return it."
 	   (setq link (nth (1- nth) links)))))
        (cons link end)))))
 
-(defvar org-agenda-buffer-tmp-name)
-(defvar org-agenda-start-on-weekday)
-(defvar org-agenda-buffer-name)
 (defun org-follow-timestamp-link ()
   "Open an agenda view for the timestamp date/range at point."
   ;; Avoid changing the global value.
   (let ((org-agenda-buffer-name org-agenda-buffer-name))
     (cond
      ((org-at-date-range-p t)
+      (require 'org-agenda-agenda-view)
+      (defvar org-agenda-start-on-weekday) ; defined in org-agenda-agenda-view.el
       (let ((org-agenda-start-on-weekday)
 	    (t1 (match-string 1))
 	    (t2 (match-string 2)) tt1 tt2)

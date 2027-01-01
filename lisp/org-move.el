@@ -30,8 +30,6 @@
 (require 'org-fold-core)
 (require 'outline)
 
-(defvar org-logbook-drawer-re)
-
 (defvaralias 'org-special-ctrl-a 'org-special-ctrl-a/e)
 (defcustom org-special-ctrl-a/e nil
   "Non-nil means `C-a' and `C-e' behave specially in headlines and items.

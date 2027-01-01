@@ -597,7 +597,7 @@ This first checks the user list, then the built-in list."
   (with-current-buffer "*Org Entity Help*"
     (org-mode)
     (require 'org-font-lock)
-    (defvar org-pretty-entities)
+    (defvar org-pretty-entities) ; defined in org-font-lock.el
     (declare-function org-toggle-pretty-entities "org-font-lock" ())
     (when org-pretty-entities
       (org-toggle-pretty-entities)))

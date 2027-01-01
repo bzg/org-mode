@@ -118,7 +118,7 @@ overwritten, and the table is not marked as requiring realignment."
      (org-at-table-p)
      (progn
        (require 'org-table-edit)
-       (defvar org-table-auto-blank-field)
+       (defvar org-table-auto-blank-field) ; defined in org-table-edit.el
        ;; Check if we blank the field, and if that triggers align.
        (and org-table-auto-blank-field
 	    (memq last-command

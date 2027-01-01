@@ -176,7 +176,7 @@ concerned files."
   "Insert LibreOffice Calc table DATA as an Org table.
 DATA is in the TSV format."
   (require 'org-table-create)
-  (defvar org-table-convert-region-max-lines)
+  (defvar org-table-convert-region-max-lines) ; defined in org-table-create.el
   (declare-function org-table-convert-region "org-table-create"
                     (beg0 end0 &optional separator))
   ;; Some LibreOffice versions have the null byte in the selection.
@@ -200,7 +200,6 @@ DATA is in the TSV format."
           (insert-buffer-substring tmp))))))
 
 (declare-function mailcap-file-name-to-mime-type "mailcap" (file-name))
-(defvar org-attach-method)
 
 (defun org--dnd-rmc (prompt choices)
   "Display a menu or dialog and select with PROMPT among CHOICES.
@@ -271,6 +270,7 @@ The action `private' is always returned.
 SEPARATOR is the string to insert after each link."
   (require 'mailcap)
   (require 'org-attach)
+  (defvar org-attach-method) ; defined in org-attach.el
   (let* ((filename (dnd-get-local-file-name url))
          (mimetype (mailcap-file-name-to-mime-type filename))
          (separatep (and (string-prefix-p "image/" mimetype)

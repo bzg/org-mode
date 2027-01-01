@@ -39,9 +39,12 @@
 
 (declare-function org-inlinetask-in-task-p "org-inlinetask" ())
 
+;; FIXME: We should refactor this and similar dynamically scoped blocker flags.
+(defvar org-blocked-by-checkboxes nil) ; dynamically scoped
+(defvar org-state nil) ; dynamically scoped
+(defvar org-last-state nil) ; dynamically scoped
 (defvar org-inhibit-logging nil)        ; Dynamically-scoped param.
 (defvar org-inhibit-blocking nil)       ; Dynamically-scoped param.
-(defvar org-last-state)
 
 (defgroup org-todo nil
   "Options concerning TODO items in Org mode."
@@ -317,8 +320,6 @@ transformed into canonical form." )
 Each function takes arguments (NEW-MARK OLD-MARK) and returns either
 nil or a string to be used for the todo mark." )
 
-(defvar org-agenda-headline-snapshot-before-repeat)
-
 (defun org-todo-yesterday (&optional arg)
   "Like `org-todo' but the time of change will be 23:59 of yesterday."
   (interactive "P" org-mode org-agenda-mode)
@@ -494,9 +495,6 @@ enough to shift date past today.  Continue? "
       (setq org-log-post-message msg)
       (message msg))))
 
-(defvar org-state nil)
-;; FIXME: We should refactor this and similar dynamically scoped blocker flags.
-(defvar org-blocked-by-checkboxes nil) ; dynamically scoped
 ;;;###autoload
 (defun org-todo (&optional arg)
   "Change the TODO state of an item.
@@ -780,8 +778,8 @@ and is only done if the variable `org-clock-out-when-done' is not nil."
 	     (> (org-with-wide-buffer (org-entry-end-position))
 		org-clock-marker))
     (require 'org-clock-core)
-    (defvar org-log-note-clock-out)
-    (defvar org-clock-out-switch-to-state)
+    (defvar org-log-note-clock-out) ; defined in org-clock-core.el
+    (defvar org-clock-out-switch-to-state) ; defined in org-clock-core.el
     ;; Clock out, but don't accept a logging message for this.
     (let ((org-log-note-clock-out nil)
 	  (org-clock-out-switch-to-state nil))
@@ -1128,7 +1126,6 @@ respect narrowing."
 	(goto-char pos)
 	(move-marker pos nil)))))
 
-(defvar org-entry-property-inherited-from) ;; defined below
 (defun org-update-parent-todo-statistics ()
   "Update any statistics cookie in the parent of the current headline.
 When `org-todo-children-only-statistics' is nil, statistics will cover

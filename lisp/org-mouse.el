@@ -310,7 +310,7 @@ nor a function, elements of KEYWORDS are used directly."
   (replace-match "")
   (just-one-space))
 
-(defvar org-mouse-rest)
+(defvar org-mouse-rest) ; FIXME: What is this?
 (defun org-mouse-replace-match-and-surround
     (_newtext &optional _fixedcase _literal _string subexp)
   "The same as `replace-match', but surrounds the replacement with spaces."
@@ -538,13 +538,13 @@ SCHEDULED: or DEADLINE: or ANYTHINGLIKETHIS:"
      ,@(org-mouse-keyword-menu
         (progn
           (require 'org-agenda-dispatch)
-          (defvar org-agenda-custom-commands)
+          (defvar org-agenda-custom-commands) ; defined in org-agenda-dispatch.el
           (when org-agenda-custom-commands
 	    (mapcar #'car org-agenda-custom-commands)))
         (lambda (key) (org-agenda nil key))
 	nil
         (lambda (key)
-          (defvar org-agenda-custom-commands)
+          (defvar org-agenda-custom-commands) ; defined in org-agenda-dispatch.el
           (let ((entry (assoc key org-agenda-custom-commands)))
             (org-mouse-clip-text
              (cond
@@ -1105,7 +1105,7 @@ This means, between the beginning of line and the point."
 
 
 					; (setq org-agenda-mode-hook nil)
-(defvar org-agenda-mode-map)
+(defvar org-agenda-mode-map) ; defined in org-agenda-mode.el
 (add-hook 'org-agenda-mode-hook
 	  (lambda ()
 	    (setq org-mouse-context-menu-function #'org-mouse-agenda-context-menu)

@@ -377,7 +377,7 @@ unchecked check box."
 	       (org-todo new-mark)
 	     (insert new-mark " "))))
     (require 'org-todo)
-    (defvar org-provide-todo-statistics)
+    (defvar org-provide-todo-statistics) ; defined in org-todo.el
     (declare-function org-update-parent-todo-statistics "org-todo" ())
     (when org-provide-todo-statistics
       (org-update-parent-todo-statistics))))
@@ -1116,7 +1116,7 @@ with the original repeater."
     (goto-char end-of-tree)
     (unless (bolp) (insert "\n"))
     (require 'org-id)
-    (defvar org-id-overriding-file-name)
+    (defvar org-id-overriding-file-name) ; defined in org-id.el
     (let* ((end (point))
 	   (template (buffer-substring beg end))
 	   (shift-n (and doshift (string-to-number (match-string 1 shift))))

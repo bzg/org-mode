@@ -242,7 +242,6 @@ Assume `epg-context' is set."
 	   (org-fold-subtree t))
 	 nil)))))
 
-(defvar org-outline-regexp-bol)
 ;;;###autoload
 (defun org-decrypt-entry ()
   "Decrypt the content of the current headline."
@@ -301,8 +300,6 @@ Assume `epg-context' is set."
 	   (org-fold-subtree t))
 	 nil)))
     (_ nil)))
-
-(defvar org--matcher-tags-todo-only)
 
 ;;;###autoload
 (defun org-encrypt-entries ()

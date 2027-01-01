@@ -690,7 +690,7 @@ If a region is active, all items inside will be moved."
      (regionp (error "Region not starting at an item"))
      (t (error "Not at an item")))))
 
-(defvar org-tab-ind-state)
+(defvar org-tab-ind-state) ; dynamically scoped
 ;;;###autoload
 (defun org-cycle-item-indentation ()
   "Cycle levels of indentation of an empty item.
@@ -990,7 +990,7 @@ Leave point at LIMIT."
     (let (org-loop-over-headlines-in-active-region)
       (org-list--delete-metadata))
     (require 'org-indent-static)
-    (defvar org-adapt-indentation)
+    (defvar org-adapt-indentation) ; defined in org-indent-static.el
     (let* ((bul (org-list-bullet-string "-"))
 	   (bul-len (length bul))
 	   ;; Indentation of the first heading.  It should be

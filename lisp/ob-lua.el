@@ -34,8 +34,9 @@
 (require 'org-macs)
 (require 'cl-lib)
 
-(defvar org-babel-tangle-lang-exts)
-(add-to-list 'org-babel-tangle-lang-exts '("lua" . "lua"))
+(with-eval-after-load 'ob-tangle
+  (defvar org-babel-tangle-lang-exts) ; defined in ob-tangle.el
+  (add-to-list 'org-babel-tangle-lang-exts '("lua" . "lua")))
 
 (defvar org-babel-default-header-args:lua '())
 

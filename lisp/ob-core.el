@@ -100,12 +100,8 @@
 (require 'ob-core-result)
 (require 'org-id-search)
 
-(defvar org-babel-tangle-uncomment-comments)
-
+(defvar org-babel-tangle-uncomment-comments) ; defined in ob-tangle.el
 (declare-function org-babel-tangle-comment-links "ob-tangle" (&optional info))
-(declare-function org-src-coderef-format "org-src" (&optional element))
-(declare-function org-src-coderef-regexp "org-src" (fmt &optional label))
-(declare-function org-src-get-lang-mode "org-src" (lang))
 
 (defgroup org-babel nil
   "Code block evaluation and management in `org-mode' documents."
@@ -1716,7 +1712,6 @@ Emacs Lisp representation of the value of the variable."
 		     (point))
      (point-max))))
 
-(defvar org-babel-library-of-babel)
 (defun org-babel-ref-resolve (ref)
   "Resolve the reference REF and return its value."
   (save-window-excursion

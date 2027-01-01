@@ -43,8 +43,9 @@
     (graphics-pkg        . ((plot draw))))
   "Maxima-specific header arguments.")
 
-(defvar org-babel-tangle-lang-exts)
-(add-to-list 'org-babel-tangle-lang-exts '("maxima" . "max"))
+(with-eval-after-load 'ob-tangle
+  (defvar org-babel-tangle-lang-exts) ; defined in ob-tangle.el
+  (add-to-list 'org-babel-tangle-lang-exts '("maxima" . "max")))
 
 (defvar org-babel-default-header-args:maxima '())
 

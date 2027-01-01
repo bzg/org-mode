@@ -133,7 +133,7 @@ This last option is in practice not very useful, but it is available for
 consistency with the other filter commands."
   (interactive "P" org-agenda-mode)
   (require 'org-property)
-  (defvar org-effort-property)
+  (defvar org-effort-property) ; defined in org-property.el
   (let* ((efforts (split-string
 		   (or (cdr (assoc-string (concat org-effort-property "_ALL")
 					  org-global-properties
@@ -316,7 +316,7 @@ which see."
 			  (org-agenda-get-represented-tags))))
      ((member operator '("<" ">" "="))
       (require 'org-property)
-      (defvar org-effort-property)
+      (defvar org-effort-property) ; defined in org-property.el
       (setq table (split-string
 		   (or (cdr (assoc-string (concat org-effort-property "_ALL")
 					  org-global-properties

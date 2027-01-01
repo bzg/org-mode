@@ -283,16 +283,6 @@ This may be either a string or a function of two arguments:
 		 (princ "| ") (dolist (c e) (princ c) (princ " |"))
 		 (princ "\n")))))
       (let ((org-inhibit-startup t)) (org-mode))
-      (defvar org-export-before-processing-functions) ; ox.el
-      (defvar org-export-after-includes-functions) ; ox.el
-      (defvar org-export-process-citations) ; ox.el
-      (defvar org-export-expand-links) ; ox.el
-      (defvar org-export-filter-parse-tree-functions) ; ox.el
-      (defvar org-export-filters-alist) ; ox.el
-      (defvar org-export-replace-macros) ; ox.el
-      (declare-function
-       org-export-as "ox"
-       (backend &optional subtreep visible-only body-only ext-plist))
       ;; We disable the usual pre-processing and post-processing,
       ;; i.e., hooks, Babel code evaluation, and macro expansion.
       ;; Only backend specific filters are retained.

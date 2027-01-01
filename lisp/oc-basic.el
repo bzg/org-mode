@@ -74,27 +74,7 @@
 (require 'map)
 (require 'oc)
 (require 'seq)
-
-(declare-function org-open-at-point "org" (&optional arg))
-(declare-function org-open-file "org" (path &optional in-emacs line search))
-
-(declare-function org-element-create "org-element-ast" (type &optional props &rest children))
-(declare-function org-element-set "org-element-ast" (old new &optional keep-props))
-
-(declare-function org-element-interpret-data "org-element" (data))
-(declare-function org-element-parse-secondary-string "org-element" (string restriction &optional parent))
-(declare-function org-element-map "org-element"
-                  ( data types fun
-                    &optional
-                    info first-match no-recursion
-                    with-affiliated no-undefer))
-(declare-function org-element-property "org-element-ast" (property node))
-(declare-function org-element-type-p "org-element-ast" (node types))
-(declare-function org-element-contents "org-element-ast" (node))
-
-(declare-function org-export-data "ox" (data info))
-(declare-function org-export-derived-backend-p "ox" (backend &rest backends))
-(declare-function org-export-raw-string "ox" (contents))
+(require 'ox-backend)
 
 
 ;;; Customization
@@ -388,7 +368,10 @@ Throw an error if the field value is non-string and non-nil."
     (if (and value
              (not raw)
              (org-export-derived-backend-p (plist-get info :back-end) 'latex))
-        (org-export-raw-string value)
+        (progn
+          (require 'ox)
+          (declare-function org-export-raw-string "ox" (s))
+          (org-export-raw-string value))
       value)))
 
 (defun org-cite-basic--shorten-names (names)
@@ -581,22 +564,26 @@ a list of replacement keys, as strings, which will be offered as
 substitutes for the unknown key.  Finally, it may be the symbol
 `all'."
   (let ((km (make-sparse-keymap)))
-    (define-key km (kbd "<mouse-1>")
-      (pcase suggestions
-        ('nil #'org-open-at-point)
-        ('all #'org-cite-insert)
-        (_
-         (lambda ()
-           (interactive)
-           (save-excursion
-             (goto-char beg)
-             (delete-region beg end)
-             (insert
-              "@"
-              (if (= 1 (length suggestions))
-                  (car suggestions)
-                (completing-read "Did you mean: "
-                                 suggestions nil t))))))))
+    (define-key
+     km (kbd "<mouse-1>")
+     (pcase suggestions
+       ('nil
+        ;; autoloaded
+        (declare-function org-open-at-point "org-open-at-point" (&optional arg))
+        #'org-open-at-point)
+       ('all #'org-cite-insert)
+       (_
+        (lambda ()
+          (interactive)
+          (save-excursion
+            (goto-char beg)
+            (delete-region beg end)
+            (insert
+             "@"
+             (if (= 1 (length suggestions))
+                 (car suggestions)
+               (completing-read "Did you mean: "
+                                suggestions nil t))))))))
     (put-text-property beg end 'keymap km)))
 
 (defun org-cite-basic-activate (citation)
@@ -656,6 +643,8 @@ secondary string, the author, the year, and the reference suffix, as a string or
 secondary string.
 
 INFO is the export state, as a property list."
+  (require 'ox)
+  (declare-function org-export-data "ox" (data info))
   (org-export-data
    (funcall format-cite
             (org-element-property :prefix citation)

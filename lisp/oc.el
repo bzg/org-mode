@@ -68,16 +68,9 @@
 (require 'org-macs)
 (require 'seq)
 (require 'org-element)
+(require 'org-element-context)
 (require 'org-mode-common)
-
-(declare-function org-at-heading-p "org" (&optional _))
-(declare-function org-collect-keywords "org" (keywords &optional unique directory))
-
-(declare-function org-export-derived-backend-p "ox" (backend &rest backends))
-(declare-function org-export-get-next-element "ox" (blob info &optional n))
-(declare-function org-export-get-previous-element "ox" (blob info &optional n))
-(declare-function org-export-raw-string "ox" (s))
-
+(require 'ox-backend)
 
 
 ;;; Constants
@@ -1200,6 +1193,8 @@ and must return either a string, an object, or a secondary string."
   (cond
    ((stringp str) (capitalize str))
    ((org-element-type-p str 'raw)
+    (require 'ox)
+    (declare-function org-export-raw-string "ox" (s))
     (org-export-raw-string
      (capitalize (mapconcat #'identity (org-element-contents str) ""))))
    (t (error "%S must be either a string or raw string object" str))))

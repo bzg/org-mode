@@ -36,9 +36,7 @@
 (require 'org-macro)
 (require 'org-cycle)
 (require 'org-table-core)
-
-(defvar org-enforce-todo-dependencies)
-(defvar org-enforce-todo-checkbox-dependencies)
+(require 'org-todo)
 
 
 ;;; Org mode options
