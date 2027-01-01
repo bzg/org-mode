@@ -117,7 +117,6 @@
 (require 'org-macs)
 (require 'ol)
 (require 'org-indent-static)
-(require 'org-tags)
 (require 'org-edit-structure)
 (require 'org-id-search)
 (require 'org-open-at-point)

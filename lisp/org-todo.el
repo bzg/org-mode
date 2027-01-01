@@ -1375,6 +1375,8 @@ where CURRENT-TODO-KEYWORD belongs over on in another sequence."
              ;; Store the preferred todo keyword sequence.
 	     (when in-preferred-sequence (push todo-binding-spec preferred-todo-alist))
              ;; Assign face to the todo keyword.
+             (require 'org-font-lock)
+             (declare-function org-get-todo-face "org-font-lock" (kwd))
 	     (setq todo-keyword
                    (org-add-props
                        todo-keyword nil

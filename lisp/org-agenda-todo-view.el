@@ -63,6 +63,8 @@ for a keyword.  A numeric prefix directly selects the Nth keyword in
                                                ((and (integerp arg) (> arg 0))
                                                 (nth (1- arg) todo-keywords))))
       (when (equal arg '(4))
+        (require 'crm)
+        (defvar crm-separator)
         (setq org-select-this-todo-keyword
               (mapconcat #'identity
                          (let ((crm-separator "|"))

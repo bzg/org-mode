@@ -91,6 +91,7 @@
 (require 'org-footnote)
 (require 'org-mode)
 (require 'org-list-core)
+(require 'org-tags)
 
 
 ;;; Internal Variables
