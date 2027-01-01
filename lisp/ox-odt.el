@@ -136,7 +136,6 @@
 (declare-function hfy-face-to-style "htmlfontify" (fn))
 (declare-function hfy-face-or-def-to-name "htmlfontify" (fn))
 (declare-function archive-zip-extract "arc-mode" (archive name))
-(declare-function org-mathml-convert-latex "ox-mathml" (latex-frag &optional mathml-file))
 (declare-function browse-url-file-url "browse-url" (file))
 
 (defvar nxml-auto-insert-xml-declaration-flag) ; nxml-mode.el
